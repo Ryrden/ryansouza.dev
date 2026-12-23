@@ -1,0 +1,47 @@
+---
+title: "Formula 1"
+summary: "A system to browse real Formula 1 data, built by three people in about a week for the database lab at USP."
+date: "Jun 14 2023"
+tags:
+- PostgreSQL
+- SQL
+- Python
+- Flask
+- Docker
+- Team project
+lang: "en"
+links:
+- text: "Code"
+  href: "https://github.com/Ryrden/SCC0541-Formula1"
+card:
+  label: "Final project for the database lab"
+  headline: "A system with Formula 1 data, made by three people in about a week."
+  body: "We coded together every night and took turns on the queries, the front end and the integration, so the knowledge would not get stuck with one person."
+  facts:
+  - "2023"
+  - "Team of 3"
+  - "Python, Flask, Postgres"
+---
+
+![Sign-in page of the app: a form next to a photo of a red and black Formula 1 car](../../../assets/projects/formula-1.jpg)
+
+I made this system with two classmates I had already worked with, as the final project of the Database Laboratory class. It took about a week, with everyone coding together every night, and it was the most intense project of my degree.
+
+We split the work into queries, front end and integration of the API with the database, and took turns so the knowledge wouldn't get stuck with one person. I took part in all three.
+
+We split the work into queries, front end and integration of the API with the database, and took turns so the knowledge wouldn't get stuck with one person, so I took part in all three.
+
+Since the class was about databases, we kept almost everything in Postgres, with triggers, functions, indexes and transactions. When a driver or a team is added, for example, a trigger creates the user that signs in to the system. And each type of user has its own reports, this one counts the wins of a driver by race, by year and in total:
+
+```sql
+SELECT COUNT(*) AS wins, ra.year, ra.name
+FROM results rs
+  JOIN races ra USING (raceid)
+WHERE rs.driverid = $1
+  AND rs.position = 1
+GROUP BY ROLLUP (ra.year, ra.name);
+```
+
+Not all the queries were easy. I remember one that didn't return exactly what we wanted, and it was quite hard to find the mistake. It was also in this project that we learned to use window functions.
+
+With all of this in the database, the page only needed to show the result. We already worked with React, but here there was no reason to use it, and since we were already using Python and the deadline was short, we rendered the pages on the server with Flask and Jinja.

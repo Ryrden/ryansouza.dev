@@ -1,0 +1,53 @@
+---
+title: "Chess Roadmap"
+summary: "A free map of what to study in chess and in which order, from the first moves to advanced play. In 5 languages."
+date: "Oct 24 2026"
+tags:
+- React
+- Typescript
+- Vite
+- SEO
+- Product
+- Claude Code
+lang: "en"
+links:
+- text: "Open the map"
+  href: "https://thechessroadmap.vercel.app"
+card:
+  label: "A free path from the first moves to advanced play"
+  headline: "A map of what to study first in chess, live in a day and a half."
+  body: "I went back to playing after I graduated and never knew what to study first, because the content is scattered. The site organizes it in levels, in 5 languages."
+  facts:
+  - "13 levels"
+  - "5 languages"
+  - "TypeScript, React"
+---
+
+![First visit to Chess Roadmap, with one open level and the next topic highlighted](../../../assets/projects/chess-roadmap.png)
+
+Chess is an old hobby of mine. In college I gave up because my opponents were too good, and I only came back after I graduated, studying with videos and articles. What I noticed is that there is a lot of good content, but it's all scattered and you never know what you should study first. So I made Chess Roadmap to organize that, and I also use the site to summarize what I'm learning while I play.
+
+Of course, I don't want to compete with Chess.com or Lichess. Actually, each topic has a short text and links for you to study and practice on other sites, including those two.
+
+I had just made Amortiza using specs, so I started this one the same way, but now with several AI agents at the same time: one researches the game, another takes care of the design, another writes the code and another tests it. I touched very little of the code, and in a day and a half the site was live. I wanted to launch as fast as possible, already with metrics, to keep improving it according to how people used it.
+
+For that to work, the content had to be easy to change, so I decided to keep all the text outside the code. Each level of the map is a JSON file with the texts in the 5 languages together, more or less like this:
+
+```json
+{
+  "id": "fork",
+  "title": { "en": "Fork", "pt": "Garfo" },
+  "dependsOn": ["piece-values"],
+  "lichessTheme": "fork"
+}
+```
+
+This way I fix a sentence or translate a topic without touching any component, and the build fails if a translation is missing or if a move on one of the boards isn't legal. There is also no server, because I didn't want another project the size of Amortiza.
+
+And it was the metrics that showed what needed to change, because the time people spent on the site was very low. Mainly on phones, they kept scrolling to see the whole map, saw that it was a lot and gave up, finding chess even harder to learn. I took inspiration from Duolingo and broke the content into smaller topics, with one level open at a time. This change is recent, so I'm still following the numbers.
+
+![A topic open on the map, with a short text and a chess board](../../../assets/projects/chess-roadmap-topic.png)
+
+What the metrics don't tell me is if the order of the topics is right. I put together the first version from book synopses and from the classic split between opening, middlegame and endgame, and up to my own level of play I can vouch for the content. Above that, I asked more experienced players on Reddit to review it. With what they told me and with the Steps Method, which is a Dutch chess course, I moved several topics around. Checkmate with the queen, for example, went from level 6 to 1, and the harder endgames, like Lucena and Philidor, got a level of their own, further ahead.
+
+I keep working on it this way. When I see that a page is getting attention, I go back to it to improve it.

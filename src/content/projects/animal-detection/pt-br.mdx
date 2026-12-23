@@ -1,0 +1,35 @@
+---
+title: "Detecção de animais"
+summary: "Uma câmera que manda um alerta quando um animal aparece. Meu último projeto da faculdade, em que fui o arquiteto do grupo."
+date: "Aug 10 2025"
+tags:
+- IoT
+- Python
+- FastAPI
+- MQTT
+- TimescaleDB
+- MinIO
+- React
+- Grafana
+lang: "pt-br"
+links:
+- text: "Código"
+  href: "https://github.com/Ryrden/iot-animal-detection-alerts"
+card:
+  label: "Uma câmera que manda um alerta quando um animal aparece"
+  headline: "Um sistema de detecção de animais que desenhei com o que estava aprendendo no Nubank."
+  body: "Fui o arquiteto do grupo e fiz quase toda a integração, o banco de dados e o armazenamento das imagens. Rodei com uma câmera e ele detectou alguns animais."
+  facts:
+  - "2025"
+  - "Projeto em grupo, fui o arquiteto"
+---
+
+<Visual name="animal-diagram" />
+
+Fizemos este sistema em grupo para a disciplina de Internet das Coisas, e foi o meu último projeto da faculdade. Ele recebe as imagens de uma câmera, identifica quando aparece um animal e manda um alerta no Telegram. Como eu já estava no Nubank, aprendendo bastante sobre arquitetura, quis levar isso para o grupo.
+
+A gente fazia as reuniões no Miro, e foi lá que desenhei o fluxo com o time. A ideia inicial era rodar o modelo que identifica os animais em um Raspberry Pi, mas ficou pesado demais. Então passamos o modelo para um servidor, e a ESP32 manda as imagens direto para ele. Ela conseguiu dar conta disso, apesar de esquentar bastante.
+
+No servidor, separamos a detecção, a gravação no banco e o envio do alerta em partes que conversam por tópicos. Assim, se o Telegram demorar para responder, as detecções continuam sendo gravadas, e dá para incluir outro tipo de alerta sem mexer no resto. Eu fiz quase toda essa integração, o banco de dados e o armazenamento das imagens, e deleguei a parte do Telegram e o hardware. Foi cuidando das imagens que aprendi que elas não vão para o banco: ficam em um armazenamento separado, no caso o MinIO, e o banco guarda só a referência.
+
+Com tudo ligado, rodei com uma câmera e o sistema detectou alguns animais. A ideia era crescer a partir dali, com o Raspberry Pi coletando imagens de outras câmeras da rede e o sistema cobrindo as câmeras da faculdade, mas a burocracia impediu. Tenho vontade de voltar a mexer nele um dia.

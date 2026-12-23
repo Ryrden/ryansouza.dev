@@ -1,0 +1,39 @@
+---
+title: "Lichess4Chess"
+summary: "Extensão open source que abre suas partidas do Chess.com no Lichess para analisar de graça. Cerca de 130 usuários."
+date: "May 03 2025"
+tags:
+- React
+- Typescript
+- Chrome Extension
+- Open Source
+- Hacktoberfest
+lang: "pt-br"
+links:
+- text: "Chrome Web Store"
+  href: "https://chromewebstore.google.com/detail/lichess4chess/jenelhcabimbmbhoeejapoapolemplop"
+- text: "Código"
+  href: "https://github.com/Ryrden/lichess4chess"
+card:
+  label: "Extensão de navegador que abre suas partidas do Chess.com no Lichess"
+  headline: "Análise grátis para partidas do Chess.com, feita quando eu não podia pagar a assinatura."
+  body: "Comecei na faculdade, antes de usar IA. No Hacktoberfest de 2025 procurei contribuidores e revisei o código de quatro pessoas, algumas em outros fusos horários."
+  facts:
+  - "Cerca de 130 usuários"
+  - "Nota 5,0 na Chrome Web Store"
+  - "Open source, TypeScript e React"
+---
+
+![Janela da extensão Lichess4Chess](../../../assets/projects/lichess4chess-cover.png)
+
+Na faculdade eu jogava no Chess.com e queria melhorar, mas não tinha dinheiro para a assinatura, e de graça só dava para analisar uma partida por dia. O Lichess faz a análise de graça, só que eu preferia jogar no Chess.com. A extensão é basicamente a ponte entre os dois: ela leva a sua partida de um site para o outro com um clique, ou sozinha, se você ativar essa opção.
+
+Fiz a primeira versão antes de usar IA e foi bem difícil. A documentação do Google ensina a criar extensão com HTML puro e eu queria algo reativo, então achei um modelo open source de extensão em React e fui modificando até chegar no que eu precisava. No caminho acabei aprendendo sobre a engenharia do xadrez também, como o PGN, que é o formato em que as partidas são escritas, e o Minimax, que é o algoritmo na base das engines.
+
+Publiquei ainda na faculdade, mas com poucos acessos. Como eu participava do Hacktoberfest todo ano, em 2025 decidi inscrever a extensão e entrei no Discord do evento para procurar contribuidores. Quatro pessoas mandaram código, e eu revisei os pull requests conversando direto com elas, foi a primeira vez que trabalhei com gente em outros fusos horários. Uma delas fez a importação de partidas de dentro do Lichess, e outra fez o botão que aparece junto com o de revisão do Chess.com. Todas têm crédito no README e na tela de configurações da extensão.
+
+Esse botão, aliás, mostra bem como é manter a extensão. Ela lê o HTML do Chess.com para saber quando a partida começa ou termina, e o site muda bastante. Em outubro de 2026 eles mudaram a tag do botão de revisão, e o nosso, que fica junto dele, sumiu da tela. Tive que mudar o jeito de encontrar o botão para depender menos dos nomes que eles trocam, e agora tem um teste que usa uma cópia da página deles. E quando vejo os acessos caindo, já sei que alguma coisa quebrou de novo.
+
+Ainda mantenho ela até hoje. Depois de formado melhorei muita coisa com IA, os acessos subiram e agora são cerca de 130 usuários. O logo é a parte de que mais gosto, fiz no papel e depois refinei as cores e a tipografia com o Claude Design.
+
+![Logo do Lichess4Chess: um peão verde na frente de um cavalo escuro](../../../assets/projects/lichess4chess-logo.png)

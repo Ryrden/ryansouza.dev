@@ -1,0 +1,49 @@
+---
+title: "Servidor HTTP"
+summary: "Um servidor HTTP feito do zero em Python, só com sockets e threads, para entender o que acontece por baixo dos frameworks."
+date: "Jul 25 2024"
+tags:
+- Python
+- HTTP
+- Sockets
+- Threads
+- CodeCrafters
+lang: "pt-br"
+links:
+- text: "Código"
+  href: "https://github.com/Ryrden/http-server-python"
+- text: "CodeCrafters (link de indicação)"
+  href: "https://app.codecrafters.io/r/smiling-goat-493044"
+card:
+  label: "Feito do zero em Python"
+  headline: "Um servidor HTTP que fiz para entender o que acontece por baixo dos frameworks."
+  body: "Eu já tinha feito várias APIs e queria saber o que o Express fazia por baixo dos panos. Fiz em Python, usando só sockets e threads."
+  facts:
+  - "2024"
+  - "Python, sem framework"
+---
+
+Eu já tinha feito várias APIs e comecei a me perguntar: por que eu inicio o Express desse jeito? O que acontece por baixo dos panos? Foi aí que achei o CodeCrafters, um site com desafios em que você reconstrói ferramentas que já usa, e fiz o do servidor HTTP em Python.
+
+O que mais me chamou a atenção é que, na prática, tudo é leitura de texto e bytes, em um padrão que todo mundo segue. O cliente manda algo assim:
+
+```http
+GET /echo/hello HTTP/1.1
+Host: localhost:4221
+```
+
+E o servidor responde no mesmo formato:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: text/plain
+Content-Length: 5
+
+hello
+```
+
+A primeira linha da requisição tem o método e o caminho. Depois vêm os cabeçalhos, e o corpo fica separado deles por uma linha em branco. Então o trabalho do servidor é basicamente ler esse texto, entender o que foi pedido e escrever a resposta.
+
+Fiz isso só com sockets e threads, sem framework. Cada conexão ganha uma thread, que lê a requisição, responde e fecha a conexão. Seguindo as etapas do desafio, ele passou também a ler e gravar arquivos e a comprimir a resposta com gzip quando o cliente aceita.
+
+Se você também tem essa curiosidade, recomendo o CodeCrafters. Este é o [meu link de indicação](https://app.codecrafters.io/r/smiling-goat-493044).

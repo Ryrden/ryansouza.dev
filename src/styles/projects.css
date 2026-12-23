@@ -1,0 +1,73 @@
+/* Colors of the project cards and of the drawings inside the stories */
+.tone {
+  --strong: #000000;
+  --muted: #5f5f5f;
+  --line: rgb(0 0 0 / 0.16);
+  --row: #f1f1f1;
+  --row-text: #4a4a4a;
+  --mark: #000000;
+  --mark-strong: #ffffff;
+  --mark-text: #d4d4d4;
+}
+
+html.dark .tone {
+  --strong: #ffffff;
+  --muted: #a3a3a3;
+  --line: #333333;
+  --row: #1b1b1b;
+  --row-text: #b5b5b5;
+  --mark: #ffffff;
+  --mark-strong: #000000;
+  --mark-text: #333333;
+}
+
+.tone {
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+/* These have colors of their own, so they look the same in the light and dark themes */
+html .tone.tone-amortiza {
+  --strong: #ffffff;
+  --accent: #8ff0dd;
+  --muted: #a8cfc6;
+  background: #00201b;
+  color: #cfe6e0;
+  border-color: transparent;
+}
+
+html .tone.tone-chess {
+  --strong: #17181c;
+  --accent: #2448a8;
+  --muted: #5b5d66;
+  background: #f6f2ea;
+  color: #44464d;
+  border-color: transparent;
+}
+
+html .tone.tone-templens {
+  --strong: #ffffff;
+  --accent: #ff6a5e;
+  --muted: #9da1ad;
+  background: #121317;
+  color: #b9bcc6;
+  border-color: #2b2d35;
+}
+
+html .tone.tone-lichess {
+  --strong: #ffffff;
+  --accent: #4ade80;
+  --muted: #a9b2c1;
+  background: #111827;
+  color: #c3cad6;
+  border-color: transparent;
+}
+
+html .tone.tone-color {
+  --strong: #ffffff;
+  --muted: #dbe5ff;
+  background: rgb(36, 84, 201);
+  color: #eef3ff;
+  border-color: transparent;
+}

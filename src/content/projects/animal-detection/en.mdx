@@ -1,0 +1,35 @@
+---
+title: "Animal detection alerts"
+summary: "A camera that sends an alert when an animal shows up. My last project in college, where I was the architect of the group."
+date: "Aug 10 2025"
+tags:
+- IoT
+- Python
+- FastAPI
+- MQTT
+- TimescaleDB
+- MinIO
+- React
+- Grafana
+lang: "en"
+links:
+- text: "Code"
+  href: "https://github.com/Ryrden/iot-animal-detection-alerts"
+card:
+  label: "A camera that sends an alert when an animal shows up"
+  headline: "An animal detection system I designed with what I was learning at Nubank."
+  body: "I was the architect of the group and did almost all the integration, the database and the image storage. I ran it with a camera and it detected some animals."
+  facts:
+  - "2025"
+  - "Group project, I was the architect"
+---
+
+<Visual name="animal-diagram" />
+
+We made this system as a group for the Internet of Things class, and it was my last project in college. It receives images from a camera, identifies when an animal shows up and sends an alert on Telegram. Since I was already at Nubank, learning a lot about architecture, I wanted to take that to the group.
+
+We had our meetings on Miro, and that's where I drew the flow with the team. The initial idea was to run the model that identifies the animals on a Raspberry Pi, but it was too heavy. So we moved the model to a server, and the ESP32 sends the images straight to it. The board could handle that, although it gets quite hot.
+
+On the server, we separated the detection, the writing to the database and the sending of the alert into parts that talk through topics. This way, if Telegram takes long to answer, the detections keep being saved, and we can add another type of alert without touching the rest. I did almost all of this integration, the database and the image storage, and delegated the Telegram part and the hardware. It was working on the images that I learned they don't go in the database: they stay in a separate storage, in this case MinIO, and the database only keeps the reference.
+
+With everything connected, I ran it with a camera and the system detected some animals. The idea was to grow from there, with the Raspberry Pi collecting images from other cameras on the network and the system covering the cameras on campus, but bureaucracy got in the way. I'd like to work on it again someday.

@@ -1,0 +1,34 @@
+---
+title: "TempLens"
+summary: "Windows app that shows the temperature of a PC, keeps a history and controls the fans. In development, running on my own machine."
+date: "Dec 19 2026"
+tags:
+- C#
+- .NET
+- Windows
+- Hardware
+- Claude Code
+lang: "en"
+card:
+  label: "Windows app for temperature and fan control"
+  headline: "My new PC did not show its temperature, so I am making a program for that."
+  body: "It keeps the temperature history, shows how the PC reacts when I open a heavy game and controls the speed of the fans."
+  facts:
+  - "In development, running on my own PC"
+  - "Open source when it's ready"
+  - "C# and .NET"
+---
+
+![TempLens dashboard in demo mode, with the processor at 71 degrees and the graphics card at 88](../../../assets/projects/templens.png)
+
+I traded a gaming laptop for a desktop PC and missed something that came ready on the laptop: the temperature monitor with fan control. The PC has nothing like that built in, and it was also very loud. Of course I could install an existing program, but I had already bought a part to control the speed of the fans and I wanted to make my own.
+
+TempLens is still in development, but I already use it every day I turn the PC on.
+
+The first part was getting back what I used to see on the laptop. It shows the temperature of the processor, the graphics card, the motherboard and the drives, and marks on the chart the time when a game or program was opened, so I can see how the PC reacts when I open a heavy game. The history goes back up to 90 days and can also be saved to CSV, because over time I want to know if the way I use the PC is shortening the life of its parts.
+
+![Temperature chart of a whole day, with marks showing when a game opened](../../../assets/projects/templens-hover.png)
+
+Then came the fan control, which needs a lot more care, because a mistake there can overheat the computer. That's why the program only controls a fan when I choose it, and the case fans never go below 30%. If the temperature goes over the limit, or if the sensor stays 5 seconds without answering, the fan goes to 100%, and when I close the program the control goes back to the PC. All these rules have automated tests.
+
+The process is the same one I used in Amortiza and Chess Roadmap, that is, I write the spec of each feature and the AI agents implement it. I haven't released it yet because I want to use it on my PC for a few months and make sure everything is right, and after that it will be open source.
