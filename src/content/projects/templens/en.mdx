@@ -21,20 +21,20 @@ card:
 
 ![TempLens dashboard in demo mode, with the processor at 71 degrees and the graphics card at 88](../../../assets/projects/templens.png)
 
-I traded a gaming laptop for a desktop PC and missed something the laptop already came with, a temperature monitor with fan control. The PC has nothing like that built in, and it was very loud. I bought a part to control the speed of the fans and, instead of installing an existing program, I wanted to make my own.
+I traded a gaming laptop for a desktop PC and missed something that came ready on the laptop: the temperature monitor with fan control. The PC has nothing like that built in, and it was also very loud. Of course I could install an existing program, but I had already bought a part to control the speed of the fans and I wanted to make my own.
 
 TempLens is still in development, but I already use it every day I turn the PC on.
 
-## Temperature and history
+## What does it show?
 
-It shows the temperature of the processor, the graphics card, the motherboard and the drives, and marks on the chart the time when a game or program was opened. That way I can see how the PC reacts when I open a heavy game. The history goes back up to 90 days and can also be saved to CSV. Over time I want to know if the way I use the PC is shortening the life of its parts.
+It shows the temperature of the processor, the graphics card, the motherboard and the drives, and marks on the chart the time when a game or program was opened. This way I can see how the PC reacts when I open a heavy game, for example. The history goes back up to 90 days and can also be saved to CSV, because over time I want to answer one question: is the way I use the PC shortening the life of its parts?
 
 ![Temperature chart of a whole day, with marks showing when a game opened](../../../assets/projects/templens-hover.png)
 
-## Fan control
+## And the fan control?
 
-This is the part that needs the most care, because a mistake can overheat the computer. By default the program does not control anything, it only starts when I choose a fan. The case fans never go below 30%. If the temperature goes over the limit, or if the sensor stays 5 seconds without answering, the fan goes to 100%. When I close the program, the control goes back to the PC. These rules have automated tests.
+This is the part that needs the most care, because a mistake can overheat the computer. By default the program doesn't control anything, that only starts when I choose a fan, and the case fans never go below 30%. And what if the temperature goes over the limit, or the sensor stays 5 seconds without answering? Then the fan goes to 100%. When I close the program, the control goes back to the PC. All these rules have automated tests.
 
-## How I am building it
+## How I'm building it
 
-I use the same process as in Amortiza and Chess Roadmap: I write the spec of each feature and AI agents implement it. I want to use it for a few months to make sure everything is right, and then I will release it as open source.
+I use the same process as in Amortiza and Chess Roadmap, that is, I write the spec of each feature and the AI agents implement it. I want to use it for a few months to make sure everything is right, and then I'll release it as open source.

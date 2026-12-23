@@ -21,20 +21,20 @@ card:
 
 ![Painel do TempLens em modo de demonstração, com o processador a 71 graus e a placa de vídeo a 88](../../../assets/projects/templens.png)
 
-Troquei um notebook gamer por um PC e senti falta de uma coisa que o notebook já trazia, que era o monitor de temperatura com controle das ventoinhas. O PC não tem nada disso nativo e fazia muito barulho. Comprei uma peça para controlar a velocidade das ventoinhas e, em vez de instalar um programa pronto, quis fazer o meu.
+Troquei um notebook gamer por um PC e senti falta de uma coisa que no notebook já vinha pronta: o monitor de temperatura com controle das ventoinhas. O PC não tem nada disso nativo, e ainda fazia muito barulho. Claro que eu podia instalar um programa pronto, mas eu já tinha comprado uma peça para controlar a velocidade das ventoinhas e quis fazer o meu.
 
 O TempLens ainda está em desenvolvimento, mas já uso todo dia que ligo o PC.
 
-## Temperatura e histórico
+## O que ele mostra?
 
-Ele mostra a temperatura do processador, da placa de vídeo, da placa-mãe e dos discos, e marca no gráfico a hora em que um jogo ou programa abriu. Assim consigo ver como o PC reage quando abro um jogo pesado. O histórico guarda até 90 dias e também pode ser gravado em CSV. Com o tempo quero saber se o jeito que uso o PC está encurtando a vida útil das peças.
+Ele mostra a temperatura do processador, da placa de vídeo, da placa-mãe e dos discos, e marca no gráfico a hora em que um jogo ou programa abriu. Assim consigo ver como o PC reage quando abro um jogo pesado, por exemplo. O histórico guarda até 90 dias e também pode ser gravado em CSV, porque com o tempo quero responder uma pergunta: será que o jeito que uso o PC está encurtando a vida útil das peças?
 
 ![Gráfico de temperatura de um dia inteiro, com marcas de quando um jogo abriu](../../../assets/projects/templens-hover.png)
 
-## Controle das ventoinhas
+## E o controle das ventoinhas?
 
-Essa é a parte que pede mais cuidado, porque um erro pode superaquecer o computador. Por padrão o programa não controla nada, isso só começa quando eu escolho uma ventoinha. As do gabinete nunca ficam abaixo de 30%. Se a temperatura passar do limite, ou se o sensor ficar 5 segundos sem responder, a ventoinha vai para 100%. Quando fecho o programa, o controle volta para o PC. Essas regras têm testes automatizados.
+Aqui é a parte que pede mais cuidado, porque um erro pode superaquecer o computador. Por padrão o programa não controla nada, isso só começa quando eu escolho uma ventoinha, e as do gabinete nunca ficam abaixo de 30%. E se a temperatura passar do limite, ou o sensor ficar 5 segundos sem responder? Aí a ventoinha vai para 100%. Quando fecho o programa, o controle volta para o PC. Todas essas regras têm testes automatizados.
 
 ## Como estou fazendo
 
-Uso o mesmo processo do Amortiza e do Chess Roadmap: escrevo a especificação de cada função e os agentes de IA implementam. Quero usar por alguns meses para garantir que está tudo certo, e depois vou lançar como open source.
+Uso o mesmo processo do Amortiza e do Chess Roadmap, isto é, escrevo a especificação de cada função e os agentes de IA implementam. Quero usar por alguns meses para garantir que está tudo certo, e depois vou lançar como open source.

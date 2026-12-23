@@ -26,26 +26,26 @@ card:
 
 ![Janela da extensão Lichess4Chess](../../../assets/projects/lichess4chess-cover.png)
 
-Na faculdade eu jogava no Chess.com e queria melhorar, mas não tinha dinheiro para a assinatura, e de graça só dava para analisar uma partida por dia. O Lichess faz a análise de graça, só que eu preferia jogar no Chess.com. A extensão leva a partida de um site para o outro com um clique, ou sozinha, se você ativar essa opção.
+Na faculdade eu jogava no Chess.com e queria melhorar, mas não tinha dinheiro para a assinatura, e de graça só dava para analisar uma partida por dia. O Lichess faz a análise de graça, só que eu preferia jogar no Chess.com. A extensão é basicamente a ponte entre os dois: ela leva a sua partida de um site para o outro com um clique, ou sozinha, se você ativar essa opção.
 
-## Primeira versão
+## A primeira versão
 
-Fiz antes de usar IA e foi bem difícil. A documentação do Google ensina a criar extensão com HTML puro e eu queria algo reativo, então achei um modelo open source de extensão em React e fui modificando até chegar no que eu precisava. Nesse processo aprendi sobre o PGN, que é o formato em que as partidas são escritas, e sobre o Minimax, o algoritmo que está na base das engines de xadrez.
+Fiz antes de usar IA e foi bem difícil. A documentação do Google ensina a criar extensão com HTML puro e eu queria algo reativo, então achei um modelo open source de extensão em React e fui modificando até chegar no que eu precisava. Nesse processo acabei aprendendo sobre a engenharia do xadrez também, como o `PGN`, que é o formato em que as partidas são escritas, e o `Minimax`, que é o algoritmo na base das engines.
 
 Publiquei ainda na faculdade, com poucos acessos. Depois de formado voltei nela, melhorei muita coisa com IA e os acessos subiram.
 
 ## Hacktoberfest 2025
 
-Eu participava do Hacktoberfest todo ano, e em 2025 inscrevi o meu projeto. Entrei no Discord do evento para procurar contribuidores e quatro pessoas mandaram código. Revisei os pull requests conversando direto com elas. Em um deles pedi uma mudança, a gente alinhou pelo Discord e a pessoa ajustou. Foi a primeira vez que trabalhei com gente em outros fusos horários.
+Eu participava do Hacktoberfest todo ano e em 2025 decidi inscrever o meu projeto. Entrei no Discord do evento para procurar contribuidores, e quatro pessoas mandaram código. Revisei os pull requests conversando direto com elas, inclusive em um deles pedi uma mudança, a gente alinhou pelo Discord e a pessoa ajustou. Foi a primeira vez que trabalhei com gente em outros fusos horários.
 
 A importação de partidas de dentro do Lichess foi feita por uma dessas pessoas, e o botão que aparece junto com o de revisão do Chess.com foi feito por outra. Dei crédito a todas no README e na tela de configurações da extensão.
 
-## Manutenção
+## Como eu sei que alguma coisa quebrou?
 
-A extensão lê o HTML do Chess.com para saber quando a partida começa ou termina, e o site muda bastante. Quando vejo que os acessos caíram, já sei que alguma coisa quebrou. Em outubro de 2026, por exemplo, eles mudaram a tag do botão de revisão e o que leva para o Lichess sumiu da tela. Tive que mudar o jeito de encontrar o botão para depender menos dos nomes que eles trocam, e agora tem um teste que usa uma cópia da página deles.
+A extensão lê o HTML do Chess.com para saber quando a partida começa ou termina, e o site muda bastante. Na prática, quando os acessos caem eu já sei que alguma coisa quebrou. Por exemplo, em outubro de 2026 eles mudaram a tag do botão de revisão e o que leva para o Lichess sumiu da tela. Tive que mudar o jeito de encontrar o botão para depender menos dos nomes que eles trocam, e agora tem um teste que usa uma cópia da página deles.
 
 ## Logo
 
-Fiz o logo no papel e depois refinei as cores e a tipografia com o Claude Design. É a parte de que mais gosto no projeto.
+O logo eu fiz no papel e depois refinei as cores e a tipografia com o Claude Design. É a parte de que mais gosto no projeto.
 
 ![Logo do Lichess4Chess: um peão verde na frente de um cavalo escuro](../../../assets/projects/lichess4chess-logo.png)

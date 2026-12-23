@@ -23,18 +23,18 @@ card:
   - "Python, sem framework"
 ---
 
-Eu já tinha feito várias APIs e comecei a me perguntar por que iniciava o Express daquele jeito e o que acontecia por baixo dos panos. Achei o CodeCrafters, um site com desafios em que você reconstrói ferramentas que já usa, e fiz o do servidor HTTP em Python.
+Eu já tinha feito várias APIs e comecei a me perguntar: por que eu inicio o Express desse jeito? O que acontece por baixo dos panos? Foi aí que achei o CodeCrafters, um site com desafios em que você reconstrói ferramentas que já usa, e fiz o do servidor HTTP em Python.
 
-## Requisição e resposta
+## Afinal, o que é uma requisição?
 
-O que mais me chamou a atenção é que, na prática, tudo é leitura de texto e bytes, em um padrão que todo mundo segue. O cliente manda isto:
+O que mais me chamou a atenção é que, na prática, tudo é leitura de texto e bytes, em um padrão que todo mundo segue. Olha só o que o cliente manda:
 
 ```http
 GET /echo/hello HTTP/1.1
 Host: localhost:4221
 ```
 
-E o servidor responde isto:
+E o que o servidor responde:
 
 ```http
 HTTP/1.1 200 OK
@@ -46,8 +46,8 @@ hello
 
 A primeira linha da requisição tem o método e o caminho. Depois vêm os cabeçalhos, e o corpo fica separado deles por uma linha em branco.
 
-## O servidor
+## Como o servidor funciona
 
-Usei só sockets e threads, sem framework. Cada conexão ganha uma thread, que lê a requisição, responde e fecha a conexão. Ele também lê e grava arquivos, e comprime a resposta com gzip quando o cliente aceita.
+Usei só `sockets` e `threads`, sem framework. Cada conexão ganha uma thread, que lê a requisição, responde e fecha a conexão. Ele também lê e grava arquivos, e comprime a resposta com gzip quando o cliente aceita.
 
-Recomendo o CodeCrafters para quem tem a mesma curiosidade. Este é o [meu link de indicação](https://app.codecrafters.io/r/smiling-goat-493044).
+Se você também tem essa curiosidade, recomendo o CodeCrafters. Este é o [meu link de indicação](https://app.codecrafters.io/r/smiling-goat-493044).

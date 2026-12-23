@@ -29,9 +29,9 @@ Fiz este sistema com dois colegas com quem já tinha trabalhado, como projeto fi
 
 Dividimos o trabalho em consultas, front-end e integração da API com o banco, e fomos revezando para o conhecimento não ficar preso em uma pessoa. Participei das três partes.
 
-## Banco de dados
+## O banco faz quase tudo
 
-Como a disciplina era de banco, quase tudo acontece no Postgres, com triggers, funções, índices e transações. Quando um piloto ou uma escuderia é cadastrado, por exemplo, um trigger cria o usuário para entrar no sistema. Administrador, escuderia e piloto têm relatórios diferentes. Este conta as vitórias de um piloto por corrida, por ano e no total:
+Como a disciplina era de banco de dados, quase tudo acontece no Postgres, com triggers, funções, índices e transações. Por exemplo, quando um piloto ou uma escuderia é cadastrado, um `trigger` cria o usuário para entrar no sistema. Administrador, escuderia e piloto têm relatórios diferentes, e este aqui conta as vitórias de um piloto por corrida, por ano e no total:
 
 ```sql
 SELECT COUNT(*) AS wins, ra.year, ra.name
@@ -42,8 +42,8 @@ WHERE rs.driverid = $1
 GROUP BY ROLLUP (ra.year, ra.name);
 ```
 
-Lembro de uma consulta que não retornava exatamente o que a gente queria, e foi bem difícil encontrar o erro. Também foi nesse projeto que aprendemos a usar window functions.
+Lembro de uma consulta que não retornava exatamente o que a gente queria, e foi bem difícil encontrar o erro. Também foi nesse projeto que aprendemos a usar `window functions`.
 
-## Por que não usamos React
+## Por que não usamos React?
 
-A gente já trabalhava com React, mas aqui a tela só precisava mostrar o que vinha do banco. Como já estávamos em Python e o prazo era curto, renderizamos as páginas no servidor com Flask e Jinja.
+A gente já trabalhava com React, mas se tudo ficava no banco e a tela só precisava mostrar o resultado, não tinha motivo para usar. Como já estávamos em Python e o prazo era curto, renderizamos as páginas no servidor com Flask e Jinja.

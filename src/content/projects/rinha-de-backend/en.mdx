@@ -24,13 +24,13 @@ card:
 
 <Visual name="rinha-diagram" />
 
-Rinha de Backend is a Brazilian competition where everyone builds the same API, which then goes through a stress test. In the early 2024 edition it was an API for credits and debits, with a statement, where no client could go over their limit. The whole system, counting the database and the load balancer, had to run on 1.5 CPU and 550 MB of memory.
+Rinha de Backend is a Brazilian competition where everyone builds the same API and then it goes through a stress test. In the early 2024 edition, the API received credits and debits and returned a statement, and no client could go over their limit. It seems simple, but the whole system, counting the database and the load balancer, had to run on **1.5 CPU and 550 MB of memory**.
 
-I joined because I was active in the Brazilian dev community on Twitter and everybody was talking about it. I had already seen the previous edition and the project of a finalist who used Go. I sent him a message on LinkedIn asking if I could use his folder structure and architecture as a base, and he said yes.
+I joined because I was active in the Brazilian dev community on Twitter and everybody was talking about it. I had already seen the previous edition and the project of a finalist who used Go, so I sent him a message on LinkedIn asking if I could use his folder structure and architecture as a base, and he said yes.
 
-## Concurrency
+## What if two debits arrive at the same time?
 
-The main problem is when two debits from the same client arrive at the same time. If both read the balance before one of them writes, the client goes over the limit. I studied optimistic and pessimistic locking and used the pessimistic one: the first transaction locks the client's row with `FOR UPDATE` and the second one waits. Since the lock is in Postgres, it works even with two copies of the API running.
+This is the main problem of the competition. Imagine two debits from the same client arriving together: if both read the balance before one of them writes, the client goes over the limit. I studied `optimistic locking` and `pessimistic locking` and used the pessimistic one, that is, the first transaction locks the client's row with `FOR UPDATE` and the second one waits:
 
 ```sql
 BEGIN;
@@ -41,14 +41,16 @@ INSERT INTO transactions(client_id, amount, kind, description)
 COMMIT;
 ```
 
-## Stress testing
+Since the lock is in Postgres, it works even with two copies of the API running.
 
-I worked on this every day, always running the stress test with Gatling, and I could not get to the maximum score. I thought the problem was Redis, and I added it and removed it twice in two weeks (you can see it in the commits).
+## Why couldn't I reach the maximum score?
 
-I asked several people for help. One of them was a staff engineer from iFood, a big Brazilian delivery company, who was also sharing his experience on LinkedIn. I sent him a message and he helped me find the cause, which was Windows. I was running everything on it and it was heavier. When I ran it on Linux, without changing the architecture, it hit 100%.
+I worked on this every day, always running the stress test with Gatling, and I couldn't get there. I thought the problem was Redis, and I even added and removed it twice in two weeks (you can see it in the commits).
+
+I asked several people for help, and one of them was a staff engineer from iFood, a big Brazilian delivery company, who was also sharing his experience on LinkedIn. I sent him a message and he helped me find the cause, which was actually Windows. I was running everything on it and it was heavier. When I ran it on Linux, without changing the architecture, it hit 100%.
 
 ## Result
 
-The official run had 61,503 requests in about 4 minutes, with no failures, and 99% of them were answered in 4 ms or less. It is the project where I learned the most about concurrency and stress testing.
+The official run had 61,503 requests in about 4 minutes, without any failure, and 99% of them were answered in 4 ms or less. It was the project where I learned the most about concurrency and stress testing.
 
 <Visual name="rinha-result" />

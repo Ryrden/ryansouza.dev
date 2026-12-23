@@ -25,17 +25,17 @@ card:
 
 ![Primeira visita ao Chess Roadmap, com um nível aberto e o próximo tópico em destaque](../../../assets/projects/chess-roadmap.png)
 
-Xadrez é um hobby antigo meu. Parei na faculdade porque os adversários eram bons demais e voltei depois de formado, estudando por vídeos e artigos. Tem muito conteúdo bom, mas ele está espalhado, e eu nunca sabia o que deveria ver primeiro. Fiz o Chess Roadmap para organizar isso, e também uso o site para resumir o que vou aprendendo enquanto jogo.
+Xadrez é um hobby antigo meu. Na faculdade eu desisti porque os adversários eram bons demais, e só voltei depois de formado, estudando por vídeos e artigos. O que percebi é que existe muito conteúdo bom, mas ele está todo espalhado e você nunca sabe o que deveria estudar primeiro. Então fiz o Chess Roadmap para organizar isso, e também uso o site para resumir o que vou aprendendo enquanto jogo.
 
-Cada tópico tem um texto curto e links para estudar e praticar em outros sites, inclusive no Chess.com e no Lichess, com quem não quero competir.
+Claro, não quero competir com o Chess.com ou com o Lichess. Na verdade, cada tópico tem um texto curto e links para você estudar e praticar em outros sites, inclusive nesses dois.
 
-## Desenvolvimento com agentes de IA
+## Um dia e meio até o lançamento
 
-Eu tinha acabado de fazer o Amortiza com especificações e aqui comecei a trabalhar com vários agentes de IA ao mesmo tempo. Um pesquisa sobre o jogo, outro cuida do design, outro programa e outro testa. Mexi muito pouco no código, e o site foi ao ar em um dia e meio. Eu queria lançar o mais rápido possível, já com métricas, e melhorar o site de acordo com o uso.
+Eu tinha acabado de fazer o Amortiza usando especificações, e aqui aprendi também a trabalhar com vários agentes de IA ao mesmo tempo: um pesquisa sobre o jogo, outro cuida do design, outro programa e outro testa. Mexi muito pouco no código. A ideia era lançar o mais rápido possível, já com métricas, e ir melhorando o site de acordo com o uso.
 
-## Conteúdo separado do código
+## Por que o texto fica fora do código?
 
-A arquitetura foi decisão minha: todo o texto fica em arquivos JSON, um para cada nível do mapa, com os 5 idiomas juntos. Assim dá para corrigir uma frase ou traduzir um tópico sem mexer nos componentes.
+Essa foi a decisão de arquitetura que tomei. Cada nível do mapa é um arquivo JSON com os textos dos 5 idiomas juntos, olha só um exemplo resumido:
 
 ```json
 {
@@ -46,12 +46,14 @@ A arquitetura foi decisão minha: todo o texto fica em arquivos JSON, um para ca
 }
 ```
 
-O build confere se falta alguma tradução e se os lances dos tabuleiros são válidos. Também decidi não ter servidor, porque eu não queria um projeto do tamanho do Amortiza.
+Com isso, para corrigir uma frase ou traduzir um tópico eu não preciso mexer em nenhum componente, e o build falha se faltar uma tradução ou se algum lance dos tabuleiros não for válido. Também decidi não ter servidor, porque eu não queria um projeto do tamanho do Amortiza.
 
-## Mudanças depois do lançamento
+## O que mudou com o uso
 
-O tempo que as pessoas passavam no site era muito baixo. Principalmente no celular, elas iam rolando a tela para ver o mapa inteiro, viam que era muita coisa e desistiam, achando o jogo ainda mais difícil de aprender. Me inspirei no Duolingo e quebrei o conteúdo em tópicos menores, com um nível aberto por vez. Isso é recente, então ainda estou acompanhando os números. Quando vejo nas métricas que uma página está ganhando atenção, volto nela para melhorar.
+O tempo que as pessoas passavam no site era muito baixo. Principalmente no celular, elas iam rolando a tela para ver o mapa inteiro, viam que era muita coisa e desistiam, achando o xadrez ainda mais difícil de aprender. Me inspirei no Duolingo e quebrei o conteúdo em tópicos menores, com um nível aberto por vez. Essa mudança é recente, então ainda estou acompanhando os números, e quando vejo nas métricas que uma página está ganhando atenção, volto nela para melhorar.
 
 ![Um tópico aberto no mapa, com um texto curto e um tabuleiro](../../../assets/projects/chess-roadmap-topic.png)
 
-A ordem dos tópicos também mudou. Montei a primeira versão a partir de sinopses de livros e da divisão entre abertura, meio-jogo e final, e consigo garantir o conteúdo até o meu nível de jogo. Para o resto, pedi que jogadores mais experientes do Reddit avaliassem. Com o que eles falaram e com o Steps Method, um curso holandês de xadrez, mudei os níveis de lugar. O mate com a dama foi do nível 6 para o 1, conferir o lance antes de jogar foi do 5 para o 3 e os finais básicos foram do 6 para o 4. Já Lucena e Philidor, que são finais mais difíceis, foram para um nível novo de finais avançados.
+## E como eu sei que a ordem está certa?
+
+Montei a primeira versão a partir de sinopses de livros e da divisão clássica entre abertura, meio-jogo e final, e até o meu nível de jogo eu consigo garantir o conteúdo. Para o resto, pedi que jogadores mais experientes do Reddit avaliassem. Com o que eles falaram e com o Steps Method, que é um curso holandês de xadrez, mudei vários tópicos de lugar. O mate com a dama foi do nível 6 para o 1, conferir o lance antes de jogar foi do 5 para o 3 e os finais básicos foram do 6 para o 4. Já Lucena e Philidor, que são finais mais difíceis, foram para um nível novo de finais avançados.

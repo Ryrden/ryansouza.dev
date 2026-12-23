@@ -25,17 +25,17 @@ card:
 
 ![First visit to Chess Roadmap, with one open level and the next topic highlighted](../../../assets/projects/chess-roadmap.png)
 
-Chess is an old hobby of mine. I stopped in college because my opponents were too good, and came back after I graduated, studying with videos and articles. There is a lot of good content, but it is scattered, and I never knew what I should look at first. I made Chess Roadmap to organize that, and I also use it to sum up what I am learning while I play.
+Chess is an old hobby of mine. In college I gave up because my opponents were too good, and I only came back after I graduated, studying with videos and articles. What I noticed is that there is a lot of good content, but it's all scattered and you never know what you should study first. So I made Chess Roadmap to organize that, and I also use the site to summarize what I'm learning while I play.
 
-Each topic has a short text and links to study and practice on other sites, including Chess.com and Lichess, which I am not trying to compete with.
+Of course, I don't want to compete with Chess.com or Lichess. Actually, each topic has a short text and links for you to study and practice on other sites, including those two.
 
-## Building it with AI agents
+## A day and a half to launch
 
-I had just made Amortiza using specs, and here I started working with several AI agents at the same time. One researches the game, another takes care of the design, another writes the code and another tests it. I touched very little of the code, and the site was live in a day and a half. I wanted to launch as fast as possible, already with metrics, and improve the site based on how people used it.
+I had just made Amortiza using specs, and here I also learned to work with several AI agents at the same time: one researches the game, another takes care of the design, another writes the code and another tests it. I touched very little of the code. The idea was to launch as fast as possible, already with metrics, and keep improving the site according to how people used it.
 
-## Content separate from the code
+## Why does the text live outside the code?
 
-The architecture was my decision: all the text lives in JSON files, one for each level of the map, with the 5 languages together. That way I can fix a sentence or translate a topic without touching the components.
+This was the architecture decision I made. Each level of the map is a JSON file with the texts in the 5 languages together, look at this short example:
 
 ```json
 {
@@ -46,12 +46,14 @@ The architecture was my decision: all the text lives in JSON files, one for each
 }
 ```
 
-The build checks if a translation is missing and if the moves on the boards are legal. I also decided not to have a server, because I did not want a project the size of Amortiza.
+With this, to fix a sentence or translate a topic I don't need to touch any component, and the build fails if a translation is missing or if a move on one of the boards isn't legal. I also decided not to have a server, because I didn't want a project the size of Amortiza.
 
-## What changed after the launch
+## What changed with real use
 
-The time people spent on the site was very low. Mostly on phones, they kept scrolling to see the whole map, saw that it was a lot and gave up, thinking the game was even harder to learn. I took inspiration from Duolingo and broke the content into smaller topics, with one level open at a time. This is recent, so I am still following the numbers. When I see in the metrics that a page is getting attention, I go back to it and improve it.
+The time people spent on the site was very low. Mainly on phones, they kept scrolling to see the whole map, saw that it was a lot and gave up, finding chess even harder to learn. I took inspiration from Duolingo and broke the content into smaller topics, with one level open at a time. This change is recent, so I'm still following the numbers, and when I see in the metrics that a page is getting attention, I go back to it to improve it.
 
 ![A topic open on the map, with a short text and a chess board](../../../assets/projects/chess-roadmap-topic.png)
 
-The order of the topics changed too. I put together the first version from book synopses and from the split between opening, middlegame and endgame, and I can vouch for the content up to my own level of play. For the rest, I asked more experienced players on Reddit to review it. With what they told me and with the Steps Method, a Dutch chess course, I moved some levels around. Checkmate with the queen went from level 6 to 1, checking your move before playing it went from 5 to 3 and the basic endgames went from 6 to 4. Lucena and Philidor, which are harder endgames, went to a new level of advanced endgames.
+## And how do I know the order is right?
+
+I put together the first version from book synopses and from the classic split between opening, middlegame and endgame, and up to my own level of play I can vouch for the content. For the rest, I asked more experienced players on Reddit to review it. With what they told me and with the Steps Method, which is a Dutch chess course, I moved several topics around. Checkmate with the queen went from level 6 to 1, checking your move before playing it went from 5 to 3 and the basic endgames went from 6 to 4. As for Lucena and Philidor, which are harder endgames, they went to a new level of advanced endgames.

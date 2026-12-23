@@ -27,28 +27,28 @@ card:
 
 ![Gráfico do Amortiza com o custo total de um financiamento: saldo, juros, encargos e correção](../../../assets/projects/amortiza-cost.png)
 
-Minha mãe tem um financiamento e todo mês me perguntava quanto precisava amortizar para eliminar uma parcela. Com R$ 200 ela eliminava uma num mês, e no mês seguinte os mesmos R$ 200 já não davam. Fui pesquisar e descobri que era por causa da tabela Price, em que a parte da parcela que abate a dívida aumenta todo mês. Fiz o Amortiza para mostrar o valor certo, e hoje ela usa o app sem precisar me perguntar.
+Minha mãe tem um financiamento e todo mês ela me perguntava quanto precisava amortizar para eliminar uma parcela. O problema é que com R$ 200 ela eliminava uma num mês, e no mês seguinte os mesmos R$ 200 já não davam. Fui pesquisar e descobri que era por causa da tabela Price, que é basicamente o sistema em que a parte da parcela que abate a dívida aumenta todo mês, então o valor para eliminar uma parcela também muda. Por isso fiz o Amortiza, que mostra o valor certo, e hoje ela usa o app sem precisar me perguntar.
 
-## Pesquisa
+## O que já existia?
 
-Os sites que já existiam eram complexos demais para eu conseguir ensinar alguém a usar. Então procurei os aplicativos parecidos na Play Store e li as piores avaliações de cada um, para entender do que as pessoas reclamavam. Boa parte do que o app mostra hoje saiu dali: juros, correção mensal, seguros, taxas e até a documentação do imóvel, que costuma pegar as pessoas de surpresa. Também dá para cadastrar um financiamento que já está no meio do caminho.
+Antes de começar, fui ver o que já existia. Os sites eram complexos demais para eu conseguir ensinar alguém a usar, então procurei os aplicativos parecidos na Play Store e li as piores avaliações de cada um, para entender do que as pessoas reclamavam. Boa parte do que o app mostra hoje saiu dali: juros, correção mensal, seguros, taxas e até a documentação do imóvel, que costuma pegar as pessoas de surpresa. E se o seu financiamento já está no meio do caminho, também dá para cadastrar.
 
-## Desenvolvimento com IA
+## Dá para fazer um app sem mexer no código?
 
-Eu queria ver se conseguia fazer um aplicativo sem mexer no código, cuidando só do processo e do design. No começo eu pedia as coisas direto para a IA e testava tudo na mão, e muitas vezes ela fazia mais do que eu tinha pedido. Arrumar isso era bem difícil, então comecei a escrever especificações. Com elas o que eu queria ficou bem definido, e eu sempre relia todas.
+Era isso que eu queria descobrir, cuidando só do processo e do design. No começo eu pedia as coisas direto para a IA e testava tudo na mão, mas ela sempre fazia mais do que eu pedia e arrumar isso era bem difícil. Aí comecei a usar o **desenvolvimento guiado por especificação**, isto é, escrever o que você quer com detalhes antes de a IA programar. Com isso o que eu queria ficou bem definido e, claro, eu sempre relia cada especificação.
 
-As telas eu desenhei no papel, passei para o Claude Design e fui melhorando depois da primeira versão, que ficou pronta em umas duas semanas. O código é praticamente todo da IA. Cerca de 1.100 testes rodam a cada push e me avisam quando uma mudança nova quebra alguma coisa antiga.
+As telas eu desenhei no papel, passei para o Claude Design e fui melhorando depois da primeira versão, que ficou pronta em umas duas semanas. Já o código é praticamente todo da IA, e por isso os testes são tão importantes aqui: são cerca de 1.100 rodando a cada push, então se uma mudança nova quebra alguma coisa antiga, eu fico sabendo.
 
-## Conferindo o cálculo
+## E a conta, está certa?
 
 Comparei o resultado com um financiamento real e os valores bateram. Depois pedi no Reddit, no Twitter e para pessoas próximas que têm financiamento testarem com os dados delas. Para a maioria o valor fez sentido, e com esse retorno incluí os encargos e os valores extras que quase ninguém lembra.
 
-## Recálculo das parcelas
+## O que acontece quando você amortiza?
 
-Quando alguém muda o financiamento ou faz uma amortização extra, o app troca centenas de parcelas no banco e precisa manter o registro das que já foram pagas. Isso roda em uma transação só no Postgres, com o cronograma travado até ela terminar. Se der erro no meio, fica tudo como estava. As regras de acesso também valem dentro da transação, então não dá para alterar o financiamento de outra pessoa.
+Quando você faz uma amortização extra ou muda o financiamento, o app precisa trocar centenas de parcelas no banco sem perder o registro das que já foram pagas. Mas e se der erro no meio? Para isso não ser um problema, tudo roda em uma única **transação** no Postgres, com o cronograma travado até ela terminar, ou seja, ou troca tudo ou fica como estava. As regras de acesso também valem dentro dela, então ninguém consegue alterar o financiamento de outra pessoa.
 
 ![Cronograma no Amortiza, com o valor, os juros e a amortização de cada mês](../../../assets/projects/amortiza-schedule.png)
 
-## Publicação na Play Store
+## Publicando na Play Store
 
-Publicar levou mais de um mês, bem mais do que fazer o app. Tive que achar gente com Android para testar, configurar a conta de teste do Google na versão publicada e aprender um pouco da parte nativa do Android. Hoje eu crio uma tag no git, os testes rodam e a versão assinada vai para a Google Play.
+Você pode pensar que o mais demorado foi fazer o app, mas na verdade foi publicar, levou mais de um mês. Tive que achar gente com Android para testar, configurar a conta de teste do Google na versão publicada e aprender um pouco da parte nativa do Android. Hoje eu só crio uma tag no git, os testes rodam e a versão assinada vai para a Google Play.

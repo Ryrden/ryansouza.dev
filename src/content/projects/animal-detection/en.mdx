@@ -26,18 +26,18 @@ card:
 
 <Visual name="animal-diagram" />
 
-My group made this system for the Internet of Things class, and it was my last project in college. It receives images from a camera, identifies when an animal shows up and sends an alert on Telegram. I was already at Nubank, learning a lot about architecture, and I wanted to take that to the group.
+We made this system as a group for the Internet of Things class, and it was my last project in college. It receives images from a camera, identifies when an animal shows up and sends an alert on Telegram. Since I was already at Nubank, learning a lot about architecture, I wanted to take that to the group.
 
-## Architecture
+## How we designed the architecture
 
-We had our meetings on Miro, and that is where I drew the flow with the team. The detection, the writing to the database and the sending of the alert are separate parts that talk through topics. If Telegram takes long to answer, the detections keep being saved, and you can add another type of alert without touching the rest.
+We had our meetings on Miro, and that's where I drew the flow with the team. The detection, the writing to the database and the sending of the alert are separate parts that talk through **topics**. But why separate them? Because if Telegram takes long to answer, the detections keep being saved, and if we want another type of alert, we can add it without touching the rest.
 
-I did almost all the integration, the database and the image storage, and delegated the Telegram part and the hardware. In this project I learned that the image goes in a separate storage, in this case MinIO, and the database only keeps the reference to it.
+I did almost all the integration, the database and the image storage, and delegated the Telegram part and the hardware. One thing I learned here is that you don't store the image in the database. It goes in a separate storage, in this case MinIO, and the database only keeps the reference to it.
 
-## From the Raspberry Pi to a server
+## Why doesn't the model run on the Raspberry Pi?
 
-The initial idea was to run the model on the Raspberry Pi, but it was too heavy. We moved the model to a server, and the ESP32 sends the images straight to it. The board could handle that, although it gets quite hot. The Raspberry Pi stayed as an expansion plan, to collect images from other cameras on the network, and was not used in the delivery.
+Actually, that was the initial idea, but it was too heavy. So we moved the model to a server, and the ESP32 sends the images straight to it. The board could handle that, although it gets quite hot. The Raspberry Pi stayed as an expansion plan, to collect images from other cameras on the network, and wasn't used in the delivery.
 
-## Result
+## Did it work?
 
-I ran it with a camera and the system detected some animals. The plan was to cover the cameras on campus, but bureaucracy got in the way. I would like to work on it again someday.
+Yes, I ran it with a camera and the system detected some animals. The plan was to cover the cameras on campus, but bureaucracy got in the way. I'd like to work on it again someday.
