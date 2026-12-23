@@ -1,6 +1,5 @@
-/* Colors of a project. ".tone" is a card, ".story" is the text of a project's own page. */
-.tone,
-.story {
+/* Colors of the project cards and of the drawings inside the stories */
+.tone {
   --strong: #000000;
   --muted: #5f5f5f;
   --line: rgb(0 0 0 / 0.16);
@@ -11,8 +10,7 @@
   --mark-text: #d4d4d4;
 }
 
-html.dark .tone,
-html.dark .story {
+html.dark .tone {
   --strong: #ffffff;
   --muted: #a3a3a3;
   --line: #333333;
@@ -25,7 +23,7 @@ html.dark .story {
 
 .tone {
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 0.5rem;
   overflow: hidden;
 }
 
@@ -72,35 +70,4 @@ html .tone.tone-color {
   background: rgb(36, 84, 201);
   color: #eef3ff;
   border-color: transparent;
-}
-
-/* In the story, the project's color only marks the important blocks */
-html .story.story-amortiza {
-  --mark: #8ff0dd;
-  --mark-strong: #00201b;
-  --mark-text: #00352e;
-}
-
-html .story.story-chess {
-  --mark: #2448a8;
-  --mark-strong: #ffffff;
-  --mark-text: #e3e9fb;
-}
-
-html .story.story-templens {
-  --mark: #ff6a5e;
-  --mark-strong: #1f0503;
-  --mark-text: #3a0d09;
-}
-
-html .story.story-lichess {
-  --mark: #4ade80;
-  --mark-strong: #052e16;
-  --mark-text: #0b3b1e;
-}
-
-html .story.story-color {
-  --mark: rgb(36, 84, 201);
-  --mark-strong: #ffffff;
-  --mark-text: #eef3ff;
 }

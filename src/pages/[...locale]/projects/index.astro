@@ -1,11 +1,11 @@
 ---
 import type { CollectionEntry } from "astro:content"
-import Container from "@components/Container.astro"
 import ProjectCard from "@components/projects/ProjectCard.astro"
 import ProjectVisual from "@components/projects/ProjectVisual.astro"
 import RinhaResult from "@components/projects/RinhaResult.astro"
-import SmallCard from "@components/projects/SmallCard.astro"
+import BottomLayout from "@layouts/BottomLayout.astro"
 import PageLayout from "@layouts/PageLayout.astro"
+import TopLayout from "@layouts/TopLayout.astro"
 import { getLangFromUrl, getLocaleStaticPaths, useTranslations } from "@i18n/utils"
 import { getProjects, getSlug } from "@lib/projects"
 
@@ -17,7 +17,7 @@ const lang = getLangFromUrl(Astro.url)
 const t = useTranslations(lang)
 const projects = await getProjects(lang)
 
-// Projects with a place of their own on the page. Any other project shows up as a small card.
+// Projects with a place of their own on the page. Any other project shows up as a card without a picture.
 const placed: string[] = []
 const project = (slug: string): CollectionEntry<"projects"> => {
   const entry = projects.find((item) => getSlug(item) === slug)
@@ -33,49 +33,48 @@ const lichess4chess = project("lichess4chess")
 
 const rinha = project("rinha-de-backend")
 const animalDetection = project("animal-detection")
-const pairs = [
-  [project("zepp-ping-pong"), project("http-server-python")],
-  [project("formula-1"), project("adocao-caosciente")],
-]
+const pingPong = project("zepp-ping-pong")
+const httpServer = project("http-server-python")
+const formula1 = project("formula-1")
+const adoption = project("adocao-caosciente")
 const caaso = project("caaso-eletroniks")
 const guessTheColor = project("guess-the-color")
 
 const others = projects.filter((entry) => !placed.includes(getSlug(entry)))
 ---
 
-<PageLayout title={t("projects.title")} description={t("projects.description")} wide>
-  <Container size="wide">
-    <div class="page">
-      <div class="intro animate">
-        <h1>{t("projects.title")}</h1>
-        <p>{t("projects.description")}</p>
-      </div>
-
-      <section class="animate" aria-labelledby="after">
-        <div class="heading">
-          <h2 id="after">{t("projects.after")}</h2>
-          <span>{t("projects.afterNote")}</span>
-          <p>{t("projects.afterHow")}</p>
+<PageLayout title={t("projects.title")} description={t("projects.description")}>
+  <TopLayout>
+    <div class="animate">
+      <h1 class="page-heading">{t("projects.title")}</h1>
+      <p class="mt-1">{t("projects.description")}</p>
+    </div>
+  </TopLayout>
+  <BottomLayout>
+    <div class="flex flex-col gap-16">
+      <section class="animate flex flex-col gap-4" aria-labelledby="after">
+        <div>
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+            <h2 id="after" class="page-heading">{t("projects.after")}</h2>
+            <span class="text-sm">{t("projects.afterNote")}</span>
+          </div>
+          <p class="text-sm mt-1">{t("projects.afterHow")}</p>
         </div>
 
-        <ProjectCard entry={amortiza} layout="split" size="lg" bleed>
-          <ProjectVisual slug="amortiza" lang={lang} />
-        </ProjectCard>
+        <ProjectCard entry={amortiza} layout="split" bleed><ProjectVisual slug="amortiza" lang={lang} /></ProjectCard>
 
-        <div class="pair">
+        <div class="grid sm:grid-cols-2 gap-4">
           <ProjectCard entry={chessRoadmap} bleed><ProjectVisual slug="chess-roadmap" lang={lang} /></ProjectCard>
           <ProjectCard entry={templens} bleed><ProjectVisual slug="templens" lang={lang} /></ProjectCard>
         </div>
 
-        <ProjectCard entry={lichess4chess} layout="split" bleed>
-          <ProjectVisual slug="lichess4chess" lang={lang} />
-        </ProjectCard>
+        <ProjectCard entry={lichess4chess} layout="split" bleed><ProjectVisual slug="lichess4chess" lang={lang} /></ProjectCard>
       </section>
 
-      <section class="animate" aria-labelledby="during">
-        <div class="heading">
-          <h2 id="during">{t("projects.during")}</h2>
-          <span>{t("projects.duringNote")}</span>
+      <section class="animate flex flex-col gap-4" aria-labelledby="during">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+          <h2 id="during" class="page-heading">{t("projects.during")}</h2>
+          <span class="text-sm">{t("projects.duringNote")}</span>
         </div>
 
         <ProjectCard entry={rinha} layout="split">
@@ -83,107 +82,21 @@ const others = projects.filter((entry) => !placed.includes(getSlug(entry)))
           <RinhaResult slot="footer" lang={lang} />
         </ProjectCard>
 
-        <ProjectCard entry={animalDetection} layout="wide">
-          <ProjectVisual slug="animal-detection" lang={lang} />
-        </ProjectCard>
+        <ProjectCard entry={animalDetection} bleed><ProjectVisual slug="animal-detection" lang={lang} /></ProjectCard>
 
-        {pairs.map((pair) => (
-          <div class="pair">
-            {pair.map((entry) => (
-              <ProjectCard entry={entry} size="sm" bleed={Boolean(entry.data.card.caption)}>
-                {entry.data.card.caption && <p class="caption">{entry.data.card.caption}</p>}
-                <ProjectVisual slug={getSlug(entry)} lang={lang} />
-              </ProjectCard>
-            ))}
-          </div>
-        ))}
+        <div class="grid sm:grid-cols-2 gap-4">
+          <ProjectCard entry={pingPong}><ProjectVisual slug="zepp-ping-pong" lang={lang} /></ProjectCard>
+          <ProjectCard entry={httpServer}><ProjectVisual slug="http-server-python" lang={lang} /></ProjectCard>
+          <ProjectCard entry={formula1} bleed><ProjectVisual slug="formula-1" lang={lang} /></ProjectCard>
+          <ProjectCard entry={adoption} bleed><ProjectVisual slug="adocao-caosciente" lang={lang} /></ProjectCard>
+        </div>
 
-        <ProjectCard entry={caaso} layout="split" bleed>
-          <ProjectVisual slug="caaso-eletroniks" lang={lang} />
-        </ProjectCard>
+        <ProjectCard entry={caaso} layout="split" bleed><ProjectVisual slug="caaso-eletroniks" lang={lang} /></ProjectCard>
 
-        {others.map((entry) => <SmallCard entry={entry} />)}
+        {others.map((entry) => <ProjectCard entry={entry} />)}
 
-        <ProjectCard entry={guessTheColor} layout="split">
-          <ProjectVisual slug="guess-the-color" lang={lang} />
-        </ProjectCard>
+        <ProjectCard entry={guessTheColor} layout="split"><ProjectVisual slug="guess-the-color" lang={lang} /></ProjectCard>
       </section>
     </div>
-  </Container>
+  </BottomLayout>
 </PageLayout>
-
-<style>
-  .page {
-    display: flex;
-    flex-direction: column;
-    gap: 112px;
-    padding: 136px 0 96px;
-    font-size: 18px;
-    line-height: 1.6;
-  }
-
-  .intro {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  h1 {
-    font-size: clamp(48px, 7vw, 84px);
-    line-height: 1;
-    letter-spacing: -0.03em;
-    font-weight: 700;
-    color: #000000;
-  }
-
-  .intro p {
-    max-width: 34em;
-    font-size: 21px;
-    line-height: 1.5;
-    text-wrap: pretty;
-  }
-
-  section {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-
-  .heading {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 4px 24px;
-    padding-bottom: 8px;
-  }
-
-  h2 {
-    font-size: 32px;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-    font-weight: 700;
-    color: #000000;
-  }
-
-  :global(html.dark) h1,
-  :global(html.dark) h2 {
-    color: #ffffff;
-  }
-
-  .heading p {
-    flex: 1 0 100%;
-  }
-
-  .pair {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
-    gap: 24px;
-  }
-
-  .caption {
-    padding: 0 clamp(28px, 3.2vw, 40px) 12px;
-    font-size: 16px;
-    color: var(--muted);
-  }
-</style>

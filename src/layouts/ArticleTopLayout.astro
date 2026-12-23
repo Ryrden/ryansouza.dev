@@ -4,7 +4,7 @@ import { formatDate, readingTime } from "@lib/utils"
 import { getLangFromUrl, localizePath, useTranslations } from '@i18n/utils'
 
 type Props = {
-  entry: CollectionEntry<"blog">
+  entry: CollectionEntry<"projects"> | CollectionEntry<"blog">
 }
 
 const { entry } = Astro.props
@@ -13,6 +13,8 @@ const { title, summary, date } = data
 
 const lang = getLangFromUrl(Astro.url)
 const t = useTranslations(lang)
+
+const links = collection === "projects" ? data.links : []
 ---
 
 <div>
@@ -22,7 +24,7 @@ const t = useTranslations(lang)
       <polyline points="12 19 5 12 12 5" class="translate-x-1 group-hover:translate-x-0 transition-all duration-300 ease-in-out" />
     </svg>
     <div class="w-full group-hover:text-black group-hover:dark:text-white transition-colors duration-300 ease-in-out">
-      {t('blog.back')}
+      {collection === "blog" ? t('blog.back') : t('projects.back')}
     </div>
   </a>
   <div class="flex flex-wrap text-sm uppercase mt-12 gap-3 opacity-75">
@@ -45,4 +47,18 @@ const t = useTranslations(lang)
   <div class="mt-1">
     {summary}
   </div>
+  {links.length > 0 &&
+  <div class="mt-4 flex flex-wrap gap-2">
+    {links.map(({ text, href }) =>
+      <a href={href} target="_blank" rel="noopener" class="group flex gap-2 items-center px-3 py-1.5 truncate rounded text-xs md:text-sm lg:text-base border border-black/25 dark:border-white/25 hover:bg-black/5 hover:dark:bg-white/15 blend">
+        <svg class="size-4">
+          <use href={href.startsWith("https://github.com") ? "/ui.svg#link" : "/ui.svg#globe"} class="fill-current group-hover:fill-black group-hover:dark:fill-white blend"/>
+        </svg>
+        <span class="text-current group-hover:text-black group-hover:dark:text-white blend">
+          {text}
+        </span>
+      </a>
+    )}
+  </div>
+  }
 </div>

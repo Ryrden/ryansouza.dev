@@ -9,46 +9,47 @@ tags:
 - Threads
 - CodeCrafters
 lang: "en"
-lead: "I had built several APIs and started asking why I started Express the way I did, and what happened after that line. So I wrote a server without any framework."
+links:
+- text: "Code"
+  href: "https://github.com/Ryrden/http-server-python"
+- text: "CodeCrafters (referral link)"
+  href: "https://app.codecrafters.io/r/smiling-goat-493044"
 card:
   label: "Built from scratch in Python"
   headline: "An HTTP server I wrote to see what was under the frameworks."
-  body:
-  - "I had built several APIs and started asking why every one of them begins the same way, and what happens after that first line."
-  - "So I did it with only sockets and threads. In the end it's text going back and forth: read the request, split the lines, write a response."
+  body: "I had built several APIs and wanted to know what happens after the first line. With only sockets and threads, it's text going back and forth."
   facts:
   - "2024"
   - "Python, no framework"
-  links:
-  - text: "Code"
-    href: "https://github.com/Ryrden/http-server-python"
-  - text: "CodeCrafters (referral link)"
-    href: "https://app.codecrafters.io/r/smiling-goat-493044"
 ---
 
-<Section title="It's all text.">
+I had built several APIs and started asking why I started Express the way I did, and what happened after that line. So I wrote a server without any framework.
+
+## It's all text
 
 That was the surprise. A request is a few lines of text with a fixed order, and everyone on the internet agreed to write them the same way. Read the lines, find out what was asked, write other lines back.
 
-<Tiles slot="below" ordered items={[
-  { title: "First line", text: "what is being asked, and where: GET /echo/hello" },
-  { title: "Headers", text: "one per line, a name and a value" },
-  { title: "Empty line", text: "says the headers are over", mark: true },
-  { title: "Body", text: "whatever is left, when there is any" },
-]} />
+```http
+GET /echo/hello HTTP/1.1
+Host: localhost:4221
+```
 
-</Section>
+```http
+HTTP/1.1 200 OK
+Content-Type: text/plain
+Content-Length: 5
 
-<Section title="One thread for each connection.">
+hello
+```
+
+The first line says what is being asked and where. Then come the headers, one per line. The empty line says the headers are over, and what is left is the body.
+
+## One thread for each connection
 
 The server waits on a port. When someone connects, it opens a thread, reads the request, answers and closes the connection. While one client is being served, the next one can already come in.
 
 It answers text, reads and saves files, and compresses the response with gzip when the client says it accepts that.
 
-</Section>
-
-<Section title="I did it through CodeCrafters.">
+## I did it through CodeCrafters
 
 It's a site that asks you to rebuild things you use every day, one stage at a time, and runs tests on what you send. I recommend it. The link here is [my referral link](https://app.codecrafters.io/r/smiling-goat-493044).
-
-</Section>

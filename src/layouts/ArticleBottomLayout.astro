@@ -1,9 +1,10 @@
 ---
 import { type CollectionEntry, getCollection } from "astro:content"
+import Visual from "@components/projects/Visual.astro"
 import { getLangFromUrl, localizePath, useTranslations } from '@i18n/utils'
 
 type Props = {
-  entry: CollectionEntry<"blog">
+  entry: CollectionEntry<"blog"> | CollectionEntry<"projects">
 }
 
 // Get the requested entry
@@ -26,7 +27,7 @@ const next = items[(index + 1) % items.length]
 
 <div>
   <article>
-    <Content/>
+    <Content components={{ Visual }}/>
   </article>
   <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
     <a href={localizePath(lang, `/${prev.collection}/${prev.slug.split("/")[0]}`)} class="group p-4 gap-3 flex items-center border rounded-lg hover:bg-black/5 hover:dark:bg-white/10 border-black/15 dark:border-white/20 blend">

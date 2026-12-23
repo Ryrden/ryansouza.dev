@@ -9,46 +9,47 @@ tags:
 - Threads
 - CodeCrafters
 lang: "pt-br"
-lead: "Eu já tinha feito várias APIs e comecei a me perguntar por que iniciava o Express daquele jeito e o que acontecia depois daquela linha. Então escrevi um servidor sem framework nenhum."
+links:
+- text: "Código"
+  href: "https://github.com/Ryrden/http-server-python"
+- text: "CodeCrafters (link de indicação)"
+  href: "https://app.codecrafters.io/r/smiling-goat-493044"
 card:
   label: "Feito do zero em Python"
   headline: "Um servidor HTTP que escrevi para ver o que existe por baixo dos frameworks."
-  body:
-  - "Eu já tinha feito várias APIs e comecei a me perguntar por que todas começam do mesmo jeito e o que acontece depois daquela primeira linha."
-  - "Então fiz só com sockets e threads. No fim é texto indo e voltando: ler o pedido, separar as linhas, escrever a resposta."
+  body: "Eu já tinha feito várias APIs e queria saber o que acontece depois da primeira linha. Só com sockets e threads, é texto indo e voltando."
   facts:
   - "2024"
   - "Python, sem framework"
-  links:
-  - text: "Código"
-    href: "https://github.com/Ryrden/http-server-python"
-  - text: "CodeCrafters (link de indicação)"
-    href: "https://app.codecrafters.io/r/smiling-goat-493044"
 ---
 
-<Section title="É tudo texto.">
+Eu já tinha feito várias APIs e comecei a me perguntar por que iniciava o Express daquele jeito e o que acontecia depois daquela linha. Então escrevi um servidor sem framework nenhum.
+
+## É tudo texto
 
 Essa foi a surpresa. Um pedido são algumas linhas de texto em uma ordem fixa, e a internet inteira combinou de escrever do mesmo jeito. É ler as linhas, descobrir o que foi pedido e escrever outras linhas de volta.
 
-<Tiles slot="below" ordered items={[
-  { title: "Primeira linha", text: "o que está sendo pedido, e onde: GET /echo/hello" },
-  { title: "Cabeçalhos", text: "um por linha, com nome e valor" },
-  { title: "Linha vazia", text: "avisa que os cabeçalhos acabaram", mark: true },
-  { title: "Corpo", text: "o que sobrar, quando tem" },
-]} />
+```http
+GET /echo/hello HTTP/1.1
+Host: localhost:4221
+```
 
-</Section>
+```http
+HTTP/1.1 200 OK
+Content-Type: text/plain
+Content-Length: 5
 
-<Section title="Uma thread para cada conexão.">
+hello
+```
+
+A primeira linha diz o que está sendo pedido e onde. Depois vêm os cabeçalhos, um por linha. A linha vazia avisa que os cabeçalhos acabaram, e o que sobra é o corpo.
+
+## Uma thread para cada conexão
 
 O servidor espera em uma porta. Quando alguém se conecta, ele abre uma thread, lê o pedido, responde e fecha a conexão. Enquanto um cliente é atendido, o próximo já pode entrar.
 
 Ele responde texto, lê e salva arquivos, e comprime a resposta com gzip quando o cliente diz que aceita.
 
-</Section>
-
-<Section title="Fiz pelo CodeCrafters.">
+## Fiz pelo CodeCrafters
 
 É um site que pede para você refazer coisas que usa todo dia, uma etapa por vez, e roda testes no que você envia. Eu recomendo. O link aqui é o [meu link de indicação](https://app.codecrafters.io/r/smiling-goat-493044).
-
-</Section>

@@ -12,60 +12,44 @@ tags:
 - React
 - Grafana
 lang: "en"
-lead: "My last project in college was a system that watches a camera and sends an alert when an animal shows up. I was already at Nubank, learning architecture at work, and I took that to the group."
+links:
+- text: "Code"
+  href: "https://github.com/Ryrden/iot-animal-detection-alerts"
 card:
   label: "A camera that sends an alert when an animal shows up"
   headline: "An animal detection system I designed with what I was learning at Nubank."
-  body:
-  - "My last project in college. I drew the architecture with the group on Miro, split the work and wrote most of the integration, the database and the image storage."
-  - "The vision model was too heavy for a Raspberry Pi, so we moved it to a server, and the camera sends each image straight there. It ran with a real camera and found real animals."
+  body: "I drew the architecture with the group and wrote most of the integration, the database and the image storage. It ran with a real camera and found real animals."
   facts:
   - "2025"
   - "Group project, I was the architect"
-  links:
-  - text: "Code"
-    href: "https://github.com/Ryrden/iot-animal-detection-alerts"
 ---
 
-<Section title="I drew the architecture with the group.">
+<Visual name="animal-diagram" />
+
+My last project in college was a system that watches a camera and sends an alert when an animal shows up. I was already at Nubank, learning architecture at work, and I took that to the group.
+
+## I drew the architecture with the group
 
 It was the project for the Internet of Things class, which goes from the board with a sensor to the cloud. Ours had every one of those layers.
 
 We met on Miro and I designed the flow with everyone looking at it. Then I split the work. I wrote almost all the integration, the database and the image storage, and handed the Telegram alerts and the hardware to other people in the group.
 
-</Section>
-
-<Section title="The model didn't fit in the Raspberry Pi.">
+## The model didn't fit in the Raspberry Pi
 
 The first idea was to run the vision model next to the camera, on a Raspberry Pi. It was too heavy. So the model went to a server on the internet, and the ESP32 sends each image straight to it. The board can take it, although it gets quite hot.
 
 To add other cameras on the network, the plan was to have a Raspberry Pi only collecting images. We didn't need it for the delivery.
 
-</Section>
-
-<Section title="Nobody waits for the alert to be sent.">
+## Nobody waits for the alert to be sent
 
 Finding an animal, saving it and warning someone are separate steps, and they talk through topics. If Telegram is slow, the detection doesn't stop. If we want another kind of alert, it only has to listen to the same topic.
 
-<Tiles slot="below" ordered items={[
-  { title: "Detect", text: "the model finds an animal in the image" },
-  { title: "Publish", text: "the detection goes to a topic", mark: true },
-  { title: "Save", text: "a consumer writes it to the database" },
-  { title: "Notify", text: "a second topic takes it to Telegram", mark: true },
-]} />
-
-</Section>
-
-<Section title="The database keeps the address of the picture.">
+## The database keeps the address of the picture
 
 I learned this one here. The image goes to MinIO, a storage made for files, and the database keeps only the reference to it, with the time and the camera. The table stays small even with a lot of pictures.
 
-</Section>
-
-<Section title="It found real animals.">
+## It found real animals
 
 I ran it with a real camera. It detected some animals, and the alerts arrived on Telegram.
 
 The next step was to use the cameras on our campus, and the bureaucracy stopped it. I still want to go back to this project someday.
-
-</Section>

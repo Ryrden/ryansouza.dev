@@ -10,94 +10,55 @@ tags:
 - Product
 - Claude Code
 lang: "en"
-lead: "My mom has a mortgage, and every month she asked me how much to pay to take one installment off. R$ 200 worked one month and did nothing the next. This app gives her the exact amount. She stopped asking."
+links:
+- text: "Google Play"
+  href: "https://play.google.com/store/apps/details?id=br.com.amortiza.app"
+- text: "amortiza.app"
+  href: "https://amortiza.app"
 card:
   label: "Android app that shows how much to pay to finish a mortgage sooner"
   headline: "I built an app for my mom's mortgage and took it to Google Play."
-  body:
-  - "Every month she asked me how much to pay to take one installment off, and the answer kept changing. I read the worst reviews of the apps that already existed, wrote the specs and drew the screens on paper. AI wrote the code, with about 1,100 tests watching for anything that breaks."
-  - "She uses it now and stopped asking."
+  body: "Every month she asked me how much to pay to take one installment off. I wrote the specs and drew the screens on paper, and AI wrote the code. She uses it now and stopped asking."
   facts:
   - "100+ downloads"
   - "A paying subscriber for 4 months"
   - "Flutter and Supabase"
-  links:
-  - text: "Google Play"
-    href: "https://play.google.com/store/apps/details?id=br.com.amortiza.app"
-  - text: "amortiza.app"
-    href: "https://amortiza.app"
 ---
 
-<Section title="I started with the worst reviews.">
+![Amortiza chart with the total cost of a loan: principal, interest, fees and correction](../../../assets/projects/amortiza-cost.png)
+
+My mom has a mortgage, and every month she asked me how much to pay to take one installment off. R$ 200 worked one month and did nothing the next. This app gives her the exact amount. She stopped asking.
+
+## I started with the worst reviews
 
 The websites I found were too complex. So I went through similar apps on Google Play and collected their worst reviews.
 
-That told me what to build. The app covers the costs that catch people by surprise.
+That told me what to build. The app covers the costs that catch people by surprise: interest, monthly correction, insurance, fees and the paperwork to get the house. It also works for loans that are already halfway through.
 
-<Tiles slot="below" items={[
-  { title: "Interest" },
-  { title: "Monthly correction" },
-  { title: "Insurance and fees" },
-  { title: "Extra payments" },
-  { title: "Paperwork to get the house" },
-  { title: "Loans already halfway through" },
-]} />
-
-</Section>
-
-<Section title="AI kept doing more than I asked.">
+## AI kept doing more than I asked
 
 I'd ask for one thing, test it by hand and find something I never asked for. Fixing that was hard.
 
 That's why I started writing specs. With a spec, what I wanted was well defined, and I always reread them to be sure.
 
-</Section>
-
-<Section title="I wrote the specs and never edited the code.">
+## I wrote the specs and never edited the code
 
 I wanted to know if I could ship an app by working only on process and design. It was my first time with spec-driven development, and the first version took about two weeks.
 
-If something new breaks something old, a test fails and I know right away.
+I wrote every spec and drew the screens on paper, then refined them with Claude Design. AI wrote the code, with about 1,100 tests that run on every push. If something new breaks something old, a test fails and I know right away.
 
-<Tiles slot="below" items={[
-  { title: "Specs", text: "I wrote every one", mark: true },
-  { title: "Screens", text: "I drew them on paper, then refined them with Claude Design", mark: true },
-  { title: "Code", text: "written by AI" },
-  { title: "Tests", text: "about 1,100, on every push" },
-]} />
-
-</Section>
-
-<Section title="I checked the math against a real mortgage.">
+## I checked the math against a real mortgage
 
 The numbers matched. Then I asked on Reddit, on Twitter and people I know with a mortgage to try theirs. It held up for most of them, and their feedback is where the extra fees came from.
 
-</Section>
-
-<Section title="Two changes at the same time can't lose a payment.">
+## Two changes at the same time can't lose a payment
 
 Changing a loan replaces hundreds of rows. That happens in one Postgres transaction, so a payment marked at that same moment waits its turn, and if anything fails the old schedule is still there. The access rules also apply inside it, so nobody can touch someone else's loan.
 
-<Tiles slot="below" ordered items={[
-  { title: "Lock", text: "the schedule of that loan", mark: true },
-  { title: "Read", text: "which payments were made" },
-  { title: "Replace", text: "the rows, keeping them as paid" },
-  { title: "Commit", text: "or undo everything" },
-]} />
+![Payment schedule in Amortiza, with the value, interest and principal of each month](../../../assets/projects/amortiza-schedule.png)
 
-</Section>
-
-<Section title="Getting it on the store took longer than building it.">
+## Getting it on the store took longer than building it
 
 More than a month. I had to find people with Android phones to test it, set up test accounts and learn enough native Android to publish a build.
 
 Now a git tag runs the tests, signs the build and sends it to Google Play.
-
-<Tiles slot="below" ordered items={[
-  { title: "1.0.1", text: "September 2, 2026" },
-  { title: "1.1", text: "October 12" },
-  { title: "1.2", text: "November 11" },
-  { title: "1.2.1", text: "December 1", mark: true },
-]} />
-
-</Section>

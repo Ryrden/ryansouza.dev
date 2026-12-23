@@ -9,62 +9,47 @@ tags:
 - Hardware
 - Claude Code
 lang: "pt-br"
-lead: "Troquei um notebook gamer por um PC e perdi a tela que mostrava a temperatura. O PC também fazia muito barulho. Estou fazendo o programa que me fez falta, e uso todo dia que ligo o computador."
 card:
   label: "Programa de Windows para temperatura e controle das ventoinhas"
   headline: "Meu PC novo não mostrava a temperatura, então estou fazendo um programa para isso."
-  body:
-  - "Meu notebook gamer já vinha com monitor de temperatura e controle das ventoinhas. O PC veio sem nada disso, e fazia muito barulho. O TempLens mostra como a máquina reage quando um jogo pesado abre, guarda o histórico e controla as ventoinhas. Se um sensor para de responder, a ventoinha vai a 100%."
+  body: "Ele mostra como a máquina reage quando um jogo pesado abre, guarda o histórico e controla as ventoinhas. Se um sensor para de responder, a ventoinha vai a 100%."
   facts:
   - "Em desenvolvimento, rodando no meu PC"
   - "Open source quando estiver pronto"
   - "C# e .NET"
 ---
 
-<Section title="Dava para instalar um pronto. Eu quis fazer.">
+![Painel do TempLens em modo de demonstração, com o processador a 71 graus e a placa de vídeo a 88](../../../assets/projects/templens.png)
+
+Troquei um notebook gamer por um PC e perdi a tela que mostrava a temperatura. O PC também fazia muito barulho. Estou fazendo o programa que me fez falta, e uso todo dia que ligo o computador.
+
+## Dava para instalar um pronto. Eu quis fazer
 
 Existem programas para isso. Mas eu tinha acabado de comprar a peça que controla a velocidade das ventoinhas e quis fazer o programa também.
 
 O que eu quero saber é simples: o jeito que uso este PC está gastando as peças antes da hora?
 
-</Section>
-
-<Section title="Ele mostra o que um jogo pesado faz com a máquina.">
+## Ele mostra o que um jogo pesado faz com a máquina
 
 O TempLens lê os sensores, desenha as temperaturas e marca no gráfico quando um programa abriu. Assim eu olho um momento quente e vejo o que estava rodando.
 
 O histórico continua lá depois de reiniciar e guarda até 90 dias. Ele também grava tudo em um arquivo CSV, para abrir em uma planilha.
 
-<Tiles slot="below" items={[
-  { title: "Processador" },
-  { title: "Placa de vídeo" },
-  { title: "Placa-mãe" },
-  { title: "Armazenamento" },
-]} />
+![Gráfico de temperatura de um dia inteiro, com marcas de quando um jogo abriu](../../../assets/projects/templens-hover.png)
 
-</Section>
-
-<Section title="As ventoinhas são a única coisa que ele pode mudar.">
+## As ventoinhas são a única coisa que ele pode mudar
 
 Um erro no gráfico é só um gráfico errado. Um erro na ventoinha pode superaquecer o computador. Por isso essa parte segue regras fixas, e cada uma tem testes.
 
-<Tiles slot="below" items={[
-  { title: "Desligado de início", text: "o PC continua no comando até eu escolher uma ventoinha" },
-  { title: "30%", text: "é a velocidade mínima das ventoinhas do gabinete" },
-  { title: "100%", text: "se a peça esquentar demais ou o sensor ficar 5 segundos sem responder", mark: true },
-  { title: "Ao fechar", text: "o controle de cada ventoinha volta para o PC" },
-]} />
+- Começa desligada. O PC continua no comando até eu escolher uma ventoinha.
+- Uma ventoinha do gabinete nunca fica abaixo de 30%.
+- Se a peça esquentar demais, ou o sensor ficar 5 segundos sem responder, a ventoinha vai a 100%.
+- Quando o programa fecha, o controle de cada ventoinha volta para o PC.
 
-</Section>
-
-<Section title="Primeiro a especificação, depois os agentes.">
+## Primeiro a especificação, depois os agentes
 
 Trabalho nele do jeito que aprendi com o Amortiza e o Chess Roadmap. Toda função começa como uma especificação escrita, e agentes de IA implementam. São nove especificações até agora.
 
-</Section>
-
-<Section title="Sou a primeira pessoa a testar.">
+## Sou a primeira pessoa a testar
 
 Ele ainda não foi lançado. Quero usar no meu PC por alguns meses e ter certeza de que está tudo funcionando. Depois disso o código vai ser aberto.
-
-</Section>

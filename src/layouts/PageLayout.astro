@@ -7,15 +7,7 @@ import Drawer from "@components/Drawer.astro"
 import Analytics from "@vercel/analytics/astro"
 import { getLangFromUrl, useTranslations } from '@i18n/utils'
 
-type Props = {
-  title: string
-  description: string
-  /** Pages with larger pictures use a wider column */
-  wide?: boolean
-}
-
-const { title, description, wide = false } = Astro.props
-const size = wide ? "wide" : "md"
+const { title, description } = Astro.props
 const lang = getLangFromUrl(Astro.url)
 const t = useTranslations(lang)
 ---
@@ -27,11 +19,11 @@ const t = useTranslations(lang)
     <Analytics />
   </head>
   <body>
-    <Header size={size} />
+    <Header />
     <Drawer />
     <main>
       <slot />
     </main>
-    <Footer size={size} />
+    <Footer />
   </body>
 </html>

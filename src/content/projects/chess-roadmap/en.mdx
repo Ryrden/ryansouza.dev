@@ -10,63 +10,51 @@ tags:
 - Product
 - Claude Code
 lang: "en"
-lead: "I went back to chess and couldn't find out what to study first. There were good videos and articles everywhere, but nobody put them in order. So I made the map I was looking for."
+links:
+- text: "Open the map"
+  href: "https://thechessroadmap.vercel.app"
 card:
   label: "A free path from the first moves to advanced play"
   headline: "A map of what to study first in chess, live in a day and a half."
-  body:
-  - "I quit chess in college and came back after graduating. The advice was spread across videos, articles and books, and nothing said where to start. I kept all the text separate from the code, so the site is easy to edit and runs in 5 languages."
-  - "The numbers showed people leaving early, so I broke the content into smaller steps."
+  body: "I came back to chess after college, and nothing said where to start. All the text lives outside the code, so the site is easy to edit and runs in 5 languages."
   facts:
   - "13 levels"
   - "5 languages"
   - "TypeScript, React"
-  links:
-  - text: "Open the map"
-    href: "https://thechessroadmap.vercel.app"
 ---
 
-<Section title="I quit because everyone was better than me.">
+![First visit to Chess Roadmap, with one open level and the next topic highlighted](../../../assets/projects/chess-roadmap.png)
+
+I went back to chess and couldn't find out what to study first. There were good videos and articles everywhere, but nobody put them in order. So I made the map I was looking for.
+
+## I quit because everyone was better than me
 
 That was in college. After I graduated I came back and studied on my own, with videos and articles. I kept finding good content and still didn't know if it was the right time for it.
 
 Now I use the site to write down what I learn while playing, and it helps whoever comes after me. It doesn't compete with Chess.com or Lichess. It sends people there to practice.
 
-</Section>
+## A day and a half, with four kinds of agents
 
-<Section title="A day and a half, with four kinds of agents.">
-
-I had just learned to work from specs with Amortiza. Here I also learned to split the work between AI agents, each with one job, and I touched the code very little.
+I had just learned to work from specs with Amortiza. Here I also learned to split the work between AI agents: one researches the game, one looks after the screens, one writes the code and one checks it before it goes out. I touched the code very little.
 
 I wanted it out fast and with metrics from the first day, so real use could tell me what to do next.
 
-<Tiles slot="below" items={[
-  { title: "Product", text: "researches the game" },
-  { title: "Design", text: "looks after the screens" },
-  { title: "Development", text: "writes the code" },
-  { title: "QA", text: "checks before it goes out" },
-]} />
-
-</Section>
-
-<Section title="All the text lives outside the code.">
+## All the text lives outside the code
 
 That was my architecture decision. Each level of the map is a JSON file, with every text in 5 languages side by side. To fix a sentence or add a language, nobody touches a component.
 
 The build reads those files and stops if a translation is missing or if a move on a board isn't legal. There is no server, on purpose. I didn't want another project the size of Amortiza.
 
-<Snippet slot="below" label="Part of a topic, in the content file" code={[
-  '{',
-  '  "id": "fork",',
-  '  "title": { "en": "Fork", "pt": "Garfo" },',
-  '  "dependsOn": ["piece-values"],',
-  '  "lichessTheme": "fork"',
-  '}',
-].join("\n")} />
+```json
+{
+  "id": "fork",
+  "title": { "en": "Fork", "pt": "Garfo" },
+  "dependsOn": ["piece-values"],
+  "lichessTheme": "fork"
+}
+```
 
-</Section>
-
-<Section title="People were leaving, so I made the steps smaller.">
+## People were leaving, so I made the steps smaller
 
 Time on the site was very low. On a phone, people scrolled and scrolled to see the whole map, saw how much there was and gave up. Instead of helping, the map made chess look even harder to learn.
 
@@ -74,19 +62,15 @@ I took the idea from Duolingo and broke the content into small topics, one level
 
 I keep doing it that way: when a page starts getting attention in the metrics, I go and make that page better.
 
-</Section>
+![A topic open on the map, with a short text and a chess board](../../../assets/projects/chess-roadmap-topic.png)
 
-<Section title="Players on Reddit changed the order.">
+## Players on Reddit changed the order
 
 I built the first sequence from book synopses and from the way chess is usually split: opening, middlegame and endgame. I can vouch for the content up to my own level. Above that, I asked more experienced players on Reddit to review it.
 
 Days after the site went live, I moved the levels around with what they told me and with the Steps Method, a Dutch chess course. The basic endgames were coming too late, and the hard ones too early.
 
-<Tiles slot="below" items={[
-  { title: "Checkmate with the queen", text: "went from level 6 to level 1" },
-  { title: "Checking your move for mistakes", text: "went from level 5 to level 3" },
-  { title: "Basic endgames", text: "went from level 6 to level 4" },
-  { title: "Lucena and Philidor", text: "left the basics for a new level, advanced endgames", mark: true },
-]} />
-
-</Section>
+- Checkmate with the queen went from level 6 to level 1.
+- Checking your move for mistakes went from level 5 to level 3.
+- Basic endgames went from level 6 to level 4.
+- Lucena and Philidor left the basics for a new level, only for advanced endgames.

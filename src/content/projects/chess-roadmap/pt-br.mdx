@@ -10,63 +10,51 @@ tags:
 - Produto
 - Claude Code
 lang: "pt-br"
-lead: "Voltei a jogar xadrez e não descobria o que estudar primeiro. Tinha vídeo e artigo bom por todo lado, mas ninguém colocava em ordem. Então fiz o mapa que eu estava procurando."
+links:
+- text: "Abrir o mapa"
+  href: "https://thechessroadmap.vercel.app/pt"
 card:
   label: "Um caminho grátis dos primeiros lances ao jogo avançado"
   headline: "Um mapa do que estudar primeiro no xadrez, no ar em um dia e meio."
-  body:
-  - "Desisti do xadrez na faculdade e voltei depois de formado. A informação estava espalhada em vídeos, artigos e livros, e nada dizia por onde começar. Deixei todo o texto separado do código, então o site é fácil de editar e roda em 5 idiomas."
-  - "Os números mostravam as pessoas saindo cedo, então quebrei o conteúdo em passos menores."
+  body: "Voltei ao xadrez depois de formado, e nada dizia por onde começar. Todo o texto mora fora do código, então o site é fácil de editar e roda em 5 idiomas."
   facts:
   - "13 níveis"
   - "5 idiomas"
   - "TypeScript, React"
-  links:
-  - text: "Abrir o mapa"
-    href: "https://thechessroadmap.vercel.app/pt"
 ---
 
-<Section title="Desisti porque todo mundo jogava melhor que eu.">
+![Primeira visita ao Chess Roadmap, com um nível aberto e o próximo tópico em destaque](../../../assets/projects/chess-roadmap.png)
+
+Voltei a jogar xadrez e não descobria o que estudar primeiro. Tinha vídeo e artigo bom por todo lado, mas ninguém colocava em ordem. Então fiz o mapa que eu estava procurando.
+
+## Desisti porque todo mundo jogava melhor que eu
 
 Isso foi na faculdade. Depois de formado voltei e estudei por conta própria, com vídeos e artigos. Eu achava conteúdo bom e continuava sem saber se era a hora de ver aquilo.
 
 Hoje uso o site para resumir o que aprendo jogando, e isso ajuda quem chega depois. Ele não compete com o Chess.com nem com o Lichess. Manda as pessoas para lá praticar.
 
-</Section>
+## Um dia e meio, com quatro tipos de agentes
 
-<Section title="Um dia e meio, com quatro tipos de agentes.">
-
-Eu tinha acabado de aprender a trabalhar com especificações no Amortiza. Aqui aprendi também a dividir o trabalho entre agentes de IA, cada um com uma função, e toquei muito pouco no código.
+Eu tinha acabado de aprender a trabalhar com especificações no Amortiza. Aqui aprendi também a dividir o trabalho entre agentes de IA: um pesquisa sobre o jogo, um cuida das telas, um escreve o código e um confere antes de publicar. Toquei muito pouco no código.
 
 Queria lançar rápido e com métricas desde o primeiro dia, para o uso me dizer o que fazer depois.
 
-<Tiles slot="below" items={[
-  { title: "Produto", text: "pesquisa sobre o jogo" },
-  { title: "Design", text: "cuida das telas" },
-  { title: "Desenvolvimento", text: "escreve o código" },
-  { title: "QA", text: "confere antes de publicar" },
-]} />
-
-</Section>
-
-<Section title="Todo o texto mora fora do código.">
+## Todo o texto mora fora do código
 
 Essa foi a minha decisão de arquitetura. Cada nível do mapa é um arquivo JSON, com os textos nos 5 idiomas lado a lado. Para corrigir uma frase ou incluir um idioma, ninguém mexe em componente.
 
 O build lê esses arquivos e para se faltar uma tradução ou se um lance do tabuleiro não for válido. Não tem servidor, de propósito. Eu não queria outro projeto do tamanho do Amortiza.
 
-<Snippet slot="below" label="Parte de um tópico, no arquivo de conteúdo" code={[
-  '{',
-  '  "id": "fork",',
-  '  "title": { "en": "Fork", "pt": "Garfo" },',
-  '  "dependsOn": ["piece-values"],',
-  '  "lichessTheme": "fork"',
-  '}',
-].join("\n")} />
+```json
+{
+  "id": "fork",
+  "title": { "en": "Fork", "pt": "Garfo" },
+  "dependsOn": ["piece-values"],
+  "lichessTheme": "fork"
+}
+```
 
-</Section>
-
-<Section title="As pessoas saíam, então diminuí os passos.">
+## As pessoas saíam, então diminuí os passos
 
 O tempo no site era muito baixo. No celular, a pessoa ficava rolando a tela para ver o mapa inteiro, via que era muita coisa e desistia. Em vez de ajudar, o mapa fazia o xadrez parecer ainda mais difícil de aprender.
 
@@ -74,19 +62,15 @@ Peguei a ideia do Duolingo e quebrei o conteúdo em tópicos pequenos, com um n�
 
 Continuo trabalhando assim: quando uma página começa a ganhar atenção nas métricas, vou lá e melhoro aquela página.
 
-</Section>
+![Um tópico aberto no mapa, com um texto curto e um tabuleiro](../../../assets/projects/chess-roadmap-topic.png)
 
-<Section title="Jogadores do Reddit mudaram a ordem.">
+## Jogadores do Reddit mudaram a ordem
 
 Montei a primeira sequência a partir de sinopses de livros e da divisão clássica do xadrez: abertura, meio-jogo e final. Até o meu nível, eu garanto o conteúdo. Acima dele, pedi a jogadores mais experientes no Reddit que avaliassem.
 
 Dias depois de o site ir ao ar, mudei os níveis de lugar com o que eles me disseram e com o Steps Method, um curso de xadrez holandês. Os finais básicos chegavam tarde demais, e os difíceis, cedo demais.
 
-<Tiles slot="below" items={[
-  { title: "Mate com a dama", text: "foi do nível 6 para o nível 1" },
-  { title: "Conferir o lance antes de jogar", text: "foi do nível 5 para o nível 3" },
-  { title: "Finais básicos", text: "foram do nível 6 para o nível 4" },
-  { title: "Lucena e Philidor", text: "saíram do básico para um nível novo, só de finais avançados", mark: true },
-]} />
-
-</Section>
+- Mate com a dama foi do nível 6 para o nível 1.
+- Conferir o lance antes de jogar foi do nível 5 para o nível 3.
+- Finais básicos foram do nível 6 para o nível 4.
+- Lucena e Philidor saíram do básico para um nível novo, só de finais avançados.

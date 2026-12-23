@@ -10,53 +10,50 @@ tags:
 - Docker
 - Team project
 lang: "en"
-lead: "Final project for the database lab. Three of us built it in about a week, coding together every night."
+links:
+- text: "Code"
+  href: "https://github.com/Ryrden/SCC0541-Formula1"
 card:
   label: "Final project for the database lab"
   headline: "A Formula 1 data system that three of us built in about a week."
-  body:
-  - "We coded together every night. We split queries, pages and integration, then rotated so nobody was the only one who knew a part. I worked on all three."
-  - "We were used to React, but here the work happened in the database and the page only had to show it. Rendering on the server was enough, and it fit the deadline."
+  body: "We coded together every night and rotated through queries, pages and integration, so nobody was the only one who knew a part."
   facts:
   - "2023"
   - "Team of 3"
   - "Python, Flask, Postgres"
-  links:
-  - text: "Code"
-    href: "https://github.com/Ryrden/SCC0541-Formula1"
-  caption: "Sign-in page of the app"
 ---
 
-<Section title="Everyone worked on everything.">
+![Sign-in page of the app: a form next to a photo of a red and black Formula 1 car](../../../assets/projects/formula-1.jpg)
+
+Final project for the database lab. Three of us built it in about a week, coding together every night.
+
+## Everyone worked on everything
 
 We had already worked together and trusted each other. The project had three parts: the queries, the pages, and the integration between the application and the database. We rotated through them, so nobody was the only one who knew something. I worked on all three.
 
 It was the most intense project of my degree.
 
-</Section>
-
-<Section title="The database does the work.">
+## The database does the work
 
 That was the point of the class, the Database Laboratory. It covered triggers, stored functions, SQL for analysis and access by many users, and the project uses all of that.
 
 When a driver or a team is added, a trigger creates the account that signs in. If something fails halfway, the transaction undoes everything.
 
-<Tiles slot="below" items={[
-  { title: "6 reports", text: "written as functions in the database, with totals and indexes", mark: true },
-  { title: "4 triggers", text: "keep the accounts in sync with drivers and teams" },
-  { title: "3 kinds of user", text: "admin, team and driver, each with their own reports" },
-]} />
+Admins, teams and drivers each have their own reports. This one counts the wins of a driver by race, by year and in total, in a single query:
 
-</Section>
+```sql
+SELECT COUNT(*) AS wins, ra.year, ra.name
+FROM results rs
+  JOIN races ra USING (raceid)
+WHERE rs.driverid = $1
+  AND rs.position = 1
+GROUP BY ROLLUP (ra.year, ra.name);
+```
 
-<Section title="The hardest bug was in a query.">
+## The hardest bug was in a query
 
 It didn't return exactly what we wanted, and finding out why was hard. This is also the project where we learned window functions, which calculate over a group of rows and still keep every row in the result.
 
-</Section>
-
-<Section title="No React, on purpose.">
+## No React, on purpose
 
 We were used to React. But everything already happened in the database, and the page only had to show the result. Flask with Jinja templates renders the page on the server. We were already writing Python, and the deadline was short.
-
-</Section>

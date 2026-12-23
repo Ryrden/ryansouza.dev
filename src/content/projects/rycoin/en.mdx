@@ -8,28 +8,36 @@ tags:
 - Besu
 - React
 lang: "en"
-lead: "My first contact with blockchain, for a class. I kept it as simple as I could."
+links:
+- text: "Code"
+  href: "https://github.com/Ryrden/RyCoin"
 card:
   label: "A digital coin for a blockchain class"
   headline: "My first contact with blockchain, for a class."
-  body:
-  - "I kept it simple: a token built on a library that had most of it ready, running on a private network with three nodes."
+  body: "I kept it simple: a token built on a library that had most of it ready, running on a private network with three nodes."
   facts:
   - "2024"
   - "Solidity"
-  links:
-  - text: "Code"
-    href: "https://github.com/Ryrden/RyCoin"
 ---
 
-<Section title="A busy semester and a small project.">
+My first contact with blockchain, for a class. I kept it as simple as I could.
+
+## A busy semester and a small project
 
 I made a digital coin. The contract is a few lines of Solidity on top of OpenZeppelin, a library that already had almost everything a coin needs. It ran on a private network with three nodes on my computer, with a small React page to use it.
 
-</Section>
+```solidity
+contract RyCoin is ERC20 {
+    constructor(uint256 initialSupply) ERC20("RyCoin", "RYC") {
+        _mint(msg.sender, initialSupply * (10 ** decimals()));
+    }
 
-<Section title="I wanted to see how it works.">
+    function mint(address to, uint256 amount) public {
+        _mint(to, amount);
+    }
+}
+```
+
+## I wanted to see how it works
 
 The class was about cryptocurrency and blockchain. I understood how smart contracts are organized and how the machines of a network reach an agreement without a server in the middle. That was enough for me here. I saw college as the time to try as many different things as I could.
-
-</Section>

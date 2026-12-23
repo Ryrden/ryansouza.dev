@@ -8,28 +8,36 @@ tags:
 - Besu
 - React
 lang: "pt-br"
-lead: "Meu primeiro contato com blockchain, para uma disciplina. Fiz o mais simples que dava."
+links:
+- text: "Código"
+  href: "https://github.com/Ryrden/RyCoin"
 card:
   label: "Uma moeda digital para a disciplina de blockchain"
   headline: "Meu primeiro contato com blockchain, para uma disciplina."
-  body:
-  - "Fiz algo simples: uma moeda em cima de uma biblioteca que já tinha quase tudo pronto, rodando em uma rede privada com três nós."
+  body: "Fiz algo simples: uma moeda em cima de uma biblioteca que já tinha quase tudo pronto, rodando em uma rede privada com três nós."
   facts:
   - "2024"
   - "Solidity"
-  links:
-  - text: "Código"
-    href: "https://github.com/Ryrden/RyCoin"
 ---
 
-<Section title="Um semestre cheio e um projeto pequeno.">
+Meu primeiro contato com blockchain, para uma disciplina. Fiz o mais simples que dava.
+
+## Um semestre cheio e um projeto pequeno
 
 Fiz uma moeda digital. O contrato são poucas linhas de Solidity em cima da OpenZeppelin, uma biblioteca que já tinha quase tudo de que uma moeda precisa. Ela rodava em uma rede privada com três nós no meu computador, com uma página simples em React para usar.
 
-</Section>
+```solidity
+contract RyCoin is ERC20 {
+    constructor(uint256 initialSupply) ERC20("RyCoin", "RYC") {
+        _mint(msg.sender, initialSupply * (10 ** decimals()));
+    }
 
-<Section title="Eu queria ver como funciona.">
+    function mint(address to, uint256 amount) public {
+        _mint(to, amount);
+    }
+}
+```
+
+## Eu queria ver como funciona
 
 A disciplina era de criptomoedas e blockchain. Entendi como os contratos inteligentes são organizados e como as máquinas de uma rede chegam a um acordo sem um servidor no meio. Para mim, ali, bastava. Eu via a faculdade como a hora de ter o máximo de experiências diferentes.
-
-</Section>

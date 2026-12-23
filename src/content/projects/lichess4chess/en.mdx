@@ -9,45 +9,36 @@ tags:
 - Open Source
 - Hacktoberfest
 lang: "en"
-lead: "In college I played on Chess.com, wanted to improve and couldn't pay for the subscription. Lichess analyzes games for free. This extension takes the game from one to the other."
+links:
+- text: "Chrome Web Store"
+  href: "https://chromewebstore.google.com/detail/lichess4chess/jenelhcabimbmbhoeejapoapolemplop"
+- text: "Code"
+  href: "https://github.com/Ryrden/lichess4chess"
 card:
   label: "Browser extension that opens your Chess.com games in Lichess"
   headline: "Free analysis for Chess.com games, built when I couldn't afford the subscription."
-  body:
-  - "I wrote it in college, before I used AI, on top of an open source React template. During Hacktoberfest 2025 I went looking for contributors on Discord and reviewed code from four people, some of them in other time zones. One of them built the import that works from inside Lichess."
-  - "Chess.com changes its pages all the time. When usage drops, I know something broke, and I go fix it."
+  body: "I wrote it in college, before I used AI. During Hacktoberfest 2025 I went looking for contributors and reviewed code from four people, some of them in other time zones."
   facts:
   - "About 130 users"
   - "Rated 5.0 on the Chrome Web Store"
   - "Open source, TypeScript and React"
-  links:
-  - text: "Chrome Web Store"
-    href: "https://chromewebstore.google.com/detail/lichess4chess/jenelhcabimbmbhoeejapoapolemplop"
-  - text: "Code"
-    href: "https://github.com/Ryrden/lichess4chess"
 ---
 
-<Section title="One free analysis a day wasn't enough.">
+![Lichess4Chess extension popup](../../../assets/projects/lichess4chess-cover.png)
+
+In college I played on Chess.com, wanted to improve and couldn't pay for the subscription. Lichess analyzes games for free. This extension takes the game from one to the other.
+
+## One free analysis a day wasn't enough
 
 That was the limit on Chess.com without paying. Lichess had no limit, but I preferred to play on Chess.com. So the extension takes a finished game to Lichess with one click, or on its own if you turn that on.
 
-<Tiles slot="below" ordered items={[
-  { title: "The game ends", text: "on Chess.com" },
-  { title: "The extension copies it", text: "in PGN, the text format chess games are written in", mark: true },
-  { title: "Lichess opens", text: "with the game ready to analyze" },
-]} />
-
-</Section>
-
-<Section title="I built the first version by hand.">
+## I built the first version by hand
 
 It was hard. Google's documentation teaches extensions with plain HTML, and I wanted something reactive. I found an open source template for extensions in React and kept changing it until it did what I needed.
 
 On the way I learned how chess software works: the PGN format, and Minimax, the algorithm behind chess engines.
 
-</Section>
-
-<Section title="Four people sent code to my project.">
+## Four people sent code to my project
 
 I used to take part in Hacktoberfest every year. In 2025 I signed up my own project, joined the event's Discord and went looking for people.
 
@@ -55,9 +46,7 @@ I reviewed the pull requests and talked to each of them. When I asked for a chan
 
 The import that works from inside Lichess came from one of them, and the button next to Chess.com's own game review came from another. All four are credited in the README and on the settings page of the extension.
 
-</Section>
-
-<Section title="A drop in usage is my alarm.">
+## A drop in usage is my alarm
 
 The extension reads the Chess.com page to know when a game starts and ends, and that page changes all the time. When the numbers fall, I know something broke.
 
@@ -65,10 +54,8 @@ It happened in October 2026. Chess.com renamed its review button, and the one th
 
 After graduating I came back to the project, improved a lot of it with AI, and usage went up.
 
-</Section>
-
-<Section title="The logo started on paper.">
+## The logo started on paper
 
 I drew it by hand, then refined the colors and the type with Claude Design. It's the part I like the most.
 
-</Section>
+![Lichess4Chess logo: a green pawn in front of a dark knight](../../../assets/projects/lichess4chess-logo.png)

@@ -10,65 +10,47 @@ tags:
 - Typescript
 - Team project
 lang: "en"
-lead: "The project of my Human-Computer Interaction class, which was all about design. Five of us made an online store for electronics, and the code was the last thing we did."
+links:
+- text: "Open the site"
+  href: "https://ryrden.github.io/SCC-0560-Caaso-Eletroniks/"
+- text: "Code"
+  href: "https://github.com/Ryrden/SCC-0560-Caaso-Eletroniks"
 card:
   label: "Online store from a design class"
   headline: "An online store where the design came before the code."
-  body:
-  - "We compared other computer stores, studied colors and color blindness, and went from the wireframe to a high-fidelity prototype in Figma. Only then we started coding."
-  - "Few front-ends cared about accessibility at the time, and few do now. The store has high contrast, sign language and a text size control. I made that last one."
+  body: "We compared other stores, studied colors and color blindness, and went from the wireframe to a prototype in Figma. Only then we started coding."
   facts:
   - "2022"
   - "Team of 5"
   - "Figma, React, TypeScript"
-  links:
-  - text: "Open the site"
-    href: "https://ryrden.github.io/SCC-0560-Caaso-Eletroniks/"
-  - text: "Code"
-    href: "https://github.com/Ryrden/SCC-0560-Caaso-Eletroniks"
 ---
 
-<Section title="We designed it in steps, and code was the last one.">
+![Home page of the store in purple and yellow, with a search field, categories and a banner about computers](../../../assets/projects/caaso-eletroniks.jpg)
 
-I learned the whole process here. We started from stores that already sell computers, to see what they do well, and drew ours with more detail at each step.
+The project of my Human-Computer Interaction class, which was all about design. Five of us made an online store for electronics, and the code was the last thing we did.
+
+## We designed it in steps, and code was the last one
+
+I learned the whole process here. We started from stores that already sell computers, to see what they do well, and studied contrast and color blindness to choose ours. Then came the wireframe, a low-fidelity prototype and a high-fidelity one in Figma, with every detail decided.
 
 When it was time to code, I set up the project and worked on the menu, the home page and the checkout.
 
-<Tiles slot="below" ordered items={[
-  { title: "Benchmark", text: "comparing other electronics stores" },
-  { title: "Color study", text: "contrast and color blindness" },
-  { title: "Wireframe", text: "where each thing goes" },
-  { title: "Low-fidelity prototype", text: "the first version of the screens" },
-  { title: "High-fidelity prototype", text: "every detail decided in Figma", mark: true },
-  { title: "Code", text: "React and TypeScript" },
-]} />
+![List of computers on sale in the store](../../../assets/projects/caaso-eletroniks-products.jpg)
 
-</Section>
-
-<Section title="Accessibility was part of the design.">
+## Accessibility was part of the design
 
 Front-end teams didn't look at this much at the time. They still don't, and it makes complete sense to.
 
 The bar at the top of the store changes the size of the text and turns on high contrast, and there is a translator to Brazilian sign language. I made the text size control. Two teammates made the high contrast colors and added the sign language.
 
-</Section>
+![The home page in high contrast, with the menu in black and gray](../../../assets/projects/caaso-eletroniks-contrast.jpg)
 
-<Section title="I learned to judge a screen.">
+## I learned to judge a screen
 
-The class taught usability principles, like Nielsen's, and how to evaluate an interface with them. Some of them are easy to find in the store.
+The class taught usability principles, like Nielsen's, and how to evaluate an interface with them. Some of them are easy to find in the store: the products have a loading state, a trail of links shows where you are, and the fields only accept the right format.
 
-<Tiles slot="below" items={[
-  { title: "Show what is happening", text: "the products have a loading state" },
-  { title: "Show where you are", text: "a trail of links on top of the pages" },
-  { title: "Prevent the mistake", text: "fields that only accept the right format" },
-]} />
-
-</Section>
-
-<Section title="The name is a joke.">
+## The name is a joke
 
 CAASO is the student union at USP São Carlos, where I studied. We gave it an electronics store.
 
 This was also my first deploy, on GitHub Pages, and it's [still online](https://ryrden.github.io/SCC-0560-Caaso-Eletroniks/).
-
-</Section>

@@ -9,62 +9,47 @@ tags:
 - Hardware
 - Claude Code
 lang: "en"
-lead: "I traded a gaming laptop for a desktop and lost the screen that showed me how hot it was running. The desktop was also loud. I'm building the app I missed, and I use it every day I turn the PC on."
 card:
   label: "Windows app for temperature and fan control"
   headline: "My new PC had no way to show its temperature, so I'm building one."
-  body:
-  - "My old gaming laptop had temperature and fan control built in. My desktop came with neither, and it was loud. TempLens shows how the machine reacts when a heavy game opens, keeps a history and controls the fans. If a sensor stops answering, the fan goes to 100%."
+  body: "It shows how the machine reacts when a heavy game opens, keeps a history and controls the fans. If a sensor stops answering, the fan goes to 100%."
   facts:
   - "In development, running on my own PC"
   - "Open source when it's ready"
   - "C# and .NET"
 ---
 
-<Section title="I could have installed one. I wanted to build it.">
+![TempLens dashboard in demo mode, with the processor at 71 degrees and the graphics card at 88](../../../assets/projects/templens.png)
+
+I traded a gaming laptop for a desktop and lost the screen that showed me how hot it was running. The desktop was also loud. I'm building the app I missed, and I use it every day I turn the PC on.
+
+## I could have installed one. I wanted to build it
 
 There are programs that do this. But I had just bought the part that controls the speed of the fans, and I wanted to make the software too.
 
 What I want to know is simple: is the way I use this PC wearing the parts out?
 
-</Section>
-
-<Section title="It shows what a heavy game does to the machine.">
+## It shows what a heavy game does to the machine
 
 TempLens reads the sensors, draws the temperatures and marks on the chart when an app opened. So I can look at a hot moment and see what was running.
 
 The history survives a restart and goes back up to 90 days. It can also write everything to a CSV file, to open in a spreadsheet.
 
-<Tiles slot="below" items={[
-  { title: "Processor" },
-  { title: "Graphics card" },
-  { title: "Motherboard" },
-  { title: "Storage" },
-]} />
+![Temperature chart of a whole day, with marks showing when a game opened](../../../assets/projects/templens-hover.png)
 
-</Section>
-
-<Section title="The fans are the only thing it can change.">
+## The fans are the only thing it can change
 
 A mistake in a chart is only a wrong chart. A mistake in a fan can overheat a computer. So this part follows fixed rules, and each one has tests.
 
-<Tiles slot="below" items={[
-  { title: "Off by default", text: "the PC stays in charge until I choose a fan" },
-  { title: "30%", text: "is the minimum speed for case fans" },
-  { title: "100%", text: "if the part gets too hot or the sensor goes silent for 5 seconds", mark: true },
-  { title: "On exit", text: "every fan goes back to the PC's own control" },
-]} />
+- It starts turned off. The PC stays in charge until I choose a fan.
+- A case fan never goes below 30%.
+- If the part gets too hot, or the sensor goes silent for 5 seconds, the fan goes to 100%.
+- When the app closes, every fan goes back to the PC's own control.
 
-</Section>
-
-<Section title="Specs first, then several agents.">
+## Specs first, then several agents
 
 I work on it the way I learned with Amortiza and Chess Roadmap. Every feature starts as a written spec, and AI agents implement it. There are nine specs so far.
 
-</Section>
-
-<Section title="I'm the first person testing it.">
+## I'm the first person testing it
 
 It isn't released yet. I want to use it on my own PC for a few months and make sure everything works. Then the code will be open.
-
-</Section>

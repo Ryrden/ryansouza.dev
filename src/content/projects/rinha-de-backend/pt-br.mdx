@@ -10,22 +10,23 @@ tags:
 - Gatling
 - Teste de estresse
 lang: "pt-br"
-lead: "Na Rinha de Backend todo mundo faz a mesma API e um teste de estresse decide. A minha tirou a nota máxima, depois de semanas tentando consertar a coisa errada."
+links:
+- text: "Código"
+  href: "https://github.com/Ryrden/rinha-de-backend-go"
 card:
   label: "Competição de back-end com teste de carga"
   headline: "Uma API de pagamentos que tirou a nota máxima com 1,5 CPU e 550 MB de memória."
-  body:
-  - "Trabalhei nela todos os dias, fazendo teste de estresse com o Gatling, e não chegava no topo. Coloquei o Redis duas vezes e tirei duas vezes, achando que o problema era ele. Um staff engineer do iFood me ajudou a achar o problema de verdade: eu estava rodando no Windows. No Linux deu 100%."
-  - "Foi aqui que aprendi teste de estresse e concorrência. Uma trava na linha do Postgres impede que dois pagamentos mudem o mesmo saldo ao mesmo tempo."
+  body: "Fiz teste de estresse todos os dias e não chegava no topo. Coloquei e tirei o Redis duas vezes, até um staff engineer do iFood me ajudar a achar o problema de verdade: eu rodava no Windows."
   facts:
   - "2024"
   - "Go, Postgres, Nginx"
-  links:
-  - text: "Código"
-    href: "https://github.com/Ryrden/rinha-de-backend-go"
 ---
 
-<Section title="Só se falava disso na minha timeline.">
+<Visual name="rinha-diagram" />
+
+Na Rinha de Backend todo mundo faz a mesma API e um teste de estresse decide. A minha tirou a nota máxima, depois de semanas tentando consertar a coisa errada.
+
+## Só se falava disso na minha timeline
 
 Eu era ativo na bolha dev do Twitter, e a competição estava em todo lugar. Entrei.
 
@@ -33,48 +34,35 @@ A tarefa era uma API que recebe créditos e débitos e devolve o extrato, e nenh
 
 Eu tinha visto a edição anterior e achado o projeto de um finalista em Go. Mandei mensagem no LinkedIn perguntando se podia usar a estrutura de pastas e a arquitetura dele como base, e ele falou que sim.
 
-</Section>
-
-<Section title="Dois pagamentos não podem mudar o mesmo saldo.">
+## Dois pagamentos não podem mudar o mesmo saldo
 
 Com carga, dois débitos da mesma pessoa chegam juntos. Se os dois leem o saldo antes de alguém gravar, a conta passa do limite.
 
 Estudei lock otimista e pessimista e fiquei com o pessimista. O primeiro pagamento trava a linha e o segundo espera na fila. A regra mora no banco, então vale para qualquer número de cópias da API.
 
-<Tiles slot="below" ordered items={[
-  { title: "Trava", text: "a linha do cliente, com FOR UPDATE", mark: true },
-  { title: "Confere", text: "se o débito cabe no limite" },
-  { title: "Grava", text: "o saldo novo e a linha do extrato" },
-  { title: "Confirma", text: "e o próximo pagamento entra" },
-]} />
+```sql
+BEGIN;
+SELECT id, balance_limit, balance FROM clients WHERE id = $1 FOR UPDATE;
+UPDATE clients SET balance = $1 WHERE id = $2;
+INSERT INTO transactions(client_id, amount, kind, description)
+  VALUES($1, $2, $3, $4);
+COMMIT;
+```
 
-</Section>
+## Coloquei o Redis duas vezes e tirei duas vezes
 
-<Section title="Coloquei o Redis duas vezes e tirei duas vezes.">
+Eu rodava o teste de estresse, mudava alguma coisa e rodava de novo. A nota melhorava e sempre parava antes do topo. Eu achava que o problema era o Redis, então ficava colocando e tirando. Os commits contam a história: entrou em 12 de fevereiro, saiu e voltou no dia 13, saiu de novo no dia 27. A nota máxima veio em 5 de março.
 
-Eu rodava o teste de estresse, mudava alguma coisa e rodava de novo. A nota melhorava e sempre parava antes do topo. Eu achava que o problema era o Redis, então ficava colocando e tirando.
-
-<Tiles slot="below" ordered items={[
-  { title: "12 de fevereiro", text: "entra o Redis" },
-  { title: "13 de fevereiro", text: "sai o Redis, e volta no mesmo dia" },
-  { title: "27 de fevereiro", text: "sai de novo, já com a trava na linha" },
-  { title: "5 de março", text: "a nota máxima", mark: true },
-]} />
-
-</Section>
-
-<Section title="O problema era o meu sistema operacional.">
+## O problema era o meu sistema operacional
 
 Pedi ajuda a muita gente. Um deles era um staff engineer do iFood que estava contando a experiência dele com a competição no LinkedIn. Mandei mensagem, e ele me ajudou a chegar na causa: eu rodava tudo no Windows, que era mais pesado. No Linux o mesmo projeto deu 100%.
 
 A arquitetura já estava certa fazia tempo. Errado era o lugar onde eu media.
 
-</Section>
-
-<Section title="Foi aqui que aprendi teste de estresse.">
+## Foi aqui que aprendi teste de estresse
 
 O Gatling roda por uns quatro minutos e mostra quantas requisições falharam e quanto demoraram as mais lentas. Na rodada oficial, 99% das 61.503 requisições voltaram em até 4 ms, e nenhuma falhou.
 
 Até hoje é o projeto em que mais aprendi sobre concorrência.
 
-</Section>
+<Visual name="rinha-result" />

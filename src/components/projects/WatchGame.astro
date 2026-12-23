@@ -1,20 +1,33 @@
 ---
-const { lang } = Astro.props as { lang: string }
+const { lang, square = false } = Astro.props as { lang: string; square?: boolean }
 const pt = lang === "pt-br"
+const label = square
+  ? pt ? "Desenho do jogo em um relógio quadrado: a raquete é uma barra reta embaixo" : "Drawing of the game on a square watch: the paddle is a straight bar at the bottom"
+  : pt ? "Desenho do jogo em um relógio redondo: a raquete fica na borda de baixo do círculo" : "Drawing of the game on a round watch: the paddle sits on the lower edge of the circle"
 ---
 
-<svg role="img" aria-label={pt ? "Desenho do jogo em um relógio redondo: a raquete fica na borda de baixo do círculo" : "Drawing of the game on a round watch: the paddle sits on the lower edge of the circle"} viewBox="0 0 240 240">
-  <circle cx="120" cy="120" r="118" fill="#000000" stroke="#4a4a4a" stroke-width="3"></circle>
-  <path d="M 229 120 A 109 109 0 0 1 11 120" fill="none" stroke="#c43a3a" stroke-width="3"></path>
-  <path d="M 105.4 224 A 105 105 0 0 1 42 190.3" fill="none" stroke="#ffffff" stroke-width="10"></path>
-  <rect x="84" y="146" width="10" height="10" fill="#ffffff"></rect>
+<svg role="img" aria-label={label} viewBox="0 0 240 240">
+  {square ? (
+    <g>
+      <rect x="22" y="4" width="196" height="232" rx="36" fill="#000000" stroke="#4a4a4a" stroke-width="3"></rect>
+      <rect x="76" y="212" width="49" height="9" fill="#ffffff"></rect>
+      <rect x="118" y="148" width="10" height="10" fill="#ffffff"></rect>
+    </g>
+  ) : (
+    <g>
+      <circle cx="120" cy="120" r="118" fill="#000000" stroke="#4a4a4a" stroke-width="3"></circle>
+      <path d="M 229 120 A 109 109 0 0 1 11 120" fill="none" stroke="#c43a3a" stroke-width="3"></path>
+      <path d="M 105.4 224 A 105 105 0 0 1 42 190.3" fill="none" stroke="#ffffff" stroke-width="10"></path>
+      <rect x="84" y="146" width="10" height="10" fill="#ffffff"></rect>
+    </g>
+  )}
   <text x="120" y="66" text-anchor="middle" fill="#ffffff" font-size="17">SCORE: 12</text>
 </svg>
 
 <style>
   svg {
     display: block;
-    width: 300px;
+    width: 200px;
     max-width: 100%;
     height: auto;
     margin: 0 auto;
