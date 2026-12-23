@@ -23,23 +23,15 @@ card:
 
 I run with an Amazfit watch and found out that I could develop for it. I joined the Zepp OS community and made Ping Pong on my own, still in college, because I wanted to practice developing for a watch. I never thought about making money with it.
 
-## How do you make a watch game?
-
-Remember the Cartesian plane? It's basically that, everything you see on the watch is a drawing where you define the position, the height and the width. I used plane geometry and wrote the equations for the ball and the paddle. On a square screen it's easy, because when the ball hits a side you just need to flip one of its directions.
+I started with the square screen. On the watch, everything you see is a drawing where you define the position, the height and the width, like on a Cartesian plane. I used plane geometry and wrote the equations for the ball and the paddle, and on a square screen this is easy, because when the ball hits a side you just need to flip one of its directions.
 
 <Visual name="watch-square" />
 
-## And on a round screen?
-
-Then it gets complicated, because the paddle moves along the edge of the circle and the direction of the ball depends on the point where it hits. I tried for a long time before using AI and didn't find the equation. What was missing was the linear algebra part, that is, splitting the movement of the ball into vectors when it hits at an angle that isn't 90 degrees. It was the last thing I studied in that class, and I remember I didn't learn it very well.
-
-When I went back to the project with AI, I saw that I was on the right track. The final version of the math was written by it, with my participation:
+But many watches are round, and then it gets complicated, because the paddle moves along the edge of the circle and the direction of the ball depends on the point where it hits. I tried for a long time and didn't find the equation, until I went back to the project with AI and saw that I was on the right track. What was missing was the linear algebra part, that is, splitting the movement of the ball into vectors when it hits at an angle that isn't 90 degrees. It was exactly the last thing I studied in that class, and I remember I didn't learn it very well. The final version of the math was written by AI, with my participation:
 
 ```js
 // v is the speed of the ball, n points from the center to where it hit
 v' = v - 2 (v · n) n
 ```
 
-## Downloads
-
-On the Zepp OS developer platform, the game has more than 14 thousand downloads and has been used in more than 143 countries. It's free and I never promoted it anywhere.
+With that, the game started working on both screen shapes. It's free and I never promoted it anywhere, but on the Zepp OS developer platform it already has more than 14 thousand downloads, in more than 143 countries.

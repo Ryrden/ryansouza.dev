@@ -29,26 +29,14 @@ card:
 
 Minha mãe tem um financiamento e todo mês ela me perguntava quanto precisava amortizar para eliminar uma parcela. O problema é que com R$ 200 ela eliminava uma num mês, e no mês seguinte os mesmos R$ 200 já não davam. Fui pesquisar e descobri que era por causa da tabela Price, que é basicamente o sistema em que a parte da parcela que abate a dívida aumenta todo mês, então o valor para eliminar uma parcela também muda. Por isso fiz o Amortiza, que mostra o valor certo, e hoje ela usa o app sem precisar me perguntar.
 
-## O que já existia?
+Antes de fazer o meu, fui ver se já existia alguma coisa que ela pudesse usar. Os sites eram complexos demais para eu conseguir ensinar, então procurei os aplicativos parecidos na Play Store e li as piores avaliações de cada um, para entender do que as pessoas reclamavam. Boa parte do que o app mostra hoje saiu dali: juros, correção mensal, seguros, taxas e até a documentação do imóvel, que costuma pegar as pessoas de surpresa.
 
-Antes de começar, fui ver o que já existia. Os sites eram complexos demais para eu conseguir ensinar alguém a usar, então procurei os aplicativos parecidos na Play Store e li as piores avaliações de cada um, para entender do que as pessoas reclamavam. Boa parte do que o app mostra hoje saiu dali: juros, correção mensal, seguros, taxas e até a documentação do imóvel, que costuma pegar as pessoas de surpresa. E se o seu financiamento já está no meio do caminho, também dá para cadastrar.
+Com isso eu já sabia o que fazer, e aproveitei para ver se conseguia criar um aplicativo sem mexer no código, cuidando só do processo e do design. Desenhei as telas no papel, passei para o Claude Design e fui pedindo o resto para a IA. Só que ela sempre fazia mais do que eu pedia, e como eu testava tudo na mão, às vezes achava coisas que eu nem tinha pedido e que eram bem difíceis de arrumar. Foi aí que comecei a escrever especificações, isto é, descrever com detalhes o que eu queria antes de a IA programar, e sempre reler cada uma. Em umas duas semanas a primeira versão estava pronta.
 
-## Dá para fazer um app sem mexer no código?
+Faltava saber se a conta estava certa. Comparei com um financiamento real e os valores bateram, e depois pedi no Reddit, no Twitter e para pessoas próximas que têm financiamento testarem com os dados delas. Para a maioria o valor fez sentido, e com o retorno delas incluí também alguns encargos e valores extras que quase ninguém lembra.
 
-Era isso que eu queria descobrir, cuidando só do processo e do design. No começo eu pedia as coisas direto para a IA e testava tudo na mão, mas ela sempre fazia mais do que eu pedia e arrumar isso era bem difícil. Aí comecei a usar o **desenvolvimento guiado por especificação**, isto é, escrever o que você quer com detalhes antes de a IA programar. Com isso o que eu queria ficou bem definido e, claro, eu sempre relia cada especificação.
-
-As telas eu desenhei no papel, passei para o Claude Design e fui melhorando depois da primeira versão, que ficou pronta em umas duas semanas. Já o código é praticamente todo da IA, e por isso os testes são tão importantes aqui: são cerca de 1.100 rodando a cada push, então se uma mudança nova quebra alguma coisa antiga, eu fico sabendo.
-
-## E a conta, está certa?
-
-Comparei o resultado com um financiamento real e os valores bateram. Depois pedi no Reddit, no Twitter e para pessoas próximas que têm financiamento testarem com os dados delas. Para a maioria o valor fez sentido, e com esse retorno incluí os encargos e os valores extras que quase ninguém lembra.
-
-## O que acontece quando você amortiza?
-
-Quando você faz uma amortização extra ou muda o financiamento, o app precisa trocar centenas de parcelas no banco sem perder o registro das que já foram pagas. Mas e se der erro no meio? Para isso não ser um problema, tudo roda em uma única **transação** no Postgres, com o cronograma travado até ela terminar, ou seja, ou troca tudo ou fica como estava. As regras de acesso também valem dentro dela, então ninguém consegue alterar o financiamento de outra pessoa.
+Com tudo isso na conta, qualquer mudança mexe em muita coisa. Quando você faz uma amortização extra, por exemplo, o app troca centenas de parcelas no banco e não pode perder o registro das que já foram pagas. Por isso essa troca roda em uma única transação no Postgres, ou seja, se der erro no meio, fica tudo como estava. E como o código é praticamente todo da IA, tenho cerca de 1.100 testes rodando a cada push, que me avisam quando uma mudança nova quebra alguma coisa antiga.
 
 ![Cronograma no Amortiza, com o valor, os juros e a amortização de cada mês](../../../assets/projects/amortiza-schedule.png)
 
-## Publicando na Play Store
-
-Você pode pensar que o mais demorado foi fazer o app, mas na verdade foi publicar, levou mais de um mês. Tive que achar gente com Android para testar, configurar a conta de teste do Google na versão publicada e aprender um pouco da parte nativa do Android. Hoje eu só crio uma tag no git, os testes rodam e a versão assinada vai para a Google Play.
+Com o app pronto, ainda tinha que publicar, e isso demorou mais do que fazer o app, foi mais de um mês. Tive que achar gente com Android para testar, configurar a conta de teste do Google na versão publicada e aprender um pouco da parte nativa do Android. Hoje ele tem mais de 100 downloads e um assinante pagante há 4 meses, e para lançar uma versão nova eu só crio uma tag no git, que os testes rodam e ela vai para a Google Play.

@@ -29,13 +29,9 @@ Chess is an old hobby of mine. In college I gave up because my opponents were to
 
 Of course, I don't want to compete with Chess.com or Lichess. Actually, each topic has a short text and links for you to study and practice on other sites, including those two.
 
-## A day and a half to launch
+I had just made Amortiza using specs, so I started this one the same way, but now with several AI agents at the same time: one researches the game, another takes care of the design, another writes the code and another tests it. I touched very little of the code, and in a day and a half the site was live. I wanted to launch as fast as possible, already with metrics, to keep improving it according to how people used it.
 
-I had just made Amortiza using specs, and here I also learned to work with several AI agents at the same time: one researches the game, another takes care of the design, another writes the code and another tests it. I touched very little of the code. The idea was to launch as fast as possible, already with metrics, and keep improving the site according to how people used it.
-
-## Why does the text live outside the code?
-
-This was the architecture decision I made. Each level of the map is a JSON file with the texts in the 5 languages together, look at this short example:
+For that to work, the content had to be easy to change, so I decided to keep all the text outside the code. Each level of the map is a JSON file with the texts in the 5 languages together, more or less like this:
 
 ```json
 {
@@ -46,14 +42,12 @@ This was the architecture decision I made. Each level of the map is a JSON file 
 }
 ```
 
-With this, to fix a sentence or translate a topic I don't need to touch any component, and the build fails if a translation is missing or if a move on one of the boards isn't legal. I also decided not to have a server, because I didn't want a project the size of Amortiza.
+This way I fix a sentence or translate a topic without touching any component, and the build fails if a translation is missing or if a move on one of the boards isn't legal. There is also no server, because I didn't want another project the size of Amortiza.
 
-## What changed with real use
-
-The time people spent on the site was very low. Mainly on phones, they kept scrolling to see the whole map, saw that it was a lot and gave up, finding chess even harder to learn. I took inspiration from Duolingo and broke the content into smaller topics, with one level open at a time. This change is recent, so I'm still following the numbers, and when I see in the metrics that a page is getting attention, I go back to it to improve it.
+And it was the metrics that showed what needed to change, because the time people spent on the site was very low. Mainly on phones, they kept scrolling to see the whole map, saw that it was a lot and gave up, finding chess even harder to learn. I took inspiration from Duolingo and broke the content into smaller topics, with one level open at a time. This change is recent, so I'm still following the numbers.
 
 ![A topic open on the map, with a short text and a chess board](../../../assets/projects/chess-roadmap-topic.png)
 
-## And how do I know the order is right?
+What the metrics don't tell me is if the order of the topics is right. I put together the first version from book synopses and from the classic split between opening, middlegame and endgame, and up to my own level of play I can vouch for the content. Above that, I asked more experienced players on Reddit to review it. With what they told me and with the Steps Method, which is a Dutch chess course, I moved several topics around. Checkmate with the queen, for example, went from level 6 to 1, and the harder endgames, like Lucena and Philidor, got a level of their own, further ahead.
 
-I put together the first version from book synopses and from the classic split between opening, middlegame and endgame, and up to my own level of play I can vouch for the content. For the rest, I asked more experienced players on Reddit to review it. With what they told me and with the Steps Method, which is a Dutch chess course, I moved several topics around. Checkmate with the queen went from level 6 to 1, checking your move before playing it went from 5 to 3 and the basic endgames went from 6 to 4. As for Lucena and Philidor, which are harder endgames, they went to a new level of advanced endgames.
+I keep working on it this way. When I see that a page is getting attention, I go back to it to improve it.

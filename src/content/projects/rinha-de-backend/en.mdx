@@ -28,9 +28,7 @@ Rinha de Backend is a Brazilian competition where everyone builds the same API a
 
 I joined because I was active in the Brazilian dev community on Twitter and everybody was talking about it. I had already seen the previous edition and the project of a finalist who used Go, so I sent him a message on LinkedIn asking if I could use his folder structure and architecture as a base, and he said yes.
 
-## What if two debits arrive at the same time?
-
-This is the main problem of the competition. Imagine two debits from the same client arriving together: if both read the balance before one of them writes, the client goes over the limit. I studied `optimistic locking` and `pessimistic locking` and used the pessimistic one, that is, the first transaction locks the client's row with `FOR UPDATE` and the second one waits:
+With the base ready, the main problem to solve was concurrency. Imagine two debits from the same client arriving together: if both read the balance before one of them writes, the client goes over the limit. I studied optimistic and pessimistic locking and used the pessimistic one, that is, the first transaction locks the client's row with `FOR UPDATE` and the second one waits:
 
 ```sql
 BEGIN;
@@ -41,16 +39,10 @@ INSERT INTO transactions(client_id, amount, kind, description)
 COMMIT;
 ```
 
-Since the lock is in Postgres, it works even with two copies of the API running.
+Since the lock is in Postgres, it works even with two copies of the API running. But it wasn't enough for the balance to be right, the API also had to answer fast, and that's where I couldn't reach the maximum score.
 
-## Why couldn't I reach the maximum score?
+I started running the stress test with Gatling every day, changing something and running it again. I thought the problem was Redis, and I even added and removed it twice in two weeks (you can see it in the commits). Since that didn't solve it, I asked several people for help, and one of them was a staff engineer from iFood, a big Brazilian delivery company, who was also sharing his experience on LinkedIn. I sent him a message and he helped me find the cause, which was actually Windows. I was running everything on it and it was heavier. When I ran it on Linux, without changing the architecture, it hit 100%.
 
-I worked on this every day, always running the stress test with Gatling, and I couldn't get there. I thought the problem was Redis, and I even added and removed it twice in two weeks (you can see it in the commits).
-
-I asked several people for help, and one of them was a staff engineer from iFood, a big Brazilian delivery company, who was also sharing his experience on LinkedIn. I sent him a message and he helped me find the cause, which was actually Windows. I was running everything on it and it was heavier. When I ran it on Linux, without changing the architecture, it hit 100%.
-
-## Result
-
-The official run had 61,503 requests in about 4 minutes, without any failure, and 99% of them were answered in 4 ms or less. It was the project where I learned the most about concurrency and stress testing.
+The official run had 61,503 requests in about 4 minutes, without any failure, and 99% of them were answered in 4 ms or less. To this day it's the project where I learned the most about concurrency and stress testing.
 
 <Visual name="rinha-result" />

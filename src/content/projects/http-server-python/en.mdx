@@ -25,16 +25,14 @@ card:
 
 I had already built several APIs and started to ask myself: why do I start Express this way? What happens under the hood? That's when I found CodeCrafters, a site with challenges where you rebuild tools you already use, and I did the HTTP server one in Python.
 
-## After all, what is a request?
-
-What caught my attention the most is that, in practice, everything is reading text and bytes, in a standard that everybody follows. Look at what the client sends:
+What caught my attention the most is that, in practice, everything is reading text and bytes, in a standard that everybody follows. The client sends something like this:
 
 ```http
 GET /echo/hello HTTP/1.1
 Host: localhost:4221
 ```
 
-And what the server answers:
+And the server answers in the same format:
 
 ```http
 HTTP/1.1 200 OK
@@ -44,10 +42,8 @@ Content-Length: 5
 hello
 ```
 
-The first line of the request has the method and the path. Then come the headers, and the body is separated from them by an empty line.
+The first line of the request has the method and the path. Then come the headers, and the body is separated from them by an empty line. So the job of the server is basically to read this text, understand what was asked and write the response.
 
-## How the server works
-
-I used only `sockets` and `threads`, without a framework. Each connection gets a thread, which reads the request, answers and closes the connection. It also reads and writes files, and compresses the response with gzip when the client accepts it.
+I did this with only sockets and threads, without a framework. Each connection gets a thread, which reads the request, answers and closes the connection. Following the steps of the challenge, it also started to read and write files and to compress the response with gzip when the client accepts it.
 
 If you have this curiosity too, I recommend CodeCrafters. This is [my referral link](https://app.codecrafters.io/r/smiling-goat-493044).

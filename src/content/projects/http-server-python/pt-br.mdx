@@ -25,16 +25,14 @@ card:
 
 Eu já tinha feito várias APIs e comecei a me perguntar: por que eu inicio o Express desse jeito? O que acontece por baixo dos panos? Foi aí que achei o CodeCrafters, um site com desafios em que você reconstrói ferramentas que já usa, e fiz o do servidor HTTP em Python.
 
-## Afinal, o que é uma requisição?
-
-O que mais me chamou a atenção é que, na prática, tudo é leitura de texto e bytes, em um padrão que todo mundo segue. Olha só o que o cliente manda:
+O que mais me chamou a atenção é que, na prática, tudo é leitura de texto e bytes, em um padrão que todo mundo segue. O cliente manda algo assim:
 
 ```http
 GET /echo/hello HTTP/1.1
 Host: localhost:4221
 ```
 
-E o que o servidor responde:
+E o servidor responde no mesmo formato:
 
 ```http
 HTTP/1.1 200 OK
@@ -44,10 +42,8 @@ Content-Length: 5
 hello
 ```
 
-A primeira linha da requisição tem o método e o caminho. Depois vêm os cabeçalhos, e o corpo fica separado deles por uma linha em branco.
+A primeira linha da requisição tem o método e o caminho. Depois vêm os cabeçalhos, e o corpo fica separado deles por uma linha em branco. Então o trabalho do servidor é basicamente ler esse texto, entender o que foi pedido e escrever a resposta.
 
-## Como o servidor funciona
-
-Usei só `sockets` e `threads`, sem framework. Cada conexão ganha uma thread, que lê a requisição, responde e fecha a conexão. Ele também lê e grava arquivos, e comprime a resposta com gzip quando o cliente aceita.
+Fiz isso só com sockets e threads, sem framework. Cada conexão ganha uma thread, que lê a requisição, responde e fecha a conexão. Seguindo as etapas do desafio, ele passou também a ler e gravar arquivos e a comprimir a resposta com gzip quando o cliente aceita.
 
 Se você também tem essa curiosidade, recomendo o CodeCrafters. Este é o [meu link de indicação](https://app.codecrafters.io/r/smiling-goat-493044).

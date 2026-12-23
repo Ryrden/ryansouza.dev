@@ -29,26 +29,14 @@ card:
 
 My mom has a mortgage and every month she asked me how much extra she needed to pay to remove one installment. The problem is that one month R$ 200 was enough to remove one, and the next month the same R$ 200 wasn't. I looked it up and found out it was because of the Price table, a payment system common in Brazil, which is basically the one where the part of the installment that pays down the debt grows every month, so the amount to remove an installment also changes. That's why I made Amortiza, which shows the right amount, and today she uses the app without needing to ask me.
 
-## What already existed?
+Before making my own, I went to see if there was already something she could use. The websites were too complex for me to be able to teach her, so I looked for similar apps on the Play Store and read the worst reviews of each one, to understand what people were complaining about. A good part of what the app shows today came from there: interest, monthly correction, insurance, fees and even the paperwork of the house, which usually catches people by surprise.
 
-Before starting, I went to see what already existed. The websites were too complex for me to be able to teach someone how to use them, so I looked for similar apps on the Play Store and read the worst reviews of each one, to understand what people were complaining about. A good part of what the app shows today came from there: interest, monthly correction, insurance, fees and even the paperwork of the house, which usually catches people by surprise. And if your loan is already halfway through, you can add it too.
+With that I already knew what to build, and I took the opportunity to see if I could create an app without touching the code, taking care only of the process and the design. I drew the screens on paper, took them to Claude Design and asked AI for the rest. But it always did more than I asked for, and since I tested everything by hand, sometimes I found things I hadn't even asked for and that were quite hard to fix. That's when I started writing specs, that is, describing in detail what I wanted before AI wrote the code, and always rereading each one. In about two weeks the first version was ready.
 
-## Can you make an app without touching the code?
+I still needed to know if the math was right. I compared it with a real mortgage and the numbers matched, and then I asked people on Reddit and Twitter, and people close to me who have a mortgage, to test it with their own data. For most of them the value made sense, and with their feedback I also included some fees and extra costs that almost nobody remembers.
 
-That's what I wanted to find out, taking care only of the process and the design. In the beginning I asked AI for things directly and tested everything by hand, but it always did more than I asked for and fixing that was quite hard. Then I started using **spec-driven development**, that is, writing what you want in detail before AI writes the code. With this, what I wanted was well defined and, of course, I always reread each spec.
-
-I drew the screens on paper, took them to Claude Design and kept improving them after the first version, which was ready in about two weeks. The code is practically all written by AI, and that's why the tests are so important here: there are about 1,100 running on every push, so if a new change breaks something old, I get to know.
-
-## And is the math right?
-
-I compared the result with a real mortgage and the numbers matched. Then I asked people on Reddit and Twitter, and people close to me who have a mortgage, to test it with their own data. For most of them the value made sense, and with that feedback I included the fees and the extra costs that almost nobody remembers.
-
-## What happens when you make an extra payment?
-
-When you make an extra payment or change the loan, the app needs to replace hundreds of installments in the database without losing the record of the ones already paid. But what if there is an error in the middle? For this not to be a problem, everything runs in a single Postgres **transaction**, with the schedule locked until it finishes, in other words, either everything is replaced or it stays as it was. The access rules also apply inside it, so nobody can change another person's loan.
+With all of this in the math, any change touches a lot of things. When you make an extra payment, for example, the app replaces hundreds of installments in the database and can't lose the record of the ones already paid. That's why this runs in a single Postgres transaction, in other words, if there is an error in the middle, everything stays as it was. And since practically all the code is written by AI, I have about 1,100 tests running on every push, which tell me when a new change breaks something old.
 
 ![Payment schedule in Amortiza, with the value, interest and principal of each month](../../../assets/projects/amortiza-schedule.png)
 
-## Publishing on the Play Store
-
-You might think that making the app was what took the longest, but actually it was publishing it, which took more than a month. I had to find people with Android phones to test it, set up Google's test account in the published version and learn a bit of the native side of Android. Today I just create a git tag, the tests run and the signed version goes to Google Play.
+With the app ready, I still had to publish it, and that took longer than making the app, more than a month. I had to find people with Android phones to test it, set up Google's test account in the published version and learn a bit of the native side of Android. Today it has more than 100 downloads and a paying subscriber for 4 months, and to release a new version I just create a git tag, the tests run and it goes to Google Play.

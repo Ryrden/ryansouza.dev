@@ -23,23 +23,15 @@ card:
 
 Eu corro com um relógio Amazfit e descobri que dava para desenvolver para ele. Entrei na comunidade do Zepp OS e fiz o Ping Pong por conta própria, ainda na faculdade, porque queria praticar desenvolvimento para relógio. Nunca pensei em ganhar dinheiro com isso.
 
-## Como se faz um jogo de relógio?
-
-Lembra do plano cartesiano? É basicamente isso, tudo o que aparece na tela do relógio é um desenho em que você define a posição, a altura e a largura. Usei geometria plana e escrevi as equações da bola e da raquete. Na tela quadrada é tranquilo, porque quando a bola bate em um lado basta inverter uma das direções dela.
+Comecei pela tela quadrada. No relógio, tudo o que aparece é um desenho em que você define a posição, a altura e a largura, como em um plano cartesiano. Usei geometria plana e escrevi as equações da bola e da raquete, e na tela quadrada isso é tranquilo, porque quando a bola bate em um lado basta inverter uma das direções dela.
 
 <Visual name="watch-square" />
 
-## E na tela redonda?
-
-Aí complica, porque a raquete anda pela borda do círculo e a direção da bola depende do ponto em que ela bate. Tentei por muito tempo antes de usar IA e não achei a equação. O que faltava era a parte de álgebra linear, isto é, decompor o movimento da bola em vetores quando ela bate em um ângulo que não é de 90 graus. Foi a última coisa que estudei na disciplina, e lembro que não aprendi muito bem.
-
-Quando voltei ao projeto com a IA, vi que eu estava no caminho certo. A versão final da conta foi escrita por ela, com a minha participação:
+Só que muitos relógios são redondos, e aí complica, porque a raquete anda pela borda do círculo e a direção da bola depende do ponto em que ela bate. Tentei por muito tempo e não achei a equação, até que voltei ao projeto com a IA e vi que eu estava no caminho certo. O que faltava era a parte de álgebra linear, isto é, decompor o movimento da bola em vetores quando ela bate em um ângulo que não é de 90 graus. Foi justamente a última coisa que estudei na disciplina, e lembro que não aprendi muito bem. A versão final da conta foi escrita pela IA, com a minha participação:
 
 ```js
 // v é a velocidade da bola, n aponta do centro para onde ela bateu
 v' = v - 2 (v · n) n
 ```
 
-## Downloads
-
-Pela plataforma de desenvolvedores do Zepp OS, o jogo tem mais de 14 mil downloads e já foi usado em mais de 143 países. Ele é grátis e nunca divulguei em lugar nenhum.
+Com isso o jogo passou a funcionar nos dois formatos de tela. Ele é grátis e nunca divulguei em lugar nenhum, mas pela plataforma de desenvolvedores do Zepp OS já são mais de 14 mil downloads, em mais de 143 países.

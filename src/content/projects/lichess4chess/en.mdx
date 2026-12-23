@@ -28,24 +28,12 @@ card:
 
 In college I played on Chess.com and wanted to improve, but I had no money for the subscription, and for free you could only analyze one game a day. Lichess does the analysis for free, but I preferred to play on Chess.com. The extension is basically the bridge between the two: it takes your game from one site to the other with one click, or by itself, if you turn that option on.
 
-## The first version
+I made the first version before using AI and it was quite hard. Google's documentation teaches you to create an extension with plain HTML and I wanted something reactive, so I found an open source template for extensions in React and kept changing it until I got to what I needed. Along the way I ended up learning about the engineering of chess too, like PGN, which is the format chess games are written in, and Minimax, which is the algorithm behind chess engines.
 
-I made it before using AI and it was quite hard. Google's documentation teaches you to create an extension with plain HTML and I wanted something reactive, so I found an open source template for extensions in React and kept changing it until I got to what I needed. In this process I ended up learning about the engineering of chess too, like `PGN`, which is the format chess games are written in, and `Minimax`, which is the algorithm behind chess engines.
+I published it while still in college, but with few users. Since I used to take part in Hacktoberfest every year, in 2025 I decided to sign up the extension and joined the event's Discord to look for contributors. Four people sent code, and I reviewed the pull requests talking directly to them, it was the first time I worked with people in other time zones. One of them made the import that works from inside Lichess, and another made the button that shows up next to the Chess.com game review. All of them are credited in the README and on the settings page of the extension.
 
-I published it while still in college, with few users. After I graduated I went back to it, improved a lot of things with AI and usage went up.
+That button, by the way, shows well what it's like to maintain the extension. It reads the HTML of Chess.com to know when a game starts or ends, and the site changes a lot. In October 2026 they changed the tag of the review button, and ours, which sits next to it, disappeared from the screen. I had to change the way the extension finds the button so it depends less on the names they change, and now there is a test that uses a copy of their page. And when I see usage dropping, I already know something broke again.
 
-## Hacktoberfest 2025
-
-I used to take part in Hacktoberfest every year and in 2025 I decided to sign up my own project. I joined the event's Discord to look for contributors, and four people sent code. I reviewed the pull requests talking directly to them, and in one of them I even asked for a change, we agreed on it on Discord and the person adjusted it. It was the first time I worked with people in other time zones.
-
-One of them made the import that works from inside Lichess, and another made the button that shows up next to the Chess.com game review. I credited all of them in the README and on the settings page of the extension.
-
-## How do I know something broke?
-
-The extension reads the HTML of Chess.com to know when a game starts or ends, and the site changes a lot. In practice, when usage drops I already know something broke. For example, in October 2026 they changed the tag of the review button and the one that goes to Lichess disappeared from the screen. I had to change the way the extension finds the button so it depends less on the names they change, and now there is a test that uses a copy of their page.
-
-## Logo
-
-I made the logo on paper and then refined the colors and the typography with Claude Design. It's the part I like the most in the project.
+I still maintain it to this day. After I graduated I improved a lot of things with AI, usage went up and now it has about 130 users. The logo is the part I like the most, I made it on paper and then refined the colors and the typography with Claude Design.
 
 ![Lichess4Chess logo: a green pawn in front of a dark knight](../../../assets/projects/lichess4chess-logo.png)

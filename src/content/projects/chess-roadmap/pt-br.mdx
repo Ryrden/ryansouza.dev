@@ -29,13 +29,9 @@ Xadrez é um hobby antigo meu. Na faculdade eu desisti porque os adversários er
 
 Claro, não quero competir com o Chess.com ou com o Lichess. Na verdade, cada tópico tem um texto curto e links para você estudar e praticar em outros sites, inclusive nesses dois.
 
-## Um dia e meio até o lançamento
+Eu tinha acabado de fazer o Amortiza usando especificações, então comecei este do mesmo jeito, só que agora com vários agentes de IA ao mesmo tempo: um pesquisa sobre o jogo, outro cuida do design, outro programa e outro testa. Mexi muito pouco no código, e em um dia e meio o site estava no ar. Eu queria lançar o mais rápido possível, já com métricas, para ir melhorando de acordo com o uso.
 
-Eu tinha acabado de fazer o Amortiza usando especificações, e aqui aprendi também a trabalhar com vários agentes de IA ao mesmo tempo: um pesquisa sobre o jogo, outro cuida do design, outro programa e outro testa. Mexi muito pouco no código. A ideia era lançar o mais rápido possível, já com métricas, e ir melhorando o site de acordo com o uso.
-
-## Por que o texto fica fora do código?
-
-Essa foi a decisão de arquitetura que tomei. Cada nível do mapa é um arquivo JSON com os textos dos 5 idiomas juntos, olha só um exemplo resumido:
+Para isso funcionar, o conteúdo tinha que ser fácil de mudar, então decidi deixar todo o texto fora do código. Cada nível do mapa é um arquivo JSON com os textos dos 5 idiomas juntos, mais ou menos assim:
 
 ```json
 {
@@ -46,14 +42,12 @@ Essa foi a decisão de arquitetura que tomei. Cada nível do mapa é um arquivo 
 }
 ```
 
-Com isso, para corrigir uma frase ou traduzir um tópico eu não preciso mexer em nenhum componente, e o build falha se faltar uma tradução ou se algum lance dos tabuleiros não for válido. Também decidi não ter servidor, porque eu não queria um projeto do tamanho do Amortiza.
+Assim eu corrijo uma frase ou traduzo um tópico sem mexer em nenhum componente, e o build falha se faltar uma tradução ou se algum lance dos tabuleiros não for válido. Também não tem servidor, porque eu não queria outro projeto do tamanho do Amortiza.
 
-## O que mudou com o uso
-
-O tempo que as pessoas passavam no site era muito baixo. Principalmente no celular, elas iam rolando a tela para ver o mapa inteiro, viam que era muita coisa e desistiam, achando o xadrez ainda mais difícil de aprender. Me inspirei no Duolingo e quebrei o conteúdo em tópicos menores, com um nível aberto por vez. Essa mudança é recente, então ainda estou acompanhando os números, e quando vejo nas métricas que uma página está ganhando atenção, volto nela para melhorar.
+E foram as métricas que mostraram o que precisava mudar, porque o tempo que as pessoas passavam no site era muito baixo. Principalmente no celular, elas iam rolando a tela para ver o mapa inteiro, viam que era muita coisa e desistiam, achando o xadrez ainda mais difícil de aprender. Me inspirei no Duolingo e quebrei o conteúdo em tópicos menores, com um nível aberto por vez. Essa mudança é recente, então ainda estou acompanhando os números.
 
 ![Um tópico aberto no mapa, com um texto curto e um tabuleiro](../../../assets/projects/chess-roadmap-topic.png)
 
-## E como eu sei que a ordem está certa?
+As métricas só não me dizem se a ordem dos tópicos está certa. Montei a primeira versão a partir de sinopses de livros e da divisão clássica entre abertura, meio-jogo e final, e até o meu nível de jogo eu consigo garantir o conteúdo. Dali para cima, pedi que jogadores mais experientes do Reddit avaliassem. Com o que eles falaram e com o Steps Method, que é um curso holandês de xadrez, mudei vários tópicos de lugar. O mate com a dama, por exemplo, foi do nível 6 para o 1, e os finais mais difíceis, como Lucena e Philidor, ganharam um nível só deles, mais para a frente.
 
-Montei a primeira versão a partir de sinopses de livros e da divisão clássica entre abertura, meio-jogo e final, e até o meu nível de jogo eu consigo garantir o conteúdo. Para o resto, pedi que jogadores mais experientes do Reddit avaliassem. Com o que eles falaram e com o Steps Method, que é um curso holandês de xadrez, mudei vários tópicos de lugar. O mate com a dama foi do nível 6 para o 1, conferir o lance antes de jogar foi do 5 para o 3 e os finais básicos foram do 6 para o 4. Já Lucena e Philidor, que são finais mais difíceis, foram para um nível novo de finais avançados.
+Continuo mexendo nele desse jeito. Quando vejo que uma página está ganhando atenção, volto nela para melhorar.
