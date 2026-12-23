@@ -11,9 +11,19 @@ tags:
 - HTML
 - CSS
 - Javascript
-repoUrl: https://github.com/Ryrden/SCC-0560-Caaso-Eletroniks
-demoUrl: https://ryrden.github.io/SCC-0560-Caaso-Eletroniks/
 lang: "en"
+card:
+  label: "Online store for a usability class"
+  headline: "Website for a fictional electronics store, from the first drawings to usability tests."
+  body: []
+  facts:
+  - "2022"
+  - "React"
+  links:
+  - text: "Open the site"
+    href: "https://ryrden.github.io/SCC-0560-Caaso-Eletroniks/"
+  - text: "Code"
+    href: "https://github.com/Ryrden/SCC-0560-Caaso-Eletroniks"
 ---
 
 ![Cover](https://i.imgur.com/l16BOuu.png)

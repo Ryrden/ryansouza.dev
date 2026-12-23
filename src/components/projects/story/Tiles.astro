@@ -1,0 +1,60 @@
+---
+type Tile = {
+  title: string
+  text?: string
+  mark?: boolean
+}
+
+type Props = {
+  items: Tile[]
+  /** The blocks are steps, read in order */
+  ordered?: boolean
+}
+
+const { items, ordered = false } = Astro.props
+const List = ordered ? "ol" : "ul"
+const minWidth = items.length === 6 ? "300px" : "230px" // six blocks fit better in rows of three
+---
+
+<List class="tiles not-prose" style={`--min: ${minWidth}`}>
+  {items.map(({ title, text, mark }) => (
+    <li class:list={{ mark }}>
+      <b>{title}</b>
+      {text && <span>{text}</span>}
+    </li>
+  ))}
+</List>
+
+<style>
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--min), 100%), 1fr));
+    gap: 12px;
+    line-height: 1.4;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: var(--row);
+    color: var(--row-text);
+    border-radius: 10px;
+    padding: 20px 24px;
+  }
+
+  b {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--strong);
+  }
+
+  .mark {
+    background: var(--mark);
+    color: var(--mark-text);
+  }
+
+  .mark b {
+    color: var(--mark-strong);
+  }
+</style>

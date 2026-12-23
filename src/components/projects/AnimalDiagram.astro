@@ -1,0 +1,133 @@
+---
+// The Raspberry Pi only collects the images; the model runs on the server.
+const { lang } = Astro.props as { lang: string }
+const pt = lang === "pt-br"
+const INK = "#1c1c1e"
+
+const text = pt
+  ? {
+      label: "Arquitetura. Na borda, uma ESP32 e qualquer câmera IP mandam imagens para um Raspberry Pi, que só coleta. Na nuvem, um processador de imagens roda o modelo, salva a imagem no MinIO e publica num tópico de detecções. Um consumidor grava o registro no TimescaleDB e publica num tópico de notificações, e os alertas vão para o Telegram. Uma API lê os registros e as imagens para o site em React, e o Grafana mostra as métricas.",
+      edge: ["Borda", "rede local"], cloud: ["Nuvem", "servidor na internet"], ui: ["Interface", "o que as pessoas veem"],
+      camera: "Câmera IP", collects: "coleta imagens", processor: "Processador", model: "roda o modelo",
+      images: "imagens", detections: "detecções", consumer: "Consumidor", reads: "lê os eventos", records: "registros",
+      notifications: "notificações", alerts: "Alertas", metrics: "métricas", react: "Site em React", shown: "detecções", region: "Diagrama da arquitetura",
+    }
+  : {
+      label: "Architecture. On the edge, an ESP32 and any IP camera send images to a Raspberry Pi, which only collects them. In the cloud, an image processor runs the model, saves the image in MinIO and publishes to a detections topic. A consumer saves the record in TimescaleDB and publishes to a notifications topic, and alerts go to Telegram. An API reads the records and images for the React app, and Grafana shows the metrics.",
+      edge: ["Edge", "local network"], cloud: ["Cloud", "server on the internet"], ui: ["Interface", "what people see"],
+      camera: "Any IP camera", collects: "collects images", processor: "Image processor", model: "runs the model",
+      images: "images", detections: "detections", consumer: "Consumer", reads: "reads events", records: "records",
+      notifications: "notifications", alerts: "Alerts", metrics: "metrics", react: "React app", shown: "detections", region: "Architecture diagram",
+    }
+
+const zones = [
+  { x: 20, w: 316, fill: "#c5dbff", name: text.edge },
+  { x: 356, w: 556, fill: "#cfe8f7", name: text.cloud },
+  { x: 932, w: 168, fill: "#b2e9c3", name: text.ui },
+]
+
+const arrows = [
+  "M154 200C186 200 174 262 204 262", "M154 348C186 348 174 286 204 286", "M322 274H374",
+  "M506 274H540", "M440 308V404", "M652 274H692", "M748 308V404", "M748 240V208", "M748 168V146", "M804 119H948",
+  "M492 440H538", "M688 440H654", "M596 474V497H878V440H948", "M912 274H948",
+]
+
+const boxes = [
+  { x: 36, y: 170, w: 118, h: 60, name: "ESP32-CAM" },
+  { x: 36, y: 318, w: 118, h: 60, name: text.camera },
+  { x: 206, y: 240, w: 116, h: 68, name: "Raspberry Pi", note: text.collects },
+  { x: 376, y: 240, w: 130, h: 68, name: text.processor, note: text.model },
+  { x: 694, y: 240, w: 110, h: 68, name: text.consumer, note: text.reads },
+  { x: 694, y: 92, w: 110, h: 54, name: text.alerts },
+  { x: 540, y: 406, w: 112, h: 68, name: "API", note: "FastAPI" },
+  { x: 950, y: 92, w: 132, h: 54, name: "Telegram", dashed: true },
+  { x: 950, y: 240, w: 132, h: 68, name: "Grafana", note: text.metrics },
+  { x: 950, y: 406, w: 132, h: 68, name: text.react, note: text.shown },
+]
+
+const stores = [
+  { x: 380, w: 112, name: "MinIO", note: text.images },
+  { x: 690, w: 116, name: "TimescaleDB", note: text.records },
+]
+
+const topics = [
+  { x: 542, y: 254, w: 110, h: 40, name: text.detections },
+  { x: 690, y: 168, w: 116, h: 38, name: text.notifications },
+]
+---
+
+<div class="scroll" role="region" aria-label={text.region} tabindex="0">
+  <svg role="img" aria-label={text.label} viewBox="0 0 1120 540">
+    <defs>
+      <marker id="animal-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+        <path d="M0 0L10 5L0 10z" fill={INK}></path>
+      </marker>
+    </defs>
+    {zones.map(({ x, w, fill, name }) => (
+      <g>
+        <rect x={x} y="24" width={w} height="492" rx="4" fill={fill} stroke={INK} stroke-width="1.2" stroke-dasharray="2 3"></rect>
+        <text class="zone" x={x + 20} y="56">{name[0]}</text>
+        <text class="note" x={x + 20} y="77">{name[1]}</text>
+      </g>
+    ))}
+    {arrows.map((d) => <path d={d} fill="none" stroke={INK} stroke-width="1.5" marker-end="url(#animal-arrow)"></path>)}
+    {boxes.map(({ x, y, w, h, name, note, dashed }) => (
+      <g text-anchor="middle">
+        <rect x={x} y={y} width={w} height={h} rx="6" fill="#ffffff" stroke={INK} stroke-width="1.5" stroke-dasharray={dashed ? "5 4" : undefined}></rect>
+        <text class="name" x={x + w / 2} y={y + h / 2 + (note ? -4 : 5)}>{name}</text>
+        {note && <text class="note" x={x + w / 2} y={y + h / 2 + 16}>{note}</text>}
+      </g>
+    ))}
+    {stores.map(({ x, w, name, note }) => (
+      <g text-anchor="middle">
+        <path d={`M${x} 413v54a${w / 2} 9 0 0 0 ${w} 0v-54`} fill="#ffffff" stroke={INK} stroke-width="1.5"></path>
+        <ellipse cx={x + w / 2} cy="413" rx={w / 2} ry="9" fill="#ffffff" stroke={INK} stroke-width="1.5"></ellipse>
+        <text class="name" x={x + w / 2} y="444">{name}</text>
+        <text class="note" x={x + w / 2} y="464">{note}</text>
+      </g>
+    ))}
+    {topics.map(({ x, y, w, h, name }) => (
+      <g text-anchor="middle">
+        <rect x={x} y={y} width={w} height={h} rx="8" fill="#fff1a8" stroke={INK} stroke-width="1.5"></rect>
+        <text class="topic" x={x + w / 2} y={y + h / 2 + 5}>{name}</text>
+      </g>
+    ))}
+  </svg>
+</div>
+
+<style>
+  .scroll {
+    overflow-x: auto;
+    background: #efefef;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    min-width: 980px;
+    height: auto;
+  }
+
+  text {
+    fill: #1c1c1e;
+    font-size: 15px;
+  }
+
+  .name {
+    font-weight: 700;
+  }
+
+  .zone {
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .note {
+    fill: #4a4a4f;
+    font-size: 14px;
+  }
+
+  .topic {
+    font-size: 14px;
+  }
+</style>

@@ -1,0 +1,81 @@
+---
+title: "Chess Roadmap"
+summary: "A free map of what to study in chess and in which order, from the first moves to advanced play. In 5 languages."
+date: "Oct 24 2026"
+tags:
+- React
+- Typescript
+- Vite
+- SEO
+- Product
+- Claude Code
+lang: "en"
+lead: "I went back to chess and couldn't find out what to study first. There were good videos and articles everywhere, but nobody put them in order. So I made the map I was looking for."
+card:
+  label: "A free path from the first moves to advanced play"
+  headline: "A map of what to study first in chess, live in a day and a half."
+  body:
+  - "I quit chess in college and came back after graduating. The advice was spread across videos, articles and books, and nothing said where to start. I kept all the text separate from the code, so the site is easy to edit and runs in 5 languages."
+  - "The numbers showed people leaving early, so I broke the content into smaller steps."
+  facts:
+  - "13 levels"
+  - "5 languages"
+  - "TypeScript, React"
+  links:
+  - text: "Open the map"
+    href: "https://thechessroadmap.vercel.app"
+---
+
+<Section title="I quit because everyone was better than me.">
+
+That was in college. After I graduated I came back and studied on my own, with videos and articles. I kept finding good content and still didn't know if it was the right time for it.
+
+Now I use the site to write down what I learn while playing, and it helps whoever comes after me. It doesn't compete with Chess.com or Lichess. It sends people there to practice.
+
+</Section>
+
+<Section title="A day and a half, with four kinds of agents.">
+
+I had just learned to work from specs with Amortiza. Here I also learned to split the work between AI agents, each with one job, and I touched the code very little.
+
+I wanted it out fast and with metrics from the first day, so real use could tell me what to do next.
+
+<Tiles slot="below" items={[
+  { title: "Product", text: "researches the game" },
+  { title: "Design", text: "looks after the screens" },
+  { title: "Development", text: "writes the code" },
+  { title: "QA", text: "checks before it goes out" },
+]} />
+
+</Section>
+
+<Section title="All the text lives outside the code.">
+
+That was my architecture decision. Each level of the map is a JSON file, with every text in 5 languages side by side. To fix a sentence or add a language, nobody touches a component.
+
+The build reads those files and stops if a translation is missing or if a move on a board isn't legal. There is no server, on purpose. I didn't want another project the size of Amortiza.
+
+<Snippet slot="below" label="Part of a topic, in the content file" code={[
+  '{',
+  '  "id": "fork",',
+  '  "title": { "en": "Fork", "pt": "Garfo" },',
+  '  "dependsOn": ["piece-values"],',
+  '  "lichessTheme": "fork"',
+  '}',
+].join("\n")} />
+
+</Section>
+
+<Section title="People were leaving, so I made the steps smaller.">
+
+Time on the site was very low. The map showed everything at once, and that was too much. I took the idea from Duolingo and broke the content into small topics, one level open at a time.
+
+I keep doing it that way: when a page starts getting attention in the metrics, I go and make that page better.
+
+</Section>
+
+<Section title="The order comes from books and from stronger players.">
+
+I built the sequence from book synopses and from the way chess is usually split: opening, middlegame and endgame. I can vouch for the content up to my own level. Above that, I asked more experienced players on Reddit to review it.
+
+</Section>

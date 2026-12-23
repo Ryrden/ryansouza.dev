@@ -1,0 +1,35 @@
+---
+const { lang } = Astro.props as { lang: string }
+const request = "GET /echo/hello HTTP/1.1\nHost: localhost:4221"
+const response = "HTTP/1.1 200 OK\nContent-Type: text/plain\nContent-Length: 5\n\nhello"
+---
+
+<div role="group" aria-label={lang === "pt-br" ? "Um pedido e a resposta do servidor" : "A request and the server's response"}>
+  <code>{request}</code>
+  <code class="mark">{response}</code>
+</div>
+
+<style>
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  code {
+    display: block;
+    white-space: pre-wrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    border-radius: 8px;
+    padding: 14px 16px;
+    background: var(--row);
+    color: var(--row-text);
+  }
+
+  .mark {
+    background: var(--mark);
+    color: var(--mark-text);
+  }
+</style>

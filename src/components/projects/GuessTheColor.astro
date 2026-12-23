@@ -1,0 +1,95 @@
+---
+// A small version of the game: the missing number is in the color of the card itself
+const { lang } = Astro.props as { lang: string }
+const pt = lang === "pt-br"
+const ANSWER = 84
+const options = [158, ANSWER, 12]
+const text = pt
+  ? { intro: "Este card é", hint: "Qual número falta?", right: "Isso! rgb(36, 84, 201).", wrong: "Quase! Tente de novo." }
+  : { intro: "This card is", hint: "Which number is missing?", right: "That's it! rgb(36, 84, 201).", wrong: "Almost! Try again." }
+---
+
+<div class="game" data-answer={ANSWER} data-right={text.right} data-wrong={text.wrong}>
+  <p>{text.intro}</p>
+  <p class="code">rgb(36, <span data-gap>?</span>, 201)</p>
+  <div class="options" role="group" aria-label={text.hint}>
+    {options.map((option) => <button type="button" data-option={option}>{option}</button>)}
+  </div>
+  <p class="message" aria-live="polite">{text.hint}</p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".game").forEach((game) => {
+    const gap = game.querySelector<HTMLElement>("[data-gap]")
+    const message = game.querySelector<HTMLElement>(".message")
+    const buttons = game.querySelectorAll<HTMLButtonElement>("[data-option]")
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const right = button.dataset.option === game.dataset.answer
+        if (message) message.textContent = (right ? game.dataset.right : game.dataset.wrong) ?? ""
+        if (!right) {
+          button.disabled = true
+          return
+        }
+        if (gap) gap.textContent = game.dataset.answer ?? ""
+        buttons.forEach((other) => (other.disabled = other !== button))
+      })
+    })
+  })
+</script>
+
+<style>
+  .game {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.2;
+    font-weight: 600;
+    color: #ffffff;
+    white-space: nowrap;
+  }
+
+  .options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  button {
+    background: #ffffff;
+    color: #0f2a6b;
+    border-radius: 10px;
+    padding: 18px 8px;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 1.2;
+    transition: transform 150ms ease, opacity 150ms ease;
+  }
+
+  button:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+
+  button:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+  }
+
+  button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,80 @@
+---
+title: "Rinha de Backend"
+summary: "A payments API for a Brazilian backend competition. It got the maximum score with 1.5 CPU and 550 MB of memory for the whole system."
+date: "Feb 11 2024"
+tags:
+- Golang
+- PostgreSQL
+- Nginx
+- Docker
+- Gatling
+- Stress testing
+lang: "en"
+lead: "Rinha de Backend is a Brazilian competition where everyone builds the same API and a stress test decides. Mine got the maximum score, after weeks of trying to fix the wrong thing."
+card:
+  label: "Backend competition with a load test"
+  headline: "A payments API that got the maximum score on 1.5 CPU and 550 MB of RAM."
+  body:
+  - "I worked on it every day, stress testing with Gatling, and couldn't reach the top. I added Redis twice and removed it twice, thinking that was the problem. A staff engineer from iFood helped me find the real one: I was running it on Windows. On Linux it hit 100%."
+  - "This is where I learned stress testing and concurrency. A row lock in Postgres keeps two payments from changing the same balance at once."
+  facts:
+  - "2024"
+  - "Go, Postgres, Nginx"
+  links:
+  - text: "Code"
+    href: "https://github.com/Ryrden/rinha-de-backend-go"
+---
+
+<Section title="Everyone on my timeline was talking about it.">
+
+I was active on the Brazilian dev side of Twitter, and the competition was all over it. I joined.
+
+The task was an API that receives credits and debits and returns a statement, and no account can go past its limit. The database, the two copies of the API and the load balancer had to share 1.5 CPU and 550 MB of memory.
+
+I started from the folder structure and architecture of a Go finalist from an earlier edition, who let me use them as a base.
+
+</Section>
+
+<Section title="Two payments can't change the same balance.">
+
+Under load, two debits for the same person arrive together. If both read the balance before either writes, the account goes past its limit.
+
+I studied optimistic and pessimistic locking and went with the pessimistic one. The first payment locks the row and the second waits in line. The rule lives in the database, so it holds with any number of copies of the API.
+
+<Tiles slot="below" ordered items={[
+  { title: "Lock", text: "the client's row, with FOR UPDATE", mark: true },
+  { title: "Check", text: "if the debit fits the limit" },
+  { title: "Write", text: "the new balance and the statement line" },
+  { title: "Commit", text: "and the next payment goes in" },
+]} />
+
+</Section>
+
+<Section title="I added Redis twice and removed it twice.">
+
+I ran the stress test, changed something and ran it again. The score improved and always stopped before the top. I thought Redis was the problem, so I kept putting it in and taking it out.
+
+<Tiles slot="below" ordered items={[
+  { title: "February 12", text: "Redis goes in" },
+  { title: "February 13", text: "Redis goes out, and comes back the same day" },
+  { title: "February 27", text: "out again, now with the row lock in place" },
+  { title: "March 5", text: "the maximum score", mark: true },
+]} />
+
+</Section>
+
+<Section title="The problem was my operating system.">
+
+I asked a lot of people for help. A staff engineer from iFood helped me get to the cause: I was running everything on Windows, and it was heavier there. On Linux the same project hit 100%.
+
+The architecture had been right for a while. What was wrong was the place where I was measuring it.
+
+</Section>
+
+<Section title="This is where I learned stress testing.">
+
+Gatling runs for about four minutes and shows how many requests failed and how long the slowest ones took. In the official run, 99% of the 61,503 requests came back in 4 ms or less, and none failed.
+
+It's still the project where I learned the most about concurrency.
+
+</Section>

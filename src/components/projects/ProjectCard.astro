@@ -1,0 +1,102 @@
+---
+import type { CollectionEntry } from "astro:content"
+import "@styles/projects.css"
+import { getTone } from "@lib/projects"
+import ProjectText from "./ProjectText.astro"
+
+// split: text on the left, picture on the right
+// stack: text on top, picture at the bottom
+// wide:  text in two columns on top, picture across the whole card
+type Props = {
+  entry: CollectionEntry<"projects">
+  layout?: "split" | "stack" | "wide"
+  size?: "lg" | "md" | "sm"
+  bleed?: boolean
+}
+
+const { entry, layout = "stack", size = "md", bleed = false } = Astro.props
+---
+
+<div class:list={["card", "tone", `tone-${getTone(entry)}`, layout, { bleed }]}>
+  <div class="main">
+    <div class="copy">
+      <slot name="copy"><ProjectText entry={entry} size={size} columns={layout === "wide"} /></slot>
+    </div>
+    <div class="visual"><slot /></div>
+  </div>
+  <slot name="footer" />
+</div>
+
+<style>
+  .card {
+    --pad: clamp(28px, 3.2vw, 40px);
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .main {
+    flex: 1;
+    display: flex;
+    min-width: 0;
+  }
+
+  .stack .main {
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    padding: var(--pad);
+  }
+
+  .split .main {
+    --pad: clamp(28px, 3.6vw, 44px);
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 36px 56px;
+    padding: var(--pad);
+  }
+
+  .split .copy {
+    flex: 1 1 380px;
+    min-width: 0;
+  }
+
+  .split .visual {
+    flex: 1 1 340px;
+    min-width: 0;
+  }
+
+  /* The picture touches the edges of the card */
+  .bleed .main {
+    padding: 0;
+  }
+
+  .bleed .copy {
+    padding: var(--pad);
+  }
+
+  .stack.bleed .main,
+  .wide .main {
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .wide .copy {
+    padding: clamp(28px, 3.6vw, 44px);
+  }
+
+  .split.bleed .main {
+    align-items: stretch;
+    gap: 0 32px;
+  }
+
+  .split.bleed .visual {
+    flex-basis: 390px;
+  }
+
+  .split.bleed .copy {
+    --pad: clamp(28px, 4.4vw, 56px);
+    flex: 999 1 460px;
+  }
+</style>

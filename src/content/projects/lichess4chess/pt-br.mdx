@@ -1,0 +1,70 @@
+---
+title: "Lichess4Chess"
+summary: "Extensão open source que abre suas partidas do Chess.com no Lichess para analisar de graça. Cerca de 130 usuários."
+date: "May 03 2025"
+tags:
+- React
+- Typescript
+- Chrome Extension
+- Open Source
+- Hacktoberfest
+lang: "pt-br"
+lead: "Na faculdade eu jogava no Chess.com, queria melhorar e não tinha como pagar a assinatura. O Lichess analisa partidas de graça. A extensão leva a partida de um para o outro."
+card:
+  label: "Extensão de navegador que abre suas partidas do Chess.com no Lichess"
+  headline: "Análise grátis para partidas do Chess.com, feita quando eu não podia pagar a assinatura."
+  body:
+  - "Fiz na faculdade, antes de usar IA, a partir de um modelo open source em React. No Hacktoberfest de 2025 fui buscar contribuidores no Discord e revisei o código de quatro pessoas, algumas em outros fusos horários. Uma delas fez a importação que funciona de dentro do Lichess."
+  - "O Chess.com muda as páginas o tempo todo. Quando os acessos caem, sei que algo quebrou e vou arrumar."
+  facts:
+  - "Cerca de 130 usuários"
+  - "Nota 5,0 na Chrome Web Store"
+  - "Open source, TypeScript e React"
+  links:
+  - text: "Chrome Web Store"
+    href: "https://chromewebstore.google.com/detail/lichess4chess/jenelhcabimbmbhoeejapoapolemplop"
+  - text: "Código"
+    href: "https://github.com/Ryrden/lichess4chess"
+---
+
+<Section title="Uma análise grátis por dia era pouco.">
+
+Era o limite do Chess.com para quem não pagava. O Lichess não tinha limite, mas eu preferia jogar no Chess.com. Então a extensão leva a partida terminada para o Lichess com um clique, ou sozinha, se você ligar essa opção.
+
+<Tiles slot="below" ordered items={[
+  { title: "A partida termina", text: "no Chess.com" },
+  { title: "A extensão copia", text: "em PGN, o formato de texto em que se escreve uma partida", mark: true },
+  { title: "O Lichess abre", text: "com a partida pronta para analisar" },
+]} />
+
+</Section>
+
+<Section title="Fiz a primeira versão na mão.">
+
+Foi difícil. A documentação do Google ensina a fazer extensão com HTML puro, e eu queria algo reativo. Achei um modelo open source de extensão em React e fui modificando até fazer o que eu precisava.
+
+No caminho aprendi como funcionam os programas de xadrez: o formato PGN e o Minimax, o algoritmo que está na base das engines.
+
+</Section>
+
+<Section title="Quatro pessoas mandaram código para o meu projeto.">
+
+Eu participava do Hacktoberfest todo ano. Em 2025 inscrevi o meu projeto, entrei no Discord do evento e fui atrás de gente.
+
+Revisei os pull requests e conversei direto com cada um. Foi a primeira vez que trabalhei com pessoas em outros fusos horários. A importação que funciona de dentro do Lichess foi feita por uma delas. As quatro têm crédito no README e na tela de configurações da extensão.
+
+</Section>
+
+<Section title="Quando os acessos caem, é o meu alarme.">
+
+A extensão lê a página do Chess.com para saber quando a partida começa e termina, e essa página muda o tempo todo. Quando os números caem, sei que algo quebrou. Procuro o que mudou e arrumo.
+
+Depois de formado voltei ao projeto, melhorei muita coisa com IA, e os acessos subiram.
+
+</Section>
+
+<Section title="O logo começou no papel.">
+
+Desenhei à mão e refinei as cores e a tipografia com o Claude Design. É a parte de que mais gosto.
+
+</Section>

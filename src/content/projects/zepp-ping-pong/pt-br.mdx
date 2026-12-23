@@ -1,0 +1,53 @@
+---
+title: "Ping Pong para Zepp OS"
+summary: "Um jogo grátis para relógios Amazfit, quadrados e redondos. Mais de 14 mil downloads, jogado em mais de 143 países."
+date: "Jan 06 2025"
+tags:
+- Zepp OS
+- Javascript
+- Smartwatch
+- Jogo
+- Geometria
+lang: "pt-br"
+lead: "Corro com um relógio Amazfit e descobri que dava para fazer aplicativos para ele. Fiz um jogo para aprender, e ele passou de 14 mil downloads."
+card:
+  label: "Um jogo para relógios Amazfit"
+  headline: "Um jogo de relógio jogado em mais de 143 países."
+  body:
+  - "Corro com um Amazfit e descobri que dava para fazer aplicativos para ele. Tudo na tela é uma forma posicionada por coordenadas, então montei as equações da bola e da raquete."
+  - "A versão redonda me venceu por muito tempo. Com a IA vi que estava no caminho certo e só faltavam algumas variáveis."
+  facts:
+  - "Mais de 14 mil downloads"
+  - "Grátis"
+  - "JavaScript"
+---
+
+<Section title="Eu queria saber como se faz um aplicativo de relógio.">
+
+Eu ainda estava na faculdade e fiz por conta própria, fora de qualquer disciplina. Entrei na comunidade de desenvolvedores do Zepp OS e fiz um jogo para praticar. Nunca foi para ganhar dinheiro.
+
+</Section>
+
+<Section title="No relógio, tudo é um desenho com coordenadas.">
+
+Não tem layout pronto para ajudar. A bola e a raquete são formas com altura, largura e posição, e o jogo move cada uma um pouquinho por vez. Usei geometria plana e escrevi as minhas próprias equações para a versão quadrada.
+
+Na tela quadrada, bater na lateral é simples. A bola mantém a velocidade, e uma das duas direções troca de sinal.
+
+</Section>
+
+<Section title="A tela redonda não tem lados.">
+
+No círculo, a direção do quique depende do ponto exato em que a bola encosta. A raquete também deixa de ser uma linha reta. Ela desliza pela borda.
+
+Tentei muito tempo sem IA e não achei a equação. Quando voltei a ela com a IA, vi que a minha ideia estava certa e só faltavam algumas variáveis. A física final foi a IA que escreveu, com a minha participação.
+
+<Snippet slot="below" label="O quique na tela redonda: v é a velocidade da bola, e n aponta do centro para onde ela encostou" code="v' = v - 2 (v · n) n" />
+
+</Section>
+
+<Section title="Gente em mais de 143 países jogou.">
+
+É grátis, e a melhor pontuação fica salva no relógio. Os downloads passaram de 14 mil.
+
+</Section>

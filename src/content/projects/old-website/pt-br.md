@@ -10,9 +10,18 @@ tags:
 - Javascript
 - Google Analytics
 - SEO
-repoUrl: https://github.com/Ryrden/old-website
-demoUrl: https://ryrden.github.io/old-website
 lang: "pt-br"
+card:
+  label: "O site que eu tinha antes deste"
+  headline: "Meu primeiro site pessoal, feito do zero antes deste."
+  body: []
+  facts:
+  - "Jekyll"
+  links:
+  - text: "Abrir o site"
+    href: "https://ryrden.github.io/old-website"
+  - text: "Código"
+    href: "https://github.com/Ryrden/old-website"
 ---
 
 

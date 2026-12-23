@@ -1,0 +1,67 @@
+---
+title: "Animal detection alerts"
+summary: "Cameras that send an alert when an animal shows up. My last project in college, where I was the architect of the group."
+date: "Aug 10 2025"
+tags:
+- IoT
+- Python
+- FastAPI
+- MQTT
+- TimescaleDB
+- MinIO
+- React
+- Grafana
+lang: "en"
+lead: "My last project in college was a system that watches cameras and sends an alert when an animal shows up. I was already at Nubank, learning architecture at work, and I took that to the group."
+card:
+  label: "Cameras that send an alert when an animal shows up"
+  headline: "An animal detection system I designed with what I was learning at Nubank."
+  body:
+  - "My last project in college. I drew the architecture with the group on Miro, split the work and wrote most of the integration, the database and the image storage."
+  - "The vision model was too heavy for the Raspberry Pi, so we moved it to a server. The Pi only collects the images, and any camera on the network works."
+  facts:
+  - "2025"
+  - "Group project, I was the architect"
+  links:
+  - text: "Code"
+    href: "https://github.com/Ryrden/iot-animal-detection-alerts"
+---
+
+<Section title="I drew the architecture with the group.">
+
+We met on Miro and I designed the flow with everyone looking at it. Then I split the work. I wrote almost all the integration, the database and the image storage, and handed the Telegram alerts and the hardware to other people in the group.
+
+</Section>
+
+<Section title="The model didn't fit in the Raspberry Pi.">
+
+The first idea was to run the vision model next to the camera. It was too heavy for the Pi. So we changed the design: the Pi only collects images from the cameras on the local network, and a server on the internet does the classification.
+
+That also freed us from the hardware. Any camera with an IP address works, not only the ESP32 we started with.
+
+</Section>
+
+<Section title="Nobody waits for the alert to be sent.">
+
+Finding an animal, saving it and warning someone are separate steps, and they talk through topics. If Telegram is slow, the detection doesn't stop. If we want another kind of alert, it only has to listen to the same topic.
+
+<Tiles slot="below" ordered items={[
+  { title: "Detect", text: "the model finds an animal in the image" },
+  { title: "Publish", text: "the detection goes to a topic", mark: true },
+  { title: "Save", text: "a consumer writes it to the database" },
+  { title: "Notify", text: "a second topic takes it to Telegram", mark: true },
+]} />
+
+</Section>
+
+<Section title="The database keeps the address of the picture.">
+
+I learned this one here. The image goes to MinIO, a storage made for files, and the database keeps only the reference to it, with the time and the camera. The table stays small even with a lot of pictures.
+
+</Section>
+
+<Section title="It works, but it never reached the campus cameras.">
+
+That was the plan, and the bureaucracy stopped it. I still want to go back to this project someday.
+
+</Section>

@@ -1,0 +1,54 @@
+---
+title: "Fórmula 1"
+summary: "Um sistema para consultar dados reais da Fórmula 1, feito por três pessoas em cerca de uma semana para o laboratório de banco de dados da USP."
+date: "Jun 14 2023"
+tags:
+- PostgreSQL
+- SQL
+- Python
+- Flask
+- Docker
+- Projeto em grupo
+lang: "pt-br"
+lead: "Projeto final do laboratório de banco de dados. Três pessoas fizeram em cerca de uma semana, programando juntas todas as noites."
+card:
+  label: "Projeto final do laboratório de banco de dados"
+  headline: "Um sistema de dados de Fórmula 1 que três pessoas fizeram em cerca de uma semana."
+  body:
+  - "Programamos juntos todas as noites. Dividimos em consultas, telas e integração, e fomos trocando para ninguém ser o único a conhecer uma parte. Trabalhei nas três."
+  - "Já usávamos React, mas aqui o trabalho acontecia no banco e a tela só precisava mostrar. Renderizar no servidor bastava, e cabia no prazo."
+  facts:
+  - "2023"
+  - "Time de 3"
+  - "Python, Flask, Postgres"
+  links:
+  - text: "Código"
+    href: "https://github.com/Ryrden/SCC0541-Formula1"
+  caption: "Tela de login do sistema"
+---
+
+<Section title="Todo mundo mexeu em tudo.">
+
+A gente já tinha trabalhado junto e confiava um no outro. O projeto tinha três partes: as consultas, as telas e a integração da aplicação com o banco. Fomos trocando entre elas, para ninguém ser o único a saber alguma coisa. Trabalhei nas três.
+
+Foi o projeto mais intenso da minha graduação.
+
+</Section>
+
+<Section title="Quem trabalha é o banco.">
+
+Era esse o objetivo da disciplina. Os relatórios são funções dentro do Postgres, com índices para as consultas mais pesadas. Quando um piloto ou uma escuderia é cadastrado, um gatilho cria a conta que entra no sistema.
+
+<Tiles slot="below" items={[
+  { title: "6 relatórios", text: "escritos como funções no banco", mark: true },
+  { title: "4 gatilhos", text: "mantêm as contas em dia com pilotos e escuderias" },
+  { title: "3 tipos de usuário", text: "administrador, escuderia e piloto, cada um com os seus relatórios" },
+]} />
+
+</Section>
+
+<Section title="Sem React, de propósito.">
+
+A gente já usava React. Mas tudo já acontecia no banco, e a tela só precisava mostrar o resultado. O Flask com templates Jinja monta a página no servidor. Já estávamos escrevendo Python, e o prazo era curto.
+
+</Section>

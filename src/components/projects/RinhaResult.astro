@@ -1,0 +1,69 @@
+---
+// Numbers of the official run, from the report published in the competition's repository
+const { lang } = Astro.props as { lang: string }
+const pt = lang === "pt-br"
+const REPORT = "https://github.com/zanfranceschi/rinha-de-backend-2024-q1/tree/main/resultados/ryrden"
+
+const numbers = [
+  { value: pt ? "61.503" : "61,503", label: pt ? "requisições" : "requests" },
+  { value: "0", label: pt ? "falhas" : "failed" },
+  { value: "4 ms", label: pt ? "ou menos em 99% delas" : "or less for 99% of them" },
+  { value: "69 ms", label: pt ? "a mais lenta" : "the slowest one" },
+]
+---
+
+<div class="result">
+  <dl>
+    {numbers.map(({ value, label }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+  </dl>
+  <a href={REPORT} target="_blank" rel="noopener">{pt ? "Relatório oficial do Gatling" : "Official Gatling report"}</a>
+</div>
+
+<style>
+  .result {
+    border-top: 1px solid var(--line);
+    background: var(--row);
+    padding: 28px clamp(28px, 3.6vw, 44px);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(116px, 100%), 1fr));
+    gap: 20px 32px;
+  }
+
+  dl div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 2px;
+  }
+
+  dt {
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  dd {
+    font-size: clamp(30px, 3vw, 40px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    color: var(--strong);
+  }
+
+  a {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+    color: var(--strong);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+</style>

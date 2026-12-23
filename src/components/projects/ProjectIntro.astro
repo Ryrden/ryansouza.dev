@@ -1,0 +1,113 @@
+---
+import type { CollectionEntry } from "astro:content"
+import { localizePath, useTranslations } from "@i18n/utils"
+
+type Props = {
+  entry: CollectionEntry<"projects">
+  columns?: boolean
+}
+
+const { entry, columns = false } = Astro.props
+const { title, summary, lead, lang, card } = entry.data
+const t = useTranslations(lang)
+---
+
+<div class="intro">
+  <a class="back" href={localizePath(lang, "/projects")}>{t("projects.all")}</a>
+  <div class:list={["text", { columns }]}>
+    <h1>{title}</h1>
+    <div class="part">
+      <p class="lead">{lead ?? summary}</p>
+      <ul>
+        {card.facts.map((fact) => <li>{fact}</li>)}
+      </ul>
+      {card.links.length > 0 && (
+        <div class="links">
+          {card.links.map((link) => <a href={link.href} target="_blank" rel="noopener">{link.text}</a>)}
+        </div>
+      )}
+    </div>
+  </div>
+</div>
+
+<style>
+  .intro {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 56px;
+  }
+
+  .text,
+  .part {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+  }
+
+  .text.columns {
+    flex-flow: row wrap;
+    align-items: flex-start;
+    gap: 24px 56px;
+  }
+
+  .columns h1 {
+    flex: 1 1 380px;
+    min-width: 0;
+  }
+
+  .columns .part {
+    flex: 1 1 380px;
+  }
+
+  h1 {
+    font-size: clamp(46px, 6.4vw, 80px);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+    color: var(--strong);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  .lead {
+    max-width: 28em;
+    font-size: 21px;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+    color: var(--muted);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 28px;
+    font-weight: 700;
+    color: var(--strong);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+  }
+
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .back {
+    align-self: flex-start;
+  }
+</style>

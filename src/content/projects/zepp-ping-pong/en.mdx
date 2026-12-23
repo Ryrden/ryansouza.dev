@@ -1,0 +1,53 @@
+---
+title: "Ping Pong for Zepp OS"
+summary: "A free game for Amazfit watches, square and round. More than 14 thousand downloads, played in more than 143 countries."
+date: "Jan 06 2025"
+tags:
+- Zepp OS
+- Javascript
+- Smartwatch
+- Game
+- Geometry
+lang: "en"
+lead: "I run with an Amazfit watch and found out I could write apps for it. I made a game to learn how, and it ended up with more than 14 thousand downloads."
+card:
+  label: "A game for Amazfit watches"
+  headline: "A smartwatch game played in more than 143 countries."
+  body:
+  - "I run with an Amazfit and found out I could write apps for it. Everything on the screen is a shape placed by coordinates, so I worked out the equations for the ball and the paddle."
+  - "The round version beat me for a long time. With AI I saw I was on the right track and only missing a few variables."
+  facts:
+  - "14k+ downloads"
+  - "Free"
+  - "JavaScript"
+---
+
+<Section title="I wanted to know how a watch app is made.">
+
+I was still in college and did this one on my own, outside of any class. I joined the Zepp OS developer community and made a game to practice. It was never about money.
+
+</Section>
+
+<Section title="On a watch, everything is a drawing with coordinates.">
+
+There is no layout to help. The ball and the paddle are shapes with a height, a width and a position, and the game moves them a little at a time. I used plane geometry and wrote my own equations for the square version.
+
+On a square screen, hitting a side is simple. The ball keeps its speed, and one of its two directions changes sign.
+
+</Section>
+
+<Section title="The round screen has no sides.">
+
+On a circle, the direction of the bounce depends on the exact point the ball touches. The paddle isn't a straight line anymore either. It slides along the edge.
+
+I tried this one for a long time without AI and couldn't find the equation. When I went back to it with AI, I saw that my idea was right and only a few variables were missing. AI wrote the final physics, and I worked on it alongside.
+
+<Snippet slot="below" label="The bounce on a round screen: v is the ball's speed, and n points from the center to where it touched" code="v' = v - 2 (v · n) n" />
+
+</Section>
+
+<Section title="People in more than 143 countries played it.">
+
+It's free, and the best score stays saved on the watch. Downloads passed 14 thousand.
+
+</Section>
