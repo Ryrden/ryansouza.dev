@@ -1,21 +1,22 @@
 ---
-// The Raspberry Pi only collects the images; the model runs on the server.
+// The ESP32 sends its images straight to the server, where the model runs.
+// The Raspberry Pi that would collect images from other cameras was only planned.
 const { lang } = Astro.props as { lang: string }
 const pt = lang === "pt-br"
 const INK = "#1c1c1e"
 
 const text = pt
   ? {
-      label: "Arquitetura. Na borda, uma ESP32 e qualquer câmera IP mandam imagens para um Raspberry Pi, que só coleta. Na nuvem, um processador de imagens roda o modelo, salva a imagem no MinIO e publica num tópico de detecções. Um consumidor grava o registro no TimescaleDB e publica num tópico de notificações, e os alertas vão para o Telegram. Uma API lê os registros e as imagens para o site em React, e o Grafana mostra as métricas.",
+      label: "Arquitetura. Na borda, uma ESP32 com câmera manda as imagens direto para o servidor. Um Raspberry Pi para coletar imagens de outras câmeras ficou só no plano. Na nuvem, um processador de imagens roda o modelo, salva a imagem no MinIO e publica num tópico de detecções. Um consumidor grava o registro no TimescaleDB e publica num tópico de notificações, e os alertas vão para o Telegram. Uma API lê os registros e as imagens para o site em React, e o Grafana mostra as métricas.",
       edge: ["Borda", "rede local"], cloud: ["Nuvem", "servidor na internet"], ui: ["Interface", "o que as pessoas veem"],
-      camera: "Câmera IP", collects: "coleta imagens", processor: "Processador", model: "roda o modelo",
+      sends: "manda as imagens", planned: "planejado, outras câmeras", processor: "Processador", model: "roda o modelo",
       images: "imagens", detections: "detecções", consumer: "Consumidor", reads: "lê os eventos", records: "registros",
       notifications: "notificações", alerts: "Alertas", metrics: "métricas", react: "Site em React", shown: "detecções", region: "Diagrama da arquitetura",
     }
   : {
-      label: "Architecture. On the edge, an ESP32 and any IP camera send images to a Raspberry Pi, which only collects them. In the cloud, an image processor runs the model, saves the image in MinIO and publishes to a detections topic. A consumer saves the record in TimescaleDB and publishes to a notifications topic, and alerts go to Telegram. An API reads the records and images for the React app, and Grafana shows the metrics.",
+      label: "Architecture. On the edge, an ESP32 with a camera sends its images straight to the server. A Raspberry Pi to collect images from other cameras was only planned. In the cloud, an image processor runs the model, saves the image in MinIO and publishes to a detections topic. A consumer saves the record in TimescaleDB and publishes to a notifications topic, and alerts go to Telegram. An API reads the records and images for the React app, and Grafana shows the metrics.",
       edge: ["Edge", "local network"], cloud: ["Cloud", "server on the internet"], ui: ["Interface", "what people see"],
-      camera: "Any IP camera", collects: "collects images", processor: "Image processor", model: "runs the model",
+      sends: "sends the images", planned: "planned, other cameras", processor: "Image processor", model: "runs the model",
       images: "images", detections: "detections", consumer: "Consumer", reads: "reads events", records: "records",
       notifications: "notifications", alerts: "Alerts", metrics: "metrics", react: "React app", shown: "detections", region: "Architecture diagram",
     }
@@ -27,15 +28,14 @@ const zones = [
 ]
 
 const arrows = [
-  "M154 200C186 200 174 262 204 262", "M154 348C186 348 174 286 204 286", "M322 274H374",
+  "M246 274H374",
   "M506 274H540", "M440 308V404", "M652 274H692", "M748 308V404", "M748 240V208", "M748 168V146", "M804 119H948",
   "M492 440H538", "M688 440H654", "M596 474V497H878V440H948", "M912 274H948",
 ]
 
 const boxes = [
-  { x: 36, y: 170, w: 118, h: 60, name: "ESP32-CAM" },
-  { x: 36, y: 318, w: 118, h: 60, name: text.camera },
-  { x: 206, y: 240, w: 116, h: 68, name: "Raspberry Pi", note: text.collects },
+  { x: 90, y: 240, w: 156, h: 68, name: "ESP32-CAM", note: text.sends },
+  { x: 66, y: 406, w: 204, h: 68, name: "Raspberry Pi", note: text.planned, dashed: true },
   { x: 376, y: 240, w: 130, h: 68, name: text.processor, note: text.model },
   { x: 694, y: 240, w: 110, h: 68, name: text.consumer, note: text.reads },
   { x: 694, y: 92, w: 110, h: 54, name: text.alerts },
@@ -71,6 +71,7 @@ const topics = [
       </g>
     ))}
     {arrows.map((d) => <path d={d} fill="none" stroke={INK} stroke-width="1.5" marker-end="url(#animal-arrow)"></path>)}
+    <path d="M270 440C334 440 312 294 374 294" fill="none" stroke={INK} stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#animal-arrow)"></path>
     {boxes.map(({ x, y, w, h, name, note, dashed }) => (
       <g text-anchor="middle">
         <rect x={x} y={y} width={w} height={h} rx="6" fill="#ffffff" stroke={INK} stroke-width="1.5" stroke-dasharray={dashed ? "5 4" : undefined}></rect>

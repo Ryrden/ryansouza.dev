@@ -51,13 +51,17 @@ On the way I learned how chess software works: the PGN format, and Minimax, the 
 
 I used to take part in Hacktoberfest every year. In 2025 I signed up my own project, joined the event's Discord and went looking for people.
 
-I reviewed the pull requests and talked to each of them. It was my first time working with people in other time zones. The import that works from inside Lichess came from one of them. All four are credited in the README and on the settings page of the extension.
+I reviewed the pull requests and talked to each of them. When I asked for a change, we worked it out on Discord. It was my first time working with people in other time zones.
+
+The import that works from inside Lichess came from one of them, and the button next to Chess.com's own game review came from another. All four are credited in the README and on the settings page of the extension.
 
 </Section>
 
 <Section title="A drop in usage is my alarm.">
 
-The extension reads the Chess.com page to know when a game starts and ends, and that page changes all the time. When the numbers fall, I know something broke. I look for what changed and fix it.
+The extension reads the Chess.com page to know when a game starts and ends, and that page changes all the time. When the numbers fall, I know something broke.
+
+It happened in October 2026. Chess.com renamed its review button, and the one that leads to Lichess, right next to it, disappeared. Now the extension looks for the parts of the page that change less, and a test runs against a copy of the real page.
 
 After graduating I came back to the project, improved a lot of it with AI, and usage went up.
 

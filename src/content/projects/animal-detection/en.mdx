@@ -1,6 +1,6 @@
 ---
 title: "Animal detection alerts"
-summary: "Cameras that send an alert when an animal shows up. My last project in college, where I was the architect of the group."
+summary: "A camera that sends an alert when an animal shows up. My last project in college, where I was the architect of the group."
 date: "Aug 10 2025"
 tags:
 - IoT
@@ -12,13 +12,13 @@ tags:
 - React
 - Grafana
 lang: "en"
-lead: "My last project in college was a system that watches cameras and sends an alert when an animal shows up. I was already at Nubank, learning architecture at work, and I took that to the group."
+lead: "My last project in college was a system that watches a camera and sends an alert when an animal shows up. I was already at Nubank, learning architecture at work, and I took that to the group."
 card:
-  label: "Cameras that send an alert when an animal shows up"
+  label: "A camera that sends an alert when an animal shows up"
   headline: "An animal detection system I designed with what I was learning at Nubank."
   body:
   - "My last project in college. I drew the architecture with the group on Miro, split the work and wrote most of the integration, the database and the image storage."
-  - "The vision model was too heavy for the Raspberry Pi, so we moved it to a server. The Pi only collects the images, and any camera on the network works."
+  - "The vision model was too heavy for a Raspberry Pi, so we moved it to a server, and the camera sends each image straight there. It ran with a real camera and found real animals."
   facts:
   - "2025"
   - "Group project, I was the architect"
@@ -37,9 +37,9 @@ We met on Miro and I designed the flow with everyone looking at it. Then I split
 
 <Section title="The model didn't fit in the Raspberry Pi.">
 
-The first idea was to run the vision model next to the camera. It was too heavy for the Pi. So we changed the design: the Pi only collects images from the cameras on the local network, and a server on the internet does the classification.
+The first idea was to run the vision model next to the camera, on a Raspberry Pi. It was too heavy. So the model went to a server on the internet, and the ESP32 sends each image straight to it. The board can take it, although it gets quite hot.
 
-That also freed us from the hardware. Any camera with an IP address works, not only the ESP32 we started with.
+To add other cameras on the network, the plan was to have a Raspberry Pi only collecting images. We didn't need it for the delivery.
 
 </Section>
 
@@ -62,8 +62,10 @@ I learned this one here. The image goes to MinIO, a storage made for files, and 
 
 </Section>
 
-<Section title="It works, but it never reached the campus cameras.">
+<Section title="It found real animals.">
 
-That was the plan, and the bureaucracy stopped it. I still want to go back to this project someday.
+I ran it with a real camera. It detected some animals, and the alerts arrived on Telegram.
+
+The next step was to use the cameras on our campus, and the bureaucracy stopped it. I still want to go back to this project someday.
 
 </Section>

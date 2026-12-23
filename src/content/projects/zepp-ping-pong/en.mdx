@@ -40,7 +40,9 @@ On a square screen, hitting a side is simple. The ball keeps its speed, and one 
 
 On a circle, the direction of the bounce depends on the exact point the ball touches. The paddle isn't a straight line anymore either. It slides along the edge.
 
-I tried this one for a long time without AI and couldn't find the equation. When I went back to it with AI, I saw that my idea was right and only a few variables were missing. AI wrote the final physics, and I worked on it alongside.
+I tried this one for a long time without AI and couldn't find the equation. When I went back to it with AI, I saw that my idea was right. What was missing was linear algebra: how to split the ball's movement into directions when it hits at an angle. It was the last topic I studied in that class, and I hadn't learned it well.
+
+AI wrote the final physics, and I worked on it alongside.
 
 <Snippet slot="below" label="The bounce on a round screen: v is the ball's speed, and n points from the center to where it touched" code="v' = v - 2 (v · n) n" />
 
@@ -48,6 +50,6 @@ I tried this one for a long time without AI and couldn't find the equation. When
 
 <Section title="People in more than 143 countries played it.">
 
-It's free, and the best score stays saved on the watch. Downloads passed 14 thousand.
+I never promoted it anywhere. According to the Zepp OS developer platform, downloads passed 14 thousand.
 
 </Section>

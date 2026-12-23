@@ -31,7 +31,7 @@ I was active on the Brazilian dev side of Twitter, and the competition was all o
 
 The task was an API that receives credits and debits and returns a statement, and no account can go past its limit. The database, the two copies of the API and the load balancer had to share 1.5 CPU and 550 MB of memory.
 
-I started from the folder structure and architecture of a Go finalist from an earlier edition, who let me use them as a base.
+I had seen the previous edition and found the project of a Go finalist. I wrote to him on LinkedIn asking if I could use his folder structure and architecture as a base, and he said yes.
 
 </Section>
 
@@ -65,7 +65,7 @@ I ran the stress test, changed something and ran it again. The score improved an
 
 <Section title="The problem was my operating system.">
 
-I asked a lot of people for help. A staff engineer from iFood helped me get to the cause: I was running everything on Windows, and it was heavier there. On Linux the same project hit 100%.
+I asked a lot of people for help. One of them was a staff engineer from iFood who was sharing his own experience with the competition on LinkedIn. I sent him a message, and he helped me get to the cause: I was running everything on Windows, and it was heavier there. On Linux the same project hit 100%.
 
 The architecture had been right for a while. What was wrong was the place where I was measuring it.
 

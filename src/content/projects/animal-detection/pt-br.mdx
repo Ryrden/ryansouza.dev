@@ -1,6 +1,6 @@
 ---
 title: "Detecção de animais"
-summary: "Câmeras que mandam um alerta quando um animal aparece. Meu último projeto da faculdade, em que fui o arquiteto do grupo."
+summary: "Uma câmera que manda um alerta quando um animal aparece. Meu último projeto da faculdade, em que fui o arquiteto do grupo."
 date: "Aug 10 2025"
 tags:
 - IoT
@@ -12,13 +12,13 @@ tags:
 - React
 - Grafana
 lang: "pt-br"
-lead: "Meu último projeto da faculdade foi um sistema que olha as câmeras e manda um alerta quando um animal aparece. Eu já estava no Nubank, aprendendo arquitetura no trabalho, e levei isso para o grupo."
+lead: "Meu último projeto da faculdade foi um sistema que olha uma câmera e manda um alerta quando um animal aparece. Eu já estava no Nubank, aprendendo arquitetura no trabalho, e levei isso para o grupo."
 card:
-  label: "Câmeras que mandam um alerta quando um animal aparece"
+  label: "Uma câmera que manda um alerta quando um animal aparece"
   headline: "Um sistema de detecção de animais que desenhei com o que estava aprendendo no Nubank."
   body:
   - "Meu último projeto da faculdade. Desenhei a arquitetura com o grupo no Miro, dividi o trabalho e fiz a maior parte da integração, o banco de dados e o armazenamento das imagens."
-  - "O modelo de visão era pesado demais para o Raspberry Pi, então ele foi para um servidor. O Raspberry só coleta as imagens, e qualquer câmera da rede funciona."
+  - "O modelo de visão era pesado demais para um Raspberry Pi, então foi para um servidor, e a câmera manda cada imagem direto para lá. Rodou com uma câmera de verdade e achou animais de verdade."
   facts:
   - "2025"
   - "Projeto em grupo, fui o arquiteto"
@@ -37,9 +37,9 @@ A gente se reunia no Miro e eu desenhava o fluxo com todo mundo vendo. Depois di
 
 <Section title="O modelo não coube no Raspberry Pi.">
 
-A primeira ideia era rodar o modelo de visão ao lado da câmera. Ficou pesado demais para o Raspberry. Então mudamos o desenho: ele só coleta as imagens das câmeras na rede local, e um servidor na internet faz a classificação.
+A primeira ideia era rodar o modelo de visão ao lado da câmera, em um Raspberry Pi. Ficou pesado demais. Então o modelo foi para um servidor na internet, e a ESP32 manda cada imagem direto para ele. A placa dá conta, apesar de esquentar bastante.
 
-Isso também soltou a gente do hardware. Qualquer câmera com IP funciona, não só a ESP32 do começo.
+Para usar outras câmeras da rede, o plano era ter um Raspberry Pi só coletando imagens. Não precisamos dele na entrega.
 
 </Section>
 
@@ -62,8 +62,10 @@ Isso eu aprendi aqui. A imagem vai para o MinIO, um armazenamento feito para arq
 
 </Section>
 
-<Section title="Funciona, mas não chegou às câmeras da faculdade.">
+<Section title="Ele achou animais de verdade.">
 
-Esse era o plano, e a burocracia impediu. Ainda tenho vontade de voltar a mexer nesse projeto um dia.
+Rodei com uma câmera de verdade. Ele detectou alguns animais, e os alertas chegaram no Telegram.
+
+O próximo passo era usar as câmeras da faculdade, e a burocracia impediu. Ainda tenho vontade de voltar a mexer nesse projeto um dia.
 
 </Section>
