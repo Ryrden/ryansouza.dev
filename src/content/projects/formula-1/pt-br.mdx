@@ -37,10 +37,12 @@ Foi o projeto mais intenso da minha graduação.
 
 <Section title="Quem trabalha é o banco.">
 
-Era esse o objetivo da disciplina. Os relatórios são funções dentro do Postgres, com índices para as consultas mais pesadas. Quando um piloto ou uma escuderia é cadastrado, um gatilho cria a conta que entra no sistema.
+Era esse o objetivo da disciplina, Laboratório de Bases de Dados. Ela cobria gatilhos, funções guardadas no banco, SQL para análise e acesso de vários usuários, e o projeto usa tudo isso.
+
+Quando um piloto ou uma escuderia é cadastrado, um gatilho cria a conta que entra no sistema. Se algo falha no meio, a transação desfaz tudo.
 
 <Tiles slot="below" items={[
-  { title: "6 relatórios", text: "escritos como funções no banco", mark: true },
+  { title: "6 relatórios", text: "escritos como funções no banco, com totais e índices", mark: true },
   { title: "4 gatilhos", text: "mantêm as contas em dia com pilotos e escuderias" },
   { title: "3 tipos de usuário", text: "administrador, escuderia e piloto, cada um com os seus relatórios" },
 ]} />

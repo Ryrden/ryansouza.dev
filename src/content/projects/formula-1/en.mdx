@@ -37,10 +37,12 @@ It was the most intense project of my degree.
 
 <Section title="The database does the work.">
 
-That was the point of the class. The reports are functions inside Postgres, with indexes for the heavier queries. When a driver or a team is added, a trigger creates the account that signs in to the system.
+That was the point of the class, the Database Laboratory. It covered triggers, stored functions, SQL for analysis and access by many users, and the project uses all of that.
+
+When a driver or a team is added, a trigger creates the account that signs in. If something fails halfway, the transaction undoes everything.
 
 <Tiles slot="below" items={[
-  { title: "6 reports", text: "written as functions in the database", mark: true },
+  { title: "6 reports", text: "written as functions in the database, with totals and indexes", mark: true },
   { title: "4 triggers", text: "keep the accounts in sync with drivers and teams" },
   { title: "3 kinds of user", text: "admin, team and driver, each with their own reports" },
 ]} />

@@ -2,7 +2,9 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     { "source": "/en", "destination": "/", "permanent": true },
-    { "source": "/en/:path*", "destination": "/:path*", "permanent": true }
+    { "source": "/en/:path*", "destination": "/:path*", "permanent": true },
+    { "source": "/projects/old-website", "destination": "/projects", "permanent": true },
+    { "source": "/pt-br/projects/old-website", "destination": "/pt-br/projects", "permanent": true }
   ],
   "rewrites": [
     { "source": "/cv", "destination": "https://ryrden.github.io/cv/Ryan_Teles_CV.pdf" }

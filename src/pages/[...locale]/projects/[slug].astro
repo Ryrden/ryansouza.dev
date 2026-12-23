@@ -26,8 +26,6 @@ const { title, summary, lang } = project.data
 const t = useTranslations(lang)
 const slug = getSlug(project)
 const wide = isWideVisual(slug) || !hasVisual(slug)
-// Stories written in plain Markdown (.md) have no sections, so the text keeps a readable width
-const plain = project.id.endsWith(".md")
 const bleed = wide || slug === "amortiza" || slug === "lichess4chess"
 const next = await getNextProject(project)
 const { Content } = await project.render()
@@ -44,7 +42,7 @@ const { Content } = await project.render()
         </ProjectCard>
       </div>
 
-      <div class:list={["story", `story-${getTone(project)}`, "prose dark:prose-invert animate", plain ? "max-w-3xl" : "max-w-none"]}>
+      <div class:list={["story", `story-${getTone(project)}`, "prose dark:prose-invert max-w-none animate"]}>
         <Content components={{ Section, Snippet, Tiles }} />
       </div>
 

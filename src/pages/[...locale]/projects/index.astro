@@ -37,6 +37,7 @@ const pairs = [
   [project("zepp-ping-pong"), project("http-server-python")],
   [project("formula-1"), project("adocao-caosciente")],
 ]
+const caaso = project("caaso-eletroniks")
 const guessTheColor = project("guess-the-color")
 
 const others = projects.filter((entry) => !placed.includes(getSlug(entry)))
@@ -96,6 +97,10 @@ const others = projects.filter((entry) => !placed.includes(getSlug(entry)))
             ))}
           </div>
         ))}
+
+        <ProjectCard entry={caaso} layout="split" bleed>
+          <ProjectVisual slug="caaso-eletroniks" lang={lang} />
+        </ProjectCard>
 
         {others.map((entry) => <SmallCard entry={entry} />)}
 

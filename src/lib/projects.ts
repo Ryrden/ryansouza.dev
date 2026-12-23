@@ -22,11 +22,12 @@ const order = [
   "http-server-python",
   "formula-1",
   "adocao-caosciente",
+  "caaso-eletroniks",
   "guess-the-color",
 ]
 
 // Pictures that need the whole width of the card on the project's own page
-const wideVisuals = ["chess-roadmap", "templens", "animal-detection", "formula-1", "adocao-caosciente"]
+const wideVisuals = ["chess-roadmap", "templens", "animal-detection", "formula-1", "adocao-caosciente", "caaso-eletroniks"]
 
 export const isWideVisual = (slug: string) => wideVisuals.includes(slug)
 
