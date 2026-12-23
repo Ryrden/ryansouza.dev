@@ -27,15 +27,15 @@ card:
 
 Chess is an old hobby of mine. I stopped in college because my opponents were too good, and came back after I graduated, studying with videos and articles. There is a lot of good content, but it is scattered, and I never knew what I should look at first. I made Chess Roadmap to organize that, and I also use it to sum up what I am learning while I play.
 
-The idea is not to compete with Chess.com or Lichess. Each topic has a short text and links to study and practice on other sites, including those two.
+Each topic has a short text and links to study and practice on other sites, including Chess.com and Lichess, which I am not trying to compete with.
 
-## A day and a half to launch
+## Building it with AI agents
 
-I had just made Amortiza using specs, and here I started working with several AI agents at the same time. One researches the game, another takes care of the design, another writes the code and another tests it. I touched very little of the code. I wanted to launch as fast as possible, already with metrics, and improve the site based on how people used it.
+I had just made Amortiza using specs, and here I started working with several AI agents at the same time. One researches the game, another takes care of the design, another writes the code and another tests it. I touched very little of the code, and the site was live in a day and a half. I wanted to launch as fast as possible, already with metrics, and improve the site based on how people used it.
 
 ## Content separate from the code
 
-The architecture was my decision: all the text lives in JSON files, one for each level of the map, with the 5 languages together. That is what makes it easy to fix a sentence or translate a topic without touching the components.
+The architecture was my decision: all the text lives in JSON files, one for each level of the map, with the 5 languages together. That way I can fix a sentence or translate a topic without touching the components.
 
 ```json
 {

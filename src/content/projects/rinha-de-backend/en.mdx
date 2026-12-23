@@ -16,7 +16,7 @@ links:
 card:
   label: "Backend competition with a load test"
   headline: "A payments API that got the maximum score with 1.5 CPU and 550 MB of memory."
-  body: "I spent weeks thinking the problem was Redis, until a staff engineer from iFood helped me find out it was my Windows. It is where I learned the most about concurrency."
+  body: "I spent weeks thinking the problem was Redis, until a staff engineer from iFood helped me find out it was Windows, where I was running everything. It is where I learned the most about concurrency."
   facts:
   - "2024"
   - "Go, Postgres, Nginx"
@@ -41,9 +41,9 @@ INSERT INTO transactions(client_id, amount, kind, description)
 COMMIT;
 ```
 
-## From Redis to Windows
+## Stress testing
 
-I worked on this every day, always running the stress test with Gatling, and I could not get to the maximum score. I thought the problem was Redis, so much that I added and removed it twice in two weeks (you can see it in the commits).
+I worked on this every day, always running the stress test with Gatling, and I could not get to the maximum score. I thought the problem was Redis, and I added it and removed it twice in two weeks (you can see it in the commits).
 
 I asked several people for help. One of them was a staff engineer from iFood, a big Brazilian delivery company, who was also sharing his experience on LinkedIn. I sent him a message and he helped me find the cause, which was Windows. I was running everything on it and it was heavier. When I ran it on Linux, without changing the architecture, it hit 100%.
 
