@@ -18,7 +18,7 @@ links:
 card:
   label: "A camera that sends an alert when an animal shows up"
   headline: "An animal detection system I designed with what I was learning at Nubank."
-  body: "I drew the architecture with the group and wrote most of the integration, the database and the image storage. It ran with a real camera and found real animals."
+  body: "I was the architect of the group and did almost all the integration, the database and the image storage. I ran it with a camera and it detected some animals."
   facts:
   - "2025"
   - "Group project, I was the architect"
@@ -26,30 +26,18 @@ card:
 
 <Visual name="animal-diagram" />
 
-My last project in college was a system that watches a camera and sends an alert when an animal shows up. I was already at Nubank, learning architecture at work, and I took that to the group.
+This was my last project in college, for the Internet of Things class. The system receives images from a camera, identifies when an animal shows up and sends an alert on Telegram. I was already at Nubank, learning a lot about architecture, and I wanted to take that to the group.
 
-## I drew the architecture with the group
+## Architecture
 
-It was the project for the Internet of Things class, which goes from the board with a sensor to the cloud. Ours had every one of those layers.
+We had our meetings on Miro, and that is where I drew the flow with the team. The detection, the writing to the database and the sending of the alert are separate parts that talk through topics. If Telegram takes long to answer, the detections keep being saved, and you can add another type of alert without touching the rest.
 
-We met on Miro and I designed the flow with everyone looking at it. Then I split the work. I wrote almost all the integration, the database and the image storage, and handed the Telegram alerts and the hardware to other people in the group.
+I did almost all the integration, the database and the image storage, and delegated the Telegram part and the hardware. This is where I learned that the image goes in a separate storage, in this case MinIO, and the database only keeps the reference to it.
 
-## The model didn't fit in the Raspberry Pi
+## From the Raspberry Pi to a server
 
-The first idea was to run the vision model next to the camera, on a Raspberry Pi. It was too heavy. So the model went to a server on the internet, and the ESP32 sends each image straight to it. The board can take it, although it gets quite hot.
+The initial idea was to run the model on the Raspberry Pi, but it was too heavy. We moved the model to a server, and the ESP32 sends the images straight to it. The board could handle that, although it gets quite hot. The Raspberry Pi stayed as an expansion plan, to collect images from other cameras on the network, and was not used in the delivery.
 
-To add other cameras on the network, the plan was to have a Raspberry Pi only collecting images. We didn't need it for the delivery.
+## Result
 
-## Nobody waits for the alert to be sent
-
-Finding an animal, saving it and warning someone are separate steps, and they talk through topics. If Telegram is slow, the detection doesn't stop. If we want another kind of alert, it only has to listen to the same topic.
-
-## The database keeps the address of the picture
-
-I learned this one here. The image goes to MinIO, a storage made for files, and the database keeps only the reference to it, with the time and the camera. The table stays small even with a lot of pictures.
-
-## It found real animals
-
-I ran it with a real camera. It detected some animals, and the alerts arrived on Telegram.
-
-The next step was to use the cameras on our campus, and the bureaucracy stopped it. I still want to go back to this project someday.
+I ran it with a camera and the system detected some animals. The plan was to cover the cameras on campus, but bureaucracy got in the way. I would like to work on it again someday.

@@ -11,8 +11,8 @@ tags:
 lang: "en"
 card:
   label: "Windows app for temperature and fan control"
-  headline: "My new PC had no way to show its temperature, so I'm building one."
-  body: "It shows how the machine reacts when a heavy game opens, keeps a history and controls the fans. If a sensor stops answering, the fan goes to 100%."
+  headline: "My new PC did not show its temperature, so I am making a program for that."
+  body: "It keeps the temperature history, shows how the PC reacts when I open a heavy game and controls the speed of the fans."
   facts:
   - "In development, running on my own PC"
   - "Open source when it's ready"
@@ -21,35 +21,20 @@ card:
 
 ![TempLens dashboard in demo mode, with the processor at 71 degrees and the graphics card at 88](../../../assets/projects/templens.png)
 
-I traded a gaming laptop for a desktop and lost the screen that showed me how hot it was running. The desktop was also loud. I'm building the app I missed, and I use it every day I turn the PC on.
+I traded a gaming laptop for a desktop PC and missed something the laptop already came with, a temperature monitor with fan control. The PC has nothing like that built in, and it was very loud. I bought a part to control the speed of the fans and, instead of installing an existing program, I wanted to make my own.
 
-## I could have installed one. I wanted to build it
+TempLens is still in development, but I already use it every day I turn the PC on.
 
-There are programs that do this. But I had just bought the part that controls the speed of the fans, and I wanted to make the software too.
+## Temperature and history
 
-What I want to know is simple: is the way I use this PC wearing the parts out?
-
-## It shows what a heavy game does to the machine
-
-TempLens reads the sensors, draws the temperatures and marks on the chart when an app opened. So I can look at a hot moment and see what was running.
-
-The history survives a restart and goes back up to 90 days. It can also write everything to a CSV file, to open in a spreadsheet.
+It shows the temperature of the processor, the graphics card, the motherboard and the drives, and marks on the chart the time when a game or program was opened. That way I can see how the PC reacts when I open a heavy game. The history goes back up to 90 days and can also be saved to CSV. Over time I want to know if the way I use the PC is shortening the life of its parts.
 
 ![Temperature chart of a whole day, with marks showing when a game opened](../../../assets/projects/templens-hover.png)
 
-## The fans are the only thing it can change
+## Fan control
 
-A mistake in a chart is only a wrong chart. A mistake in a fan can overheat a computer. So this part follows fixed rules, and each one has tests.
+This is the part that needs the most care, because a mistake can overheat the computer. By default the program does not control anything, it only starts when I choose a fan. The case fans never go below 30%. If the temperature goes over the limit, or if the sensor stays 5 seconds without answering, the fan goes to 100%. When I close the program, the control goes back to the PC. These rules have automated tests.
 
-- It starts turned off. The PC stays in charge until I choose a fan.
-- A case fan never goes below 30%.
-- If the part gets too hot, or the sensor goes silent for 5 seconds, the fan goes to 100%.
-- When the app closes, every fan goes back to the PC's own control.
+## How I am building it
 
-## Specs first, then several agents
-
-I work on it the way I learned with Amortiza and Chess Roadmap. Every feature starts as a written spec, and AI agents implement it. There are nine specs so far.
-
-## I'm the first person testing it
-
-It isn't released yet. I want to use it on my own PC for a few months and make sure everything works. Then the code will be open.
+I use the same process as in Amortiza and Chess Roadmap: I write the spec of each feature and AI agents implement it. I want to use it for a few months to make sure everything is right, and then I will release it as open source.

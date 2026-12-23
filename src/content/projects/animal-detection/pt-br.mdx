@@ -18,7 +18,7 @@ links:
 card:
   label: "Uma câmera que manda um alerta quando um animal aparece"
   headline: "Um sistema de detecção de animais que desenhei com o que estava aprendendo no Nubank."
-  body: "Desenhei a arquitetura com o grupo e fiz a maior parte da integração, o banco de dados e o armazenamento das imagens. Rodou com uma câmera de verdade e achou animais de verdade."
+  body: "Fui o arquiteto do grupo e fiz quase toda a integração, o banco de dados e o armazenamento das imagens. Rodei com uma câmera e ele detectou alguns animais."
   facts:
   - "2025"
   - "Projeto em grupo, fui o arquiteto"
@@ -26,30 +26,18 @@ card:
 
 <Visual name="animal-diagram" />
 
-Meu último projeto da faculdade foi um sistema que olha uma câmera e manda um alerta quando um animal aparece. Eu já estava no Nubank, aprendendo arquitetura no trabalho, e levei isso para o grupo.
+Este foi o meu último projeto da faculdade, para a disciplina de Internet das Coisas. O sistema recebe as imagens de uma câmera, identifica quando aparece um animal e manda um alerta no Telegram. Eu já estava no Nubank, aprendendo bastante sobre arquitetura, e quis levar isso para o grupo.
 
-## Desenhei a arquitetura junto com o grupo
+## Arquitetura
 
-Era o projeto da disciplina de Internet das Coisas, que vai da placa com sensor até a nuvem. O nosso tinha todas essas camadas.
+A gente fazia as reuniões no Miro, e foi lá que desenhei o fluxo com o time. A detecção, a gravação no banco e o envio do alerta são partes separadas que conversam por tópicos. Se o Telegram demorar para responder, as detecções continuam sendo gravadas, e dá para incluir outro tipo de alerta sem mexer no resto.
 
-A gente se reunia no Miro e eu desenhava o fluxo com todo mundo vendo. Depois dividi o trabalho. Fiz quase toda a integração, o banco de dados e o armazenamento das imagens, e deixei os alertas do Telegram e o hardware com outras pessoas do grupo.
+Fiz quase toda a integração, o banco de dados e o armazenamento das imagens, e deleguei a parte do Telegram e o hardware. Foi aqui que aprendi que a imagem fica em um armazenamento separado, no caso o MinIO, e o banco guarda só a referência para ela.
 
-## O modelo não coube no Raspberry Pi
+## Do Raspberry Pi para o servidor
 
-A primeira ideia era rodar o modelo de visão ao lado da câmera, em um Raspberry Pi. Ficou pesado demais. Então o modelo foi para um servidor na internet, e a ESP32 manda cada imagem direto para ele. A placa dá conta, apesar de esquentar bastante.
+A ideia inicial era rodar o modelo no Raspberry Pi, mas ficou pesado demais. Passamos o modelo para um servidor, e a ESP32 manda as imagens direto para ele. Ela conseguiu dar conta disso, apesar de esquentar bastante. O Raspberry Pi ficou como plano de expansão, para coletar imagens de outras câmeras da rede, e não foi usado na entrega.
 
-Para usar outras câmeras da rede, o plano era ter um Raspberry Pi só coletando imagens. Não precisamos dele na entrega.
+## Resultado
 
-## Ninguém fica esperando o alerta ser enviado
-
-Achar o animal, salvar e avisar alguém são etapas separadas, que conversam por tópicos. Se o Telegram demora, a detecção não para. Se quisermos outro tipo de alerta, basta ele ouvir o mesmo tópico.
-
-## O banco guarda só o endereço da foto
-
-Isso eu aprendi aqui. A imagem vai para o MinIO, um armazenamento feito para arquivos, e o banco guarda só a referência, com o horário e a câmera. A tabela continua pequena mesmo com muitas fotos.
-
-## Ele achou animais de verdade
-
-Rodei com uma câmera de verdade. Ele detectou alguns animais, e os alertas chegaram no Telegram.
-
-O próximo passo era usar as câmeras da faculdade, e a burocracia impediu. Ainda tenho vontade de voltar a mexer nesse projeto um dia.
+Rodei com uma câmera e o sistema detectou alguns animais. O plano era cobrir as câmeras da faculdade, mas a burocracia impediu. Tenho vontade de voltar a mexer nele um dia.

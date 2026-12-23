@@ -15,8 +15,8 @@ links:
   href: "https://github.com/Ryrden/SCC0541-Formula1"
 card:
   label: "Projeto final do laboratório de banco de dados"
-  headline: "Um sistema de dados de Fórmula 1 que três pessoas fizeram em cerca de uma semana."
-  body: "Programamos juntos todas as noites e fomos trocando entre consultas, telas e integração, para ninguém ser o único a conhecer uma parte."
+  headline: "Um sistema com dados da Fórmula 1, feito por três pessoas em cerca de uma semana."
+  body: "A gente programava junto todas as noites e revezava entre consultas, front-end e integração, para o conhecimento não ficar preso em uma pessoa."
   facts:
   - "2023"
   - "Time de 3"
@@ -25,21 +25,13 @@ card:
 
 ![Tela de login do sistema: um formulário ao lado da foto de um carro de Fórmula 1 vermelho e preto](../../../assets/projects/formula-1.jpg)
 
-Projeto final do laboratório de banco de dados. Três pessoas fizeram em cerca de uma semana, programando juntas todas as noites.
+Este foi o projeto final do Laboratório de Bases de Dados. Fiz com dois colegas com quem já tinha trabalhado, em cerca de uma semana, com todo mundo programando junto todas as noites. Foi o projeto mais intenso da graduação.
 
-## Todo mundo mexeu em tudo
+Dividimos o trabalho em consultas, front-end e integração da API com o banco, e fomos revezando para o conhecimento não ficar preso em uma pessoa. Participei das três partes.
 
-A gente já tinha trabalhado junto e confiava um no outro. O projeto tinha três partes: as consultas, as telas e a integração da aplicação com o banco. Fomos trocando entre elas, para ninguém ser o único a saber alguma coisa. Trabalhei nas três.
+## Banco de dados
 
-Foi o projeto mais intenso da minha graduação.
-
-## Quem trabalha é o banco
-
-Era esse o objetivo da disciplina, Laboratório de Bases de Dados. Ela cobria gatilhos, funções guardadas no banco, SQL para análise e acesso de vários usuários, e o projeto usa tudo isso.
-
-Quando um piloto ou uma escuderia é cadastrado, um gatilho cria a conta que entra no sistema. Se algo falha no meio, a transação desfaz tudo.
-
-Administradores, escuderias e pilotos têm cada um os seus relatórios. Este conta as vitórias de um piloto por corrida, por ano e no total, em uma consulta só:
+Como a disciplina era de banco, quase tudo acontece no Postgres, com triggers, funções, índices e transações. Quando um piloto ou uma escuderia é cadastrado, por exemplo, um trigger cria o usuário para entrar no sistema. Administrador, escuderia e piloto têm relatórios diferentes. Este conta as vitórias de um piloto por corrida, por ano e no total:
 
 ```sql
 SELECT COUNT(*) AS wins, ra.year, ra.name
@@ -50,10 +42,8 @@ WHERE rs.driverid = $1
 GROUP BY ROLLUP (ra.year, ra.name);
 ```
 
-## O pior bug estava em uma consulta
+Lembro de uma consulta que não retornava exatamente o que a gente queria, e foi bem difícil encontrar o erro. Também foi nesse projeto que aprendemos a usar window functions.
 
-Ela não retornava exatamente o que a gente queria, e foi bem difícil descobrir o motivo. Foi também neste projeto que aprendemos as window functions, que calculam sobre um grupo de linhas e ainda mantêm cada linha no resultado.
+## Por que não usamos React
 
-## Sem React, de propósito
-
-A gente já usava React. Mas tudo já acontecia no banco, e a tela só precisava mostrar o resultado. O Flask com templates Jinja monta a página no servidor. Já estávamos escrevendo Python, e o prazo era curto.
+A gente já trabalhava com React, mas aqui a tela só precisava mostrar o que vinha do banco. Como já estávamos em Python e o prazo era curto, renderizamos as páginas no servidor com Flask e Jinja.

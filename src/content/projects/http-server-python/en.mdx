@@ -1,6 +1,6 @@
 ---
 title: "HTTP server"
-summary: "An HTTP server written from scratch in Python, with only sockets and threads, to see what was under the frameworks."
+summary: "An HTTP server made from scratch in Python, with only sockets and threads, to understand what happens under the frameworks."
 date: "Jul 25 2024"
 tags:
 - Python
@@ -16,23 +16,25 @@ links:
   href: "https://app.codecrafters.io/r/smiling-goat-493044"
 card:
   label: "Built from scratch in Python"
-  headline: "An HTTP server I wrote to see what was under the frameworks."
-  body: "I had built several APIs and wanted to know what happens after the first line. With only sockets and threads, it's text going back and forth."
+  headline: "An HTTP server I made to understand what happens under the frameworks."
+  body: "I had already built several APIs and wanted to know what Express was doing under the hood. I made it in Python, using only sockets and threads."
   facts:
   - "2024"
   - "Python, no framework"
 ---
 
-I had built several APIs and started asking why I started Express the way I did, and what happened after that line. So I wrote a server without any framework.
+I had already built several APIs and started to ask myself why I started Express that way and what was happening under the hood. I found CodeCrafters, a site with challenges where you rebuild tools you already use, and did the HTTP server one in Python.
 
-## It's all text
+## Request and response
 
-That was the surprise. A request is a few lines of text with a fixed order, and everyone on the internet agreed to write them the same way. Read the lines, find out what was asked, write other lines back.
+What caught my attention the most is that, in practice, everything is reading text and bytes, in a standard that everybody follows. The client sends this:
 
 ```http
 GET /echo/hello HTTP/1.1
 Host: localhost:4221
 ```
+
+And the server answers this:
 
 ```http
 HTTP/1.1 200 OK
@@ -42,14 +44,10 @@ Content-Length: 5
 hello
 ```
 
-The first line says what is being asked and where. Then come the headers, one per line. The empty line says the headers are over, and what is left is the body.
+The first line of the request has the method and the path. Then come the headers, and the body is separated from them by an empty line.
 
-## One thread for each connection
+## The server
 
-The server waits on a port. When someone connects, it opens a thread, reads the request, answers and closes the connection. While one client is being served, the next one can already come in.
+I used only sockets and threads, without a framework. Each connection gets a thread, which reads the request, answers and closes the connection. It also reads and writes files, and compresses the response with gzip when the client accepts it.
 
-It answers text, reads and saves files, and compresses the response with gzip when the client says it accepts that.
-
-## I did it through CodeCrafters
-
-It's a site that asks you to rebuild things you use every day, one stage at a time, and runs tests on what you send. I recommend it. The link here is [my referral link](https://app.codecrafters.io/r/smiling-goat-493044).
+I recommend CodeCrafters to anyone with the same curiosity. This is [my referral link](https://app.codecrafters.io/r/smiling-goat-493044).

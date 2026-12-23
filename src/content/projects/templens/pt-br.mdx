@@ -12,7 +12,7 @@ lang: "pt-br"
 card:
   label: "Programa de Windows para temperatura e controle das ventoinhas"
   headline: "Meu PC novo não mostrava a temperatura, então estou fazendo um programa para isso."
-  body: "Ele mostra como a máquina reage quando um jogo pesado abre, guarda o histórico e controla as ventoinhas. Se um sensor para de responder, a ventoinha vai a 100%."
+  body: "Ele guarda o histórico de temperatura, mostra como o PC reage quando abro um jogo pesado e controla a velocidade das ventoinhas."
   facts:
   - "Em desenvolvimento, rodando no meu PC"
   - "Open source quando estiver pronto"
@@ -21,35 +21,20 @@ card:
 
 ![Painel do TempLens em modo de demonstração, com o processador a 71 graus e a placa de vídeo a 88](../../../assets/projects/templens.png)
 
-Troquei um notebook gamer por um PC e perdi a tela que mostrava a temperatura. O PC também fazia muito barulho. Estou fazendo o programa que me fez falta, e uso todo dia que ligo o computador.
+Troquei um notebook gamer por um PC e senti falta de uma coisa que o notebook já trazia, que era o monitor de temperatura com controle das ventoinhas. O PC não tem nada disso nativo e fazia muito barulho. Comprei uma peça para controlar a velocidade das ventoinhas e, em vez de instalar um programa pronto, quis fazer o meu.
 
-## Dava para instalar um pronto. Eu quis fazer
+O TempLens ainda está em desenvolvimento, mas já uso todo dia que ligo o PC.
 
-Existem programas para isso. Mas eu tinha acabado de comprar a peça que controla a velocidade das ventoinhas e quis fazer o programa também.
+## Temperatura e histórico
 
-O que eu quero saber é simples: o jeito que uso este PC está gastando as peças antes da hora?
-
-## Ele mostra o que um jogo pesado faz com a máquina
-
-O TempLens lê os sensores, desenha as temperaturas e marca no gráfico quando um programa abriu. Assim eu olho um momento quente e vejo o que estava rodando.
-
-O histórico continua lá depois de reiniciar e guarda até 90 dias. Ele também grava tudo em um arquivo CSV, para abrir em uma planilha.
+Ele mostra a temperatura do processador, da placa de vídeo, da placa-mãe e dos discos, e marca no gráfico a hora em que um jogo ou programa abriu. Assim consigo ver como o PC reage quando abro um jogo pesado. O histórico guarda até 90 dias e também pode ser gravado em CSV. Com o tempo quero saber se o jeito que uso o PC está encurtando a vida útil das peças.
 
 ![Gráfico de temperatura de um dia inteiro, com marcas de quando um jogo abriu](../../../assets/projects/templens-hover.png)
 
-## As ventoinhas são a única coisa que ele pode mudar
+## Controle das ventoinhas
 
-Um erro no gráfico é só um gráfico errado. Um erro na ventoinha pode superaquecer o computador. Por isso essa parte segue regras fixas, e cada uma tem testes.
+Essa é a parte que pede mais cuidado, porque um erro pode superaquecer o computador. Por padrão o programa não controla nada, isso só começa quando eu escolho uma ventoinha. As do gabinete nunca ficam abaixo de 30%. Se a temperatura passar do limite, ou se o sensor ficar 5 segundos sem responder, a ventoinha vai para 100%. Quando fecho o programa, o controle volta para o PC. Essas regras têm testes automatizados.
 
-- Começa desligada. O PC continua no comando até eu escolher uma ventoinha.
-- Uma ventoinha do gabinete nunca fica abaixo de 30%.
-- Se a peça esquentar demais, ou o sensor ficar 5 segundos sem responder, a ventoinha vai a 100%.
-- Quando o programa fecha, o controle de cada ventoinha volta para o PC.
+## Como estou fazendo
 
-## Primeiro a especificação, depois os agentes
-
-Trabalho nele do jeito que aprendi com o Amortiza e o Chess Roadmap. Toda função começa como uma especificação escrita, e agentes de IA implementam. São nove especificações até agora.
-
-## Sou a primeira pessoa a testar
-
-Ele ainda não foi lançado. Quero usar no meu PC por alguns meses e ter certeza de que está tudo funcionando. Depois disso o código vai ser aberto.
+Uso o mesmo processo do Amortiza e do Chess Roadmap: escrevo a especificação de cada função e os agentes de IA implementam. Quero usar por alguns meses para garantir que está tudo certo, e depois vou lançar como open source.

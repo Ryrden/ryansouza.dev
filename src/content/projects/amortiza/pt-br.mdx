@@ -1,6 +1,6 @@
 ---
 title: "Amortiza"
-summary: "Aplicativo Android que mostra quanto pagar para terminar o financiamento antes. Fiz para a minha mãe e levei até a Google Play."
+summary: "Aplicativo Android que mostra quanto pagar para terminar o financiamento antes. Fiz para a minha mãe e publiquei na Google Play."
 date: "Jun 17 2026"
 tags:
 - Flutter
@@ -17,8 +17,8 @@ links:
   href: "https://amortiza.app"
 card:
   label: "Aplicativo Android que mostra quanto pagar para terminar o financiamento antes"
-  headline: "Fiz um app para o financiamento da minha mãe e levei até a Google Play."
-  body: "Todo mês ela me perguntava quanto pagar para eliminar uma parcela. Escrevi as especificações e desenhei as telas no papel, e a IA escreveu o código. Hoje ela usa e parou de perguntar."
+  headline: "Fiz um app para o financiamento da minha mãe e publiquei na Google Play."
+  body: "Todo mês ela me perguntava quanto precisava amortizar para eliminar uma parcela. Escrevi as especificações, desenhei as telas no papel e deixei o código com a IA."
   facts:
   - "Mais de 100 downloads"
   - "Um assinante pagante há 4 meses"
@@ -27,38 +27,28 @@ card:
 
 ![Gráfico do Amortiza com o custo total de um financiamento: saldo, juros, encargos e correção](../../../assets/projects/amortiza-cost.png)
 
-Minha mãe tem um financiamento e todo mês me perguntava quanto pagar para eliminar uma parcela. R$ 200 funcionava num mês e no outro não adiantava nada. O aplicativo mostra o valor exato. Ela parou de perguntar.
+Minha mãe tem um financiamento e todo mês me perguntava quanto precisava amortizar para eliminar uma parcela. Com R$ 200 ela eliminava uma num mês, e no mês seguinte os mesmos R$ 200 já não davam. Fui pesquisar e descobri que era por causa da tabela Price, em que a parte da parcela que abate a dívida aumenta todo mês. Fiz o Amortiza para mostrar o valor certo, e hoje ela usa o app sem precisar me perguntar.
 
-## Comecei pelas piores avaliações
+## Pesquisa
 
-Os sites que encontrei eram complexos demais. Então procurei aplicativos parecidos na Google Play e juntei as piores avaliações deles.
+Os sites que já existiam eram complexos demais para eu conseguir ensinar alguém a usar. Então procurei os aplicativos parecidos na Play Store e li as piores avaliações de cada um, para entender do que as pessoas reclamavam. Boa parte do que o app mostra hoje saiu dali: juros, correção mensal, seguros, taxas e até a documentação do imóvel, que costuma pegar as pessoas de surpresa. Também dá para cadastrar um financiamento que já está no meio do caminho.
 
-Foi isso que me disse o que construir. O app mostra os custos que pegam as pessoas de surpresa: juros, correção mensal, seguros, taxas e a documentação do imóvel. Também funciona para um financiamento que já está no meio do caminho.
+## Desenvolvimento com IA
 
-## A IA sempre fazia mais do que eu pedia
+Eu queria ver se conseguia fazer um aplicativo sem mexer no código, cuidando só do processo e do design. No começo eu pedia as coisas direto para a IA e testava tudo na mão, e muitas vezes ela fazia mais do que eu tinha pedido. Era bem difícil arrumar isso, e foi por esse motivo que comecei a escrever especificações. Com elas o que eu queria ficou bem definido, e eu sempre relia todas.
 
-Eu pedia uma coisa, testava na mão e encontrava algo que não tinha pedido. Arrumar isso era difícil.
+As telas eu desenhei no papel, passei para o Claude Design e fui melhorando depois da primeira versão, que ficou pronta em umas duas semanas. O código é praticamente todo da IA. São cerca de 1.100 testes rodando a cada push, e são eles que me avisam quando uma mudança nova quebra alguma coisa antiga.
 
-Foi por isso que comecei a escrever especificações. Com elas, o que eu queria ficava bem definido, e eu sempre relia para ter certeza.
+## Conferindo o cálculo
 
-## Escrevi as especificações e nunca mexi no código
+Comparei o resultado com um financiamento real e os valores bateram. Depois pedi no Reddit, no Twitter e para pessoas próximas que têm financiamento testarem com os dados delas. Para a maioria o valor fez sentido, e foi por causa desse retorno que incluí os encargos e os valores extras que quase ninguém lembra.
 
-Eu queria saber se conseguia lançar um aplicativo cuidando só do processo e do design. Foi meu primeiro contato com desenvolvimento guiado por especificação, e a primeira versão levou umas duas semanas.
+## Recálculo das parcelas
 
-Escrevi todas as especificações, desenhei as telas no papel e refinei com o Claude Design. A IA escreveu o código, com cerca de 1.100 testes que rodam a cada push. Se algo novo quebra algo antigo, um teste falha e eu fico sabendo na hora.
-
-## Conferi a conta com um financiamento de verdade
-
-Os números bateram. Depois pedi no Reddit, no Twitter e a pessoas próximas com financiamento que testassem o delas. Para a maioria o valor fez sentido, e foi desse retorno que vieram as taxas que ninguém lembra.
-
-## Duas mudanças ao mesmo tempo não perdem um pagamento
-
-Mudar um financiamento troca centenas de linhas no banco. Isso acontece em uma única transação do Postgres: um pagamento marcado naquele instante espera a vez dele e, se algo falhar, o cronograma antigo continua lá. As regras de acesso também valem dentro da transação, então ninguém mexe no financiamento de outra pessoa.
+Quando alguém muda o financiamento ou faz uma amortização extra, o app troca centenas de parcelas no banco e precisa manter o registro das que já foram pagas. Isso roda em uma transação só no Postgres, com o cronograma travado até ela terminar. Se der erro no meio, fica tudo como estava. As regras de acesso também valem dentro da transação, então não dá para alterar o financiamento de outra pessoa.
 
 ![Cronograma no Amortiza, com o valor, os juros e a amortização de cada mês](../../../assets/projects/amortiza-schedule.png)
 
-## Publicar na loja demorou mais do que construir
+## Publicação na Play Store
 
-Mais de um mês. Precisei achar pessoas com Android para testar, configurar as contas de teste e aprender o suficiente da parte nativa do Android para publicar uma versão.
-
-Hoje uma tag no git roda os testes, assina a versão e envia para a Google Play.
+Publicar demorou mais do que fazer o app, foi mais de um mês. Tive que achar gente com Android para testar, configurar a conta de teste do Google na versão publicada e aprender um pouco da parte nativa do Android. Hoje eu crio uma tag no git, os testes rodam e a versão assinada vai para a Google Play.

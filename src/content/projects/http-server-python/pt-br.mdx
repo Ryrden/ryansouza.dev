@@ -1,6 +1,6 @@
 ---
 title: "Servidor HTTP"
-summary: "Um servidor HTTP escrito do zero em Python, só com sockets e threads, para ver o que existe por baixo dos frameworks."
+summary: "Um servidor HTTP feito do zero em Python, só com sockets e threads, para entender o que acontece por baixo dos frameworks."
 date: "Jul 25 2024"
 tags:
 - Python
@@ -16,23 +16,25 @@ links:
   href: "https://app.codecrafters.io/r/smiling-goat-493044"
 card:
   label: "Feito do zero em Python"
-  headline: "Um servidor HTTP que escrevi para ver o que existe por baixo dos frameworks."
-  body: "Eu já tinha feito várias APIs e queria saber o que acontece depois da primeira linha. Só com sockets e threads, é texto indo e voltando."
+  headline: "Um servidor HTTP que fiz para entender o que acontece por baixo dos frameworks."
+  body: "Eu já tinha feito várias APIs e queria saber o que o Express fazia por baixo dos panos. Fiz em Python, usando só sockets e threads."
   facts:
   - "2024"
   - "Python, sem framework"
 ---
 
-Eu já tinha feito várias APIs e comecei a me perguntar por que iniciava o Express daquele jeito e o que acontecia depois daquela linha. Então escrevi um servidor sem framework nenhum.
+Eu já tinha feito várias APIs e comecei a me perguntar por que iniciava o Express daquele jeito e o que acontecia por baixo dos panos. Achei o CodeCrafters, um site com desafios em que você reconstrói ferramentas que já usa, e fiz o do servidor HTTP em Python.
 
-## É tudo texto
+## Requisição e resposta
 
-Essa foi a surpresa. Um pedido são algumas linhas de texto em uma ordem fixa, e a internet inteira combinou de escrever do mesmo jeito. É ler as linhas, descobrir o que foi pedido e escrever outras linhas de volta.
+O que mais me chamou a atenção é que, na prática, tudo é leitura de texto e bytes, em um padrão que todo mundo segue. O cliente manda isto:
 
 ```http
 GET /echo/hello HTTP/1.1
 Host: localhost:4221
 ```
+
+E o servidor responde isto:
 
 ```http
 HTTP/1.1 200 OK
@@ -42,14 +44,10 @@ Content-Length: 5
 hello
 ```
 
-A primeira linha diz o que está sendo pedido e onde. Depois vêm os cabeçalhos, um por linha. A linha vazia avisa que os cabeçalhos acabaram, e o que sobra é o corpo.
+A primeira linha da requisição tem o método e o caminho. Depois vêm os cabeçalhos, e o corpo fica separado deles por uma linha em branco.
 
-## Uma thread para cada conexão
+## O servidor
 
-O servidor espera em uma porta. Quando alguém se conecta, ele abre uma thread, lê o pedido, responde e fecha a conexão. Enquanto um cliente é atendido, o próximo já pode entrar.
+Usei só sockets e threads, sem framework. Cada conexão ganha uma thread, que lê a requisição, responde e fecha a conexão. Ele também lê e grava arquivos, e comprime a resposta com gzip quando o cliente aceita.
 
-Ele responde texto, lê e salva arquivos, e comprime a resposta com gzip quando o cliente diz que aceita.
-
-## Fiz pelo CodeCrafters
-
-É um site que pede para você refazer coisas que usa todo dia, uma etapa por vez, e roda testes no que você envia. Eu recomendo. O link aqui é o [meu link de indicação](https://app.codecrafters.io/r/smiling-goat-493044).
+Recomendo o CodeCrafters para quem tem a mesma curiosidade. Este é o [meu link de indicação](https://app.codecrafters.io/r/smiling-goat-493044).

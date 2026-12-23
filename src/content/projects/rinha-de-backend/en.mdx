@@ -15,8 +15,8 @@ links:
   href: "https://github.com/Ryrden/rinha-de-backend-go"
 card:
   label: "Backend competition with a load test"
-  headline: "A payments API that got the maximum score on 1.5 CPU and 550 MB of RAM."
-  body: "I stress tested it every day and couldn't reach the top. I added Redis twice and removed it twice, until a staff engineer from iFood helped me find the real problem: I was running it on Windows."
+  headline: "A payments API that got the maximum score with 1.5 CPU and 550 MB of memory."
+  body: "I spent weeks thinking the problem was Redis, until a staff engineer from iFood helped me find out it was my Windows. It is where I learned the most about concurrency."
   facts:
   - "2024"
   - "Go, Postgres, Nginx"
@@ -24,21 +24,13 @@ card:
 
 <Visual name="rinha-diagram" />
 
-Rinha de Backend is a Brazilian competition where everyone builds the same API and a stress test decides. Mine got the maximum score, after weeks of trying to fix the wrong thing.
+Rinha de Backend is a Brazilian competition where everyone builds the same API, which then goes through a stress test. In the early 2024 edition it was an API for credits and debits, with a statement, where no client could go over their limit. The whole system, counting the database and the load balancer, had to run on 1.5 CPU and 550 MB of memory.
 
-## Everyone on my timeline was talking about it
+I joined because I was active in the Brazilian dev community on Twitter and everybody was talking about it. I had already seen the previous edition and the project of a finalist who used Go. I sent him a message on LinkedIn asking if I could use his folder structure and architecture as a base, and he said yes.
 
-I was active on the Brazilian dev side of Twitter, and the competition was all over it. I joined.
+## Concurrency
 
-The task was an API that receives credits and debits and returns a statement, and no account can go past its limit. The database, the two copies of the API and the load balancer had to share 1.5 CPU and 550 MB of memory.
-
-I had seen the previous edition and found the project of a Go finalist. I wrote to him on LinkedIn asking if I could use his folder structure and architecture as a base, and he said yes.
-
-## Two payments can't change the same balance
-
-Under load, two debits for the same person arrive together. If both read the balance before either writes, the account goes past its limit.
-
-I studied optimistic and pessimistic locking and went with the pessimistic one. The first payment locks the row and the second waits in line. The rule lives in the database, so it holds with any number of copies of the API.
+The main problem is when two debits from the same client arrive at the same time. If both read the balance before one of them writes, the client goes over the limit. I studied optimistic and pessimistic locking and used the pessimistic one: the first transaction locks the client's row with `FOR UPDATE` and the second one waits. Since the lock is in Postgres, it works even with two copies of the API running.
 
 ```sql
 BEGIN;
@@ -49,20 +41,14 @@ INSERT INTO transactions(client_id, amount, kind, description)
 COMMIT;
 ```
 
-## I added Redis twice and removed it twice
+## From Redis to Windows
 
-I ran the stress test, changed something and ran it again. The score improved and always stopped before the top. I thought Redis was the problem, so I kept putting it in and taking it out. The commits tell the story: in on February 12, out and back on the 13th, out again on the 27th. The maximum score came on March 5.
+I worked on this every day, always running the stress test with Gatling, and I could not get to the maximum score. I thought the problem was Redis, so much that I added and removed it twice in two weeks (you can see it in the commits).
 
-## The problem was my operating system
+I asked several people for help. One of them was a staff engineer from iFood, a big Brazilian delivery company, who was also sharing his experience on LinkedIn. I sent him a message and he helped me find the cause, which was Windows. I was running everything on it and it was heavier. When I ran it on Linux, without changing the architecture, it hit 100%.
 
-I asked a lot of people for help. One of them was a staff engineer from iFood who was sharing his own experience with the competition on LinkedIn. I sent him a message, and he helped me get to the cause: I was running everything on Windows, and it was heavier there. On Linux the same project hit 100%.
+## Result
 
-The architecture had been right for a while. What was wrong was the place where I was measuring it.
-
-## This is where I learned stress testing
-
-Gatling runs for about four minutes and shows how many requests failed and how long the slowest ones took. In the official run, 99% of the 61,503 requests came back in 4 ms or less, and none failed.
-
-It's still the project where I learned the most about concurrency.
+The official run had 61,503 requests in about 4 minutes, with no failures, and 99% of them were answered in 4 ms or less. It is the project where I learned the most about concurrency and stress testing.
 
 <Visual name="rinha-result" />

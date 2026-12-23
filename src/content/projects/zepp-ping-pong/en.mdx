@@ -11,8 +11,8 @@ tags:
 lang: "en"
 card:
   label: "A game for Amazfit watches"
-  headline: "A smartwatch game played in more than 143 countries."
-  body: "I run with an Amazfit and found out I could write apps for it. The bounce on the round screen beat me for a long time."
+  headline: "A smartwatch game with more than 14 thousand downloads, in more than 143 countries."
+  body: "I run with an Amazfit watch and found out I could develop for it. I made the game to practice, with a version for square screens and one for round screens."
   facts:
   - "14k+ downloads"
   - "Free"
@@ -21,33 +21,25 @@ card:
 
 <Visual name="watch-round" />
 
-I run with an Amazfit watch and found out I could write apps for it. I made a game to learn how, and it ended up with more than 14 thousand downloads.
+I run with an Amazfit watch and found out that I could develop for it. I joined the Zepp OS community and made Ping Pong on my own, still in college, because I wanted to practice developing for a watch. It was never about making money.
 
-## I wanted to know how a watch app is made
+## Square screen
 
-I was still in college and did this one on my own, outside of any class. I joined the Zepp OS developer community and made a game to practice. It was never about money.
-
-## On a watch, everything is a drawing with coordinates
-
-There is no layout to help. The ball and the paddle are shapes with a height, a width and a position, and the game moves them a little at a time. I used plane geometry and wrote my own equations for the square version.
-
-On a square screen, hitting a side is simple. The ball keeps its speed, and one of its two directions changes sign.
+Everything you see on the watch is a drawing where you set the position, the height and the width. I used plane geometry and wrote the equations for the ball and the paddle. On a square screen this is easy, because when the ball hits a side you only need to flip one of its directions.
 
 <Visual name="watch-square" />
 
-## The round screen has no sides
+## Round screen
 
-On a circle, the direction of the bounce depends on the exact point the ball touches. The paddle isn't a straight line anymore either. It slides along the edge.
+On the round one the paddle moves along the edge of the circle, and the direction of the ball depends on the point where it hits. I tried for a long time before using AI and did not find the equation. What was missing was the linear algebra part, splitting the movement of the ball into vectors when it hits at an angle that is not 90 degrees. It was the last thing I studied in that class, and I remember I did not learn it very well.
 
-I tried this one for a long time without AI and couldn't find the equation. When I went back to it with AI, I saw that my idea was right. What was missing was linear algebra: how to split the ball's movement into directions when it hits at an angle. It was the last topic I studied in that class, and I hadn't learned it well.
-
-AI wrote the final physics, and I worked on it alongside.
+When I went back to the project with AI, I saw that I was on the right track. The final version of the math was written by it, with my participation:
 
 ```js
-// v is the ball's speed, n points from the center to where it touched
+// v is the speed of the ball, n points from the center to where it hit
 v' = v - 2 (v · n) n
 ```
 
-## People in more than 143 countries played it
+## Downloads
 
-I never promoted it anywhere. According to the Zepp OS developer platform, downloads passed 14 thousand.
+On the Zepp OS developer platform, the game has more than 14 thousand downloads and has been used in more than 143 countries. It is free and I never promoted it anywhere.
