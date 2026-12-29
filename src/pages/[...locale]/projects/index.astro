@@ -1,52 +1,102 @@
 ---
-import { getCollection } from "astro:content"
+import type { CollectionEntry } from "astro:content"
+import ProjectCard from "@components/projects/ProjectCard.astro"
+import ProjectVisual from "@components/projects/ProjectVisual.astro"
+import RinhaResult from "@components/projects/RinhaResult.astro"
+import BottomLayout from "@layouts/BottomLayout.astro"
 import PageLayout from "@layouts/PageLayout.astro"
 import TopLayout from "@layouts/TopLayout.astro"
-import BottomLayout from "@layouts/BottomLayout.astro"
-import SearchCollection from "@components/SearchCollection"
 import { getLangFromUrl, getLocaleStaticPaths, useTranslations } from "@i18n/utils"
-
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
-
-// Get all projects
-const allProjects = await getCollection("projects");
-
-// Filter projects by language
-const projects = allProjects
-  .filter(project => !project.data.draft && project.data.lang === lang)
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
-
-const tags = [...new Set(projects.flatMap(project => project.data.tags))]
-  .sort((a, b) => a.localeCompare(b))
-
-const estimated_initial_size =
-  28 + projects.length * 158 + (projects.length - 1) * 12
+import { getProjects, getSlug } from "@lib/projects"
 
 export function getStaticPaths() {
-  return getLocaleStaticPaths();
+  return getLocaleStaticPaths()
 }
+
+const lang = getLangFromUrl(Astro.url)
+const t = useTranslations(lang)
+const projects = await getProjects(lang)
+
+// Projects with a place of their own on the page. Any other project shows up as a card without a picture.
+const placed: string[] = []
+const project = (slug: string): CollectionEntry<"projects"> => {
+  const entry = projects.find((item) => getSlug(item) === slug)
+  if (!entry) throw new Error(`Project "${slug}" has no ${lang} file in src/content/projects`)
+  placed.push(slug)
+  return entry
+}
+
+const amortiza = project("amortiza")
+const chessRoadmap = project("chess-roadmap")
+const templens = project("templens")
+const lichess4chess = project("lichess4chess")
+
+const rinha = project("rinha-de-backend")
+const animalDetection = project("animal-detection")
+const pingPong = project("zepp-ping-pong")
+const httpServer = project("http-server-python")
+const formula1 = project("formula-1")
+const adoption = project("adocao-caosciente")
+const caaso = project("caaso-eletroniks")
+const guessTheColor = project("guess-the-color")
+
+const others = projects.filter((entry) => !placed.includes(getSlug(entry)))
 ---
 
-<PageLayout title={t('projects.title')} description={t('projects.description')}>
+<PageLayout title={t("projects.title")} description={t("projects.description")}>
   <TopLayout>
-    <div class="animate page-heading">
-      {t('projects.title')}
+    <div class="animate">
+      <h1 class="page-heading">{t("projects.title")}</h1>
+      <p class="mt-1">{t("projects.description")}</p>
     </div>
   </TopLayout>
   <BottomLayout>
-    <div
-      id="search-collection-wrapper"
-      class="animate"
-      style={{ minHeight: `${estimated_initial_size}px` }}
-    >
-      <SearchCollection
-        client:load
-        entry_name="projects"
-        tags={tags}
-        data={projects}
-        locale={lang}
-      />
+    <div class="flex flex-col gap-16">
+      <section class="animate flex flex-col gap-4" aria-labelledby="after">
+        <div>
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+            <h2 id="after" class="page-heading">{t("projects.after")}</h2>
+            <span class="text-sm">{t("projects.afterNote")}</span>
+          </div>
+          <p class="text-sm mt-1">{t("projects.afterHow")}</p>
+        </div>
+
+        <ProjectCard entry={amortiza} layout="split" bleed><ProjectVisual slug="amortiza" lang={lang} /></ProjectCard>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <ProjectCard entry={chessRoadmap} bleed><ProjectVisual slug="chess-roadmap" lang={lang} /></ProjectCard>
+          <ProjectCard entry={templens} bleed><ProjectVisual slug="templens" lang={lang} /></ProjectCard>
+        </div>
+
+        <ProjectCard entry={lichess4chess} layout="split" bleed><ProjectVisual slug="lichess4chess" lang={lang} /></ProjectCard>
+      </section>
+
+      <section class="animate flex flex-col gap-4" aria-labelledby="during">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+          <h2 id="during" class="page-heading">{t("projects.during")}</h2>
+          <span class="text-sm">{t("projects.duringNote")}</span>
+        </div>
+
+        <ProjectCard entry={rinha} layout="split">
+          <ProjectVisual slug="rinha-de-backend" lang={lang} />
+          <RinhaResult slot="footer" lang={lang} />
+        </ProjectCard>
+
+        <ProjectCard entry={animalDetection} bleed><ProjectVisual slug="animal-detection" lang={lang} /></ProjectCard>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <ProjectCard entry={pingPong}><ProjectVisual slug="zepp-ping-pong" lang={lang} /></ProjectCard>
+          <ProjectCard entry={httpServer}><ProjectVisual slug="http-server-python" lang={lang} /></ProjectCard>
+          <ProjectCard entry={formula1} bleed><ProjectVisual slug="formula-1" lang={lang} /></ProjectCard>
+          <ProjectCard entry={adoption} bleed><ProjectVisual slug="adocao-caosciente" lang={lang} /></ProjectCard>
+        </div>
+
+        <ProjectCard entry={caaso} layout="split" bleed><ProjectVisual slug="caaso-eletroniks" lang={lang} /></ProjectCard>
+
+        {others.map((entry) => <ProjectCard entry={entry} />)}
+
+        <ProjectCard entry={guessTheColor} layout="split"><ProjectVisual slug="guess-the-color" lang={lang} /></ProjectCard>
+      </section>
     </div>
   </BottomLayout>
 </PageLayout>

@@ -1,0 +1,39 @@
+---
+title: "Lichess4Chess"
+summary: "Open source browser extension that opens your Chess.com games in Lichess for free analysis. About 130 users."
+date: "May 03 2025"
+tags:
+- React
+- Typescript
+- Chrome Extension
+- Open Source
+- Hacktoberfest
+lang: "en"
+links:
+- text: "Chrome Web Store"
+  href: "https://chromewebstore.google.com/detail/lichess4chess/jenelhcabimbmbhoeejapoapolemplop"
+- text: "Code"
+  href: "https://github.com/Ryrden/lichess4chess"
+card:
+  label: "Browser extension that opens your Chess.com games in Lichess"
+  headline: "Free analysis for Chess.com games, made when I could not afford the subscription."
+  body: "I started it in college, before I used AI. In Hacktoberfest 2025 I looked for contributors and reviewed code from four people, some of them in other time zones."
+  facts:
+  - "About 130 users"
+  - "Rated 5.0 on the Chrome Web Store"
+  - "Open source, TypeScript and React"
+---
+
+![Lichess4Chess extension popup](../../../assets/projects/lichess4chess-cover.png)
+
+In college I played on Chess.com and wanted to improve, but I had no money for the subscription, and for free you could only analyze one game a day. Lichess does the analysis for free, but I preferred to play on Chess.com. The extension is basically the bridge between the two: it takes your game from one site to the other with one click, or by itself, if you turn that option on.
+
+I made the first version before using AI and it was quite hard. Google's documentation teaches you to create an extension with plain HTML and I wanted something reactive, so I found an open source template for extensions in React and kept changing it until I got to what I needed. Along the way I ended up learning about the engineering of chess too, like PGN, which is the format chess games are written in, and Minimax, which is the algorithm behind chess engines.
+
+I published it while still in college, but with few users. Since I used to take part in Hacktoberfest every year, in 2025 I decided to sign up the extension and joined the event's Discord to look for contributors. Four people sent code, and I reviewed the pull requests talking directly to them, it was the first time I worked with people in other time zones. One of them made the import that works from inside Lichess, and another made the button that shows up next to the Chess.com game review. All of them are credited in the README and on the settings page of the extension.
+
+That button, by the way, shows well what it's like to maintain the extension. It reads the HTML of Chess.com to know when a game starts or ends, and the site changes a lot. In October 2026 they changed the tag of the review button, and ours, which sits next to it, disappeared from the screen. I had to change the way the extension finds the button so it depends less on the names they change, and now there is a test that uses a copy of their page. And when I see usage dropping, I already know something broke again.
+
+I still maintain it to this day. After I graduated I improved a lot of things with AI, usage went up and now it has about 130 users. The logo is the part I like the most, I made it on paper and then refined the colors and the typography with Claude Design.
+
+![Lichess4Chess logo: a green pawn in front of a dark knight](../../../assets/projects/lichess4chess-logo.png)

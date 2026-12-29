@@ -1,0 +1,48 @@
+---
+title: "Rinha de Backend"
+summary: "Uma API de pagamentos para uma competição brasileira de back-end. Tirou a nota máxima com 1,5 CPU e 550 MB de memória para o sistema inteiro."
+date: "Feb 11 2024"
+tags:
+- Golang
+- PostgreSQL
+- Nginx
+- Docker
+- Gatling
+- Teste de estresse
+lang: "pt-br"
+links:
+- text: "Código"
+  href: "https://github.com/Ryrden/rinha-de-backend-go"
+card:
+  label: "Competição de back-end com teste de carga"
+  headline: "Uma API de pagamentos que tirou a nota máxima com 1,5 CPU e 550 MB de memória."
+  body: "Passei semanas achando que o problema era o Redis, até um staff engineer do iFood me ajudar a descobrir que era o meu Windows. Foi onde mais aprendi sobre concorrência."
+  facts:
+  - "2024"
+  - "Go, Postgres, Nginx"
+---
+
+<Visual name="rinha-diagram" />
+
+A Rinha de Backend é uma competição brasileira em que todo mundo faz a mesma API e depois ela passa por um teste de estresse. Na edição do começo de 2024, a API recebia créditos e débitos e devolvia um extrato, e nenhum cliente podia passar do limite. Parece simples, mas o sistema inteiro, contando o banco e o balanceador de carga, tinha que rodar com **1,5 CPU e 550 MB de memória**.
+
+Entrei porque eu era ativo na bolha dev do Twitter e todo mundo estava falando disso. Eu já tinha visto a edição anterior e o projeto de um finalista em Go, então mandei mensagem para ele no LinkedIn perguntando se podia usar a estrutura de pastas e a arquitetura como base, e ele falou que sim.
+
+Com a base pronta, o principal problema para resolver era a concorrência. Imagine dois débitos do mesmo cliente chegando juntos: se os dois leem o saldo antes de um deles gravar, o cliente passa do limite. Estudei lock otimista e lock pessimista e usei o pessimista, isto é, a primeira transação trava a linha do cliente com `FOR UPDATE` e a segunda espera:
+
+```sql
+BEGIN;
+SELECT id, balance_limit, balance FROM clients WHERE id = $1 FOR UPDATE;
+UPDATE clients SET balance = $1 WHERE id = $2;
+INSERT INTO transactions(client_id, amount, kind, description)
+  VALUES($1, $2, $3, $4);
+COMMIT;
+```
+
+Como a trava fica no Postgres, ela funciona mesmo com duas cópias da API rodando. Só que não bastava o saldo estar certo, a API também tinha que responder rápido, e era aí que eu não chegava na nota máxima.
+
+Passei a rodar o teste de estresse com o Gatling todos os dias, mudando alguma coisa e rodando de novo. Eu achava que o problema era o Redis, tanto que coloquei e tirei ele duas vezes em duas semanas (dá para ver nos commits). Como não resolvia, pedi ajuda para várias pessoas, e uma delas foi um staff engineer do iFood que também estava compartilhando a experiência dele no LinkedIn. Mandei mensagem e ele me ajudou a achar a causa, que na verdade era o Windows. Eu rodava tudo nele e era mais pesado. Quando rodei no Linux, sem mudar a arquitetura, deu 100%.
+
+Na execução oficial foram 61.503 requisições em cerca de 4 minutos, sem nenhuma falha, e 99% delas responderam em até 4 ms. Até hoje é o projeto em que mais aprendi sobre concorrência e teste de estresse.
+
+<Visual name="rinha-result" />

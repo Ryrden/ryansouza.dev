@@ -1,0 +1,27 @@
+---
+// Drawings used inside the stories, as <Visual name="..." />. Photos and screenshots are plain Markdown images.
+import "@styles/projects.css"
+import { getLangFromUrl } from "@i18n/utils"
+import AnimalDiagram from "./AnimalDiagram.astro"
+import GuessTheColor from "./GuessTheColor.astro"
+import RinhaDiagram from "./RinhaDiagram.astro"
+import RinhaResult from "./RinhaResult.astro"
+import WatchGame from "./WatchGame.astro"
+
+type Props = {
+  name: "animal-diagram" | "guess-the-color" | "rinha-diagram" | "rinha-result" | "watch-round" | "watch-square"
+}
+
+const { name } = Astro.props
+const lang = getLangFromUrl(Astro.url)
+const padded = name !== "animal-diagram" && name !== "rinha-result"
+---
+
+<div class:list={["not-prose my-8 tone", { "tone-color": name === "guess-the-color", "p-6": padded }]}>
+  {name === "animal-diagram" && <AnimalDiagram lang={lang} scroll />}
+  {name === "guess-the-color" && <GuessTheColor lang={lang} />}
+  {name === "rinha-diagram" && <RinhaDiagram lang={lang} />}
+  {name === "rinha-result" && <RinhaResult lang={lang} />}
+  {name === "watch-round" && <WatchGame lang={lang} />}
+  {name === "watch-square" && <WatchGame lang={lang} square />}
+</div>

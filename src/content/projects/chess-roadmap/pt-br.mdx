@@ -1,0 +1,53 @@
+---
+title: "Chess Roadmap"
+summary: "Um mapa grátis do que estudar no xadrez e em que ordem, dos primeiros lances ao jogo avançado. Em 5 idiomas."
+date: "Oct 24 2026"
+tags:
+- React
+- Typescript
+- Vite
+- SEO
+- Produto
+- Claude Code
+lang: "pt-br"
+links:
+- text: "Abrir o mapa"
+  href: "https://thechessroadmap.vercel.app/pt"
+card:
+  label: "Um caminho grátis dos primeiros lances ao jogo avançado"
+  headline: "Um mapa do que estudar primeiro no xadrez, no ar em um dia e meio."
+  body: "Voltei a jogar depois de formado e nunca sabia o que estudar primeiro, porque o conteúdo está espalhado. O site organiza isso em níveis e está em 5 idiomas."
+  facts:
+  - "13 níveis"
+  - "5 idiomas"
+  - "TypeScript, React"
+---
+
+![Primeira visita ao Chess Roadmap, com um nível aberto e o próximo tópico em destaque](../../../assets/projects/chess-roadmap.png)
+
+Xadrez é um hobby antigo meu. Na faculdade eu desisti porque os adversários eram bons demais, e só voltei depois de formado, estudando por vídeos e artigos. O que percebi é que existe muito conteúdo bom, mas ele está todo espalhado e você nunca sabe o que deveria estudar primeiro. Então fiz o Chess Roadmap para organizar isso, e também uso o site para resumir o que vou aprendendo enquanto jogo.
+
+Claro, não quero competir com o Chess.com ou com o Lichess. Na verdade, cada tópico tem um texto curto e links para você estudar e praticar em outros sites, inclusive nesses dois.
+
+Eu tinha acabado de fazer o Amortiza usando especificações, então comecei este do mesmo jeito, só que agora com vários agentes de IA ao mesmo tempo: um pesquisa sobre o jogo, outro cuida do design, outro programa e outro testa. Mexi muito pouco no código, e em um dia e meio o site estava no ar. Eu queria lançar o mais rápido possível, já com métricas, para ir melhorando de acordo com o uso.
+
+Para isso funcionar, o conteúdo tinha que ser fácil de mudar, então decidi deixar todo o texto fora do código. Cada nível do mapa é um arquivo JSON com os textos dos 5 idiomas juntos, mais ou menos assim:
+
+```json
+{
+  "id": "fork",
+  "title": { "en": "Fork", "pt": "Garfo" },
+  "dependsOn": ["piece-values"],
+  "lichessTheme": "fork"
+}
+```
+
+Assim eu corrijo uma frase ou traduzo um tópico sem mexer em nenhum componente, e o build falha se faltar uma tradução ou se algum lance dos tabuleiros não for válido. Também não tem servidor, porque eu não queria outro projeto do tamanho do Amortiza.
+
+E foram as métricas que mostraram o que precisava mudar, porque o tempo que as pessoas passavam no site era muito baixo. Principalmente no celular, elas iam rolando a tela para ver o mapa inteiro, viam que era muita coisa e desistiam, achando o xadrez ainda mais difícil de aprender. Me inspirei no Duolingo e quebrei o conteúdo em tópicos menores, com um nível aberto por vez. Essa mudança é recente, então ainda estou acompanhando os números.
+
+![Um tópico aberto no mapa, com um texto curto e um tabuleiro](../../../assets/projects/chess-roadmap-topic.png)
+
+As métricas só não me dizem se a ordem dos tópicos está certa. Montei a primeira versão a partir de sinopses de livros e da divisão clássica entre abertura, meio-jogo e final, e até o meu nível de jogo eu consigo garantir o conteúdo. Dali para cima, pedi que jogadores mais experientes do Reddit avaliassem. Com o que eles falaram e com o Steps Method, que é um curso holandês de xadrez, mudei vários tópicos de lugar. O mate com a dama, por exemplo, foi do nível 6 para o 1, e os finais mais difíceis, como Lucena e Philidor, ganharam um nível só deles, mais para a frente.
+
+Continuo mexendo nele desse jeito. Quando vejo que uma página está ganhando atenção, volto nela para melhorar.

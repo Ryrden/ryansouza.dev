@@ -1,0 +1,34 @@
+---
+title: "TempLens"
+summary: "Programa de Windows que mostra a temperatura do PC, guarda o histórico e controla as ventoinhas. Em desenvolvimento, rodando no meu computador."
+date: "Dec 19 2026"
+tags:
+- C#
+- .NET
+- Windows
+- Hardware
+- Claude Code
+lang: "pt-br"
+card:
+  label: "Programa de Windows para temperatura e controle das ventoinhas"
+  headline: "Meu PC novo não mostrava a temperatura, então estou fazendo um programa para isso."
+  body: "Ele guarda o histórico de temperatura, mostra como o PC reage quando abro um jogo pesado e controla a velocidade das ventoinhas."
+  facts:
+  - "Em desenvolvimento, rodando no meu PC"
+  - "Open source quando estiver pronto"
+  - "C# e .NET"
+---
+
+![Painel do TempLens em modo de demonstração, com o processador a 71 graus e a placa de vídeo a 88](../../../assets/projects/templens.png)
+
+Troquei um notebook gamer por um PC e senti falta de uma coisa que no notebook já vinha pronta: o monitor de temperatura com controle das ventoinhas. O PC não tem nada disso nativo, e ainda fazia muito barulho. Claro que eu podia instalar um programa pronto, mas eu já tinha comprado uma peça para controlar a velocidade das ventoinhas e quis fazer o meu.
+
+O TempLens ainda está em desenvolvimento, mas já uso todo dia que ligo o PC.
+
+A primeira parte foi ter de volta o que eu via no notebook. Ele mostra a temperatura do processador, da placa de vídeo, da placa-mãe e dos discos, e marca no gráfico a hora em que um jogo ou programa abriu, então consigo ver como o PC reage quando abro um jogo pesado. O histórico guarda até 90 dias e também pode ser gravado em CSV, porque com o tempo quero saber se o jeito que uso o PC está encurtando a vida útil das peças.
+
+![Gráfico de temperatura de um dia inteiro, com marcas de quando um jogo abriu](../../../assets/projects/templens-hover.png)
+
+Depois veio o controle das ventoinhas, que pede bem mais cuidado, porque um erro ali pode superaquecer o computador. Por isso o programa só controla uma ventoinha quando eu escolho, e as do gabinete nunca ficam abaixo de 30%. Se a temperatura passar do limite, ou se o sensor ficar 5 segundos sem responder, a ventoinha vai para 100%, e quando fecho o programa o controle volta para o PC. Todas essas regras têm testes automatizados.
+
+O processo é o mesmo que usei no Amortiza e no Chess Roadmap, isto é, escrevo a especificação de cada função e os agentes de IA implementam. Ainda não lancei porque quero usar no meu PC por alguns meses e garantir que está tudo certo, e depois disso ele vai ser open source.

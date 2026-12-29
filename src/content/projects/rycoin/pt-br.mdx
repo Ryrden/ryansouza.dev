@@ -1,0 +1,37 @@
+---
+title: "RyCoin"
+summary: "Uma moeda digital simples, feita para a disciplina de blockchain da USP, em Solidity e rodando em uma rede privada."
+date: "Nov 13 2024"
+tags:
+- Solidity
+- OpenZeppelin
+- Besu
+- React
+lang: "pt-br"
+links:
+- text: "Código"
+  href: "https://github.com/Ryrden/RyCoin"
+card:
+  label: "Uma moeda digital para a disciplina de blockchain"
+  headline: "Meu primeiro contato com blockchain."
+  body: "Uma moeda digital simples para a disciplina de Criptomoedas e Blockchain, rodando em uma rede privada com três nós."
+  facts:
+  - "2024"
+  - "Solidity"
+---
+
+Fiz esta moeda digital para a disciplina de Criptomoedas e Blockchain. Eu estava muito ocupado na época, então escolhi fazer o mais simples possível, usando a OpenZeppelin, que é uma biblioteca de contratos que já tem quase tudo pronto. Tanto que o contrato inteiro é este:
+
+```solidity
+contract RyCoin is ERC20 {
+    constructor(uint256 initialSupply) ERC20("RyCoin", "RYC") {
+        _mint(msg.sender, initialSupply * (10 ** decimals()));
+    }
+
+    function mint(address to, uint256 amount) public {
+        _mint(to, amount);
+    }
+}
+```
+
+Ele rodava em uma rede privada com três nós no meu computador, e fiz uma página em React para usar a moeda. Claro, foi só um primeiro contato, mas deu para entender como os contratos inteligentes são organizados e como funciona a rede ponto a ponto. Eu via a faculdade como a hora de ter o máximo de experiências, e quis passar por essa também.

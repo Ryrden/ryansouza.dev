@@ -1,0 +1,170 @@
+---
+import type { CollectionEntry } from "astro:content"
+import "@styles/projects.css"
+import { localizePath } from "@i18n/utils"
+import { getSlug, getTone } from "@lib/projects"
+
+// The whole card opens the project's story. The other links stay clickable on top of it.
+//
+// split: text on the left, picture on the right
+// stack: text on top, picture at the bottom
+type Props = {
+  entry: CollectionEntry<"projects">
+  layout?: "split" | "stack"
+  /** The picture touches the edges of the card */
+  bleed?: boolean
+}
+
+const { entry, layout = "stack", bleed = false } = Astro.props
+const { title, lang, links, card } = entry.data
+---
+
+<div class:list={["card", "group", "tone", `tone-${getTone(entry)}`, layout, { bleed }]}>
+  <div class="main">
+    <div class="copy">
+      <p class="who"><b>{title}</b><br />{card.label}</p>
+      <h3><a href={localizePath(lang, `/projects/${getSlug(entry)}`)}>{card.headline}</a></h3>
+      <p>{card.body}</p>
+      <ul>
+        {card.facts.map((fact) => <li>{fact}</li>)}
+      </ul>
+      {links.length > 0 && (
+        <p class="links">
+          {links.map((link) => <a href={link.href} target="_blank" rel="noopener">{link.text}</a>)}
+        </p>
+      )}
+    </div>
+    {Astro.slots.has("default") && <div class="visual"><slot /></div>}
+  </div>
+  <slot name="footer" />
+</div>
+
+<style>
+  .card {
+    --pad: 1.25rem;
+    position: relative;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    transition: border-color 300ms ease-in-out;
+  }
+
+  .card:hover {
+    border-color: var(--muted);
+  }
+
+  .main {
+    flex: 1;
+    display: flex;
+    min-width: 0;
+  }
+
+  .copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    min-width: 0;
+    text-wrap: pretty;
+  }
+
+  .stack .main {
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: var(--pad);
+  }
+
+  .split .main {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem 1.5rem;
+    padding: var(--pad);
+  }
+
+  .split .copy {
+    flex: 1 1 320px;
+  }
+
+  .split .visual {
+    flex: 1 1 260px;
+    min-width: 0;
+  }
+
+  .bleed .main {
+    padding: 0;
+    gap: 0;
+  }
+
+  .bleed .copy {
+    padding: var(--pad);
+  }
+
+  .split.bleed .main {
+    align-items: stretch;
+  }
+
+  .who b {
+    color: var(--accent, var(--strong));
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    line-height: 1.25;
+    font-weight: 700;
+    color: var(--strong);
+    text-wrap: balance;
+  }
+
+  /* The link of the title covers the whole card */
+  h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  h3 a:focus-visible {
+    outline: none;
+  }
+
+  h3 a:focus-visible::after {
+    outline: 3px solid var(--accent, var(--strong));
+    outline-offset: -3px;
+    border-radius: inherit;
+  }
+
+  .card:hover h3 a {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    color: var(--muted);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    font-weight: 700;
+    color: var(--strong);
+  }
+
+  .links a {
+    position: relative;
+    z-index: 2;
+    padding: 0.25rem 0;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .links a:hover {
+    text-decoration-thickness: 2px;
+  }
+</style>

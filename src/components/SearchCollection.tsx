@@ -8,15 +8,13 @@ import type { ui } from "@i18n/ui"
 import { useTranslations } from "@i18n/utils"
 
 type Props = {
-  entry_name: "blog" | "projects"
   tags: string[]
-  data: CollectionEntry<"blog">[] | CollectionEntry<'projects'>[]
+  data: CollectionEntry<"blog">[]
   locale: keyof typeof ui
 }
 
-export default function SearchCollection({ entry_name, data, tags, locale }: Props) {
+export default function SearchCollection({ data, tags, locale }: Props) {
   const t = useTranslations(locale)
-  const coerced = data.map((entry) => entry as CollectionEntry<'blog'>);
 
   const [query, setQuery] = createSignal("");
   const [filter, setFilter] = createSignal(new Set<string>())
@@ -26,7 +24,7 @@ export default function SearchCollection({ entry_name, data, tags, locale }: Pro
   // Count how many entries use each tag and list the most used tags first
   const tagCounts = createMemo(() => {
     const counts: Record<string, number> = {}
-    coerced.forEach(entry => {
+    data.forEach(entry => {
       entry.data.tags.forEach((tag: string) => {
         counts[tag] = (counts[tag] || 0) + 1
       })
@@ -38,7 +36,7 @@ export default function SearchCollection({ entry_name, data, tags, locale }: Pro
     [...tags].sort((a, b) => (tagCounts()[b] ?? 0) - (tagCounts()[a] ?? 0))
   )
 
-  const fuse = new Fuse(coerced, {
+  const fuse = new Fuse(data, {
     keys: ["slug", "data.title", "data.summary", "data.tags"],
     includeMatches: true,
     minMatchCharLength: 2,
@@ -47,7 +45,7 @@ export default function SearchCollection({ entry_name, data, tags, locale }: Pro
 
   createEffect(() => {
     const filtered = (query().length < 2
-      ? coerced
+      ? data
       : fuse.search(query()).map((result) => result.item)
     ).filter((entry) =>
       Array.from(filter()).every((value) =>
@@ -94,9 +92,9 @@ export default function SearchCollection({ entry_name, data, tags, locale }: Pro
       <div class="col-span-3 sm:col-span-1">
         <div class="sticky top-24 mt-7">
           {/* Search Bar */}
-          <SearchBar onSearchInput={onSearchInput} query={query} setQuery={setQuery} placeholderText={t(`${entry_name}.search`)} />
+          <SearchBar onSearchInput={onSearchInput} query={query} setQuery={setQuery} placeholderText={t('blog.search')} />
           {/* Tag Filters */}
-          <div class="relative flex flex-row justify-between w-full"><p class="text-sm font-semibold uppercase my-4 text-black dark:text-white">{t(`${entry_name}.filters`)}</p>
+          <div class="relative flex flex-row justify-between w-full"><p class="text-sm font-semibold uppercase my-4 text-black dark:text-white">{t('blog.filters')}</p>
             {filter().size > 0 && (
               <button
                 onClick={clearFilters}
@@ -157,7 +155,7 @@ export default function SearchCollection({ entry_name, data, tags, locale }: Pro
           {/* Info Bar */}
           <div class='flex justify-between flex-row mb-2'>
             <div class="text-sm uppercase">
-              {t(`${entry_name}.showing`).replace('{0}', String(collection().length)).replace('{1}', String(data.length))}
+              {t('blog.showing').replace('{0}', String(collection().length)).replace('{1}', String(data.length))}
             </div>
             <button onClick={toggleDescending} class='flex flex-row gap-1 stroke-neutral-400 dark:stroke-neutral-500 hover:stroke-neutral-600 hover:dark:stroke-neutral-300 text-neutral-400 dark:text-neutral-500 hover:text-neutral-600 hover:dark:text-neutral-300'>
               <div class="text-sm uppercase">

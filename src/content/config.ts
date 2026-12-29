@@ -32,9 +32,15 @@ const projects = defineCollection({
     date: z.coerce.date(),
     tags: z.array(z.string()),
     draft: z.boolean().optional(),
-    demoUrl: z.string().optional(),
-    repoUrl: z.string().optional(),
     lang: z.string(),
+    links: z.array(z.object({ text: z.string(), href: z.string() })).default([]),
+    // Text of the project's card on the projects page. The body of the file is the story.
+    card: z.object({
+      label: z.string(),
+      headline: z.string(),
+      body: z.string(),
+      facts: z.array(z.string()),
+    }),
   }),
 })
 

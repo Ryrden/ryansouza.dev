@@ -1,0 +1,47 @@
+---
+title: "Fórmula 1"
+summary: "Um sistema para consultar dados reais da Fórmula 1, feito por três pessoas em cerca de uma semana para o laboratório de banco de dados da USP."
+date: "Jun 14 2023"
+tags:
+- PostgreSQL
+- SQL
+- Python
+- Flask
+- Docker
+- Projeto em grupo
+lang: "pt-br"
+links:
+- text: "Código"
+  href: "https://github.com/Ryrden/SCC0541-Formula1"
+card:
+  label: "Projeto final do laboratório de banco de dados"
+  headline: "Um sistema com dados da Fórmula 1, feito por três pessoas em cerca de uma semana."
+  body: "A gente programava junto todas as noites e revezava entre consultas, front-end e integração, para o conhecimento não ficar preso em uma pessoa."
+  facts:
+  - "2023"
+  - "Time de 3"
+  - "Python, Flask, Postgres"
+---
+
+![Tela de login do sistema: um formulário ao lado da foto de um carro de Fórmula 1 vermelho e preto](../../../assets/projects/formula-1.jpg)
+
+Fiz este sistema com dois colegas com quem já tinha trabalhado, como projeto final do Laboratório de Bases de Dados. Levou cerca de uma semana, com todo mundo programando junto todas as noites, e foi o projeto mais intenso da minha graduação.
+
+Dividimos o trabalho em consultas, front-end e integração da API com o banco, e fomos revezando para o conhecimento não ficar preso em uma pessoa. Participei das três partes.
+
+Dividimos o trabalho em consultas, front-end e integração da API com o banco, e fomos revezando para o conhecimento não ficar preso em uma pessoa, então participei das três partes.
+
+Como a disciplina era de banco de dados, deixamos quase tudo no Postgres, com triggers, funções, índices e transações. Quando um piloto ou uma escuderia é cadastrado, por exemplo, um trigger cria o usuário para entrar no sistema. E cada tipo de usuário tem os seus relatórios, este aqui conta as vitórias de um piloto por corrida, por ano e no total:
+
+```sql
+SELECT COUNT(*) AS wins, ra.year, ra.name
+FROM results rs
+  JOIN races ra USING (raceid)
+WHERE rs.driverid = $1
+  AND rs.position = 1
+GROUP BY ROLLUP (ra.year, ra.name);
+```
+
+Nem todas as consultas foram tranquilas. Lembro de uma que não retornava exatamente o que a gente queria, e foi bem difícil encontrar o erro. Também foi nesse projeto que aprendemos a usar window functions.
+
+Com tudo isso no banco, a tela só precisava mostrar o resultado. A gente já trabalhava com React, mas aqui não tinha motivo para usar, e como já estávamos em Python e o prazo era curto, renderizamos as páginas no servidor com Flask e Jinja.
