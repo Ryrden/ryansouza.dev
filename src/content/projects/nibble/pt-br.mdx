@@ -1,0 +1,32 @@
+---
+title: "Nibble"
+summary: "Programa de Windows que mostra qual app ou jogo encheu o disco e quando, e limpa o que é seguro apagar. Em desenvolvimento."
+date: "Dec 30 2026"
+tags:
+- C#
+- .NET
+- Windows
+- SQLite
+- Claude Code
+lang: "pt-br"
+card:
+  label: "Programa de Windows que mostra o que encheu o disco"
+  headline: "Depois do TempLens, um programa para saber qual jogo ou app encheu meu disco."
+  body: "Ele mostra as pastas e os arquivos em um mapa, guarda o que chegou a cada dia e limpa caches e temporários, que vão para a Lixeira."
+  facts:
+  - "Em desenvolvimento"
+  - "Para Windows 10 e 11"
+  - "C# e .NET"
+---
+
+![Tela do Nibble em modo de demonstração, com as pastas, os apps e o mapa do disco](../../../assets/projects/nibble.png)
+
+Depois do TempLens, que mostra a temperatura do PC, quis fazer um programa para cuidar do disco. Já existem limpadores e programas que mostram o tamanho das pastas, então o Nibble tenta responder a uma pergunta mais simples: qual app ou jogo encheu o disco, e quando.
+
+A tela principal é inspirada no WizTree, que é um programa que eu gosto de usar. Ela mostra as pastas em uma lista, com o tamanho de cada uma, e embaixo um mapa em que cada bloco é um arquivo ou uma pasta. No meu PC, ler o disco C: inteiro, com uns 390 mil arquivos, levou poucos segundos, e o resultado serve para todas as telas.
+
+A limpeza pede mais cuidado, porque ninguém quer perder as senhas ou os logins do Chrome para liberar espaço. Por isso o Nibble só mexe em caches e temporários, mostra cada pasta antes de apagar e manda tudo para a Lixeira por padrão, então dá para trazer de volta.
+
+![Limpeza no Nibble em modo de demonstração, com a lista de pastas que vão para a Lixeira](../../../assets/projects/nibble-clean-up.png)
+
+O código é feito por agentes de IA, a partir da especificação de cada função, e aproveita bastante coisa do TempLens, como a atualização automática. A primeira versão pública ainda não saiu.
