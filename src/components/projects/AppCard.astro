@@ -1,0 +1,138 @@
+---
+import type { CollectionEntry } from "astro:content"
+import "@styles/projects.css"
+import { localizePath, useTranslations } from "@i18n/utils"
+import { getSlug, getTone } from "@lib/projects"
+import ProjectVisual from "./ProjectVisual.astro"
+
+// Short card of an app on the home page: picture, name, what it does and where to find it.
+// The whole card opens the app's story. The other links stay clickable on top of it.
+type Props = {
+  entry: CollectionEntry<"projects">
+  /** Takes the two columns of the grid, with the picture on the right */
+  wide?: boolean
+}
+
+const { entry, wide = false } = Astro.props
+const { title, lang, links, card } = entry.data
+const t = useTranslations(lang)
+---
+
+<li class:list={["app", "tone", `tone-${getTone(entry)}`, { wide }]}>
+  <div class="copy">
+    <h3><a href={localizePath(lang, `/projects/${getSlug(entry)}`)}>{title}</a></h3>
+    <p>{card.label}</p>
+    <p class="links">
+      {links.length > 0
+        ? links.map((link) => <a href={link.href} target="_blank" rel="noopener">{link.text} <span aria-hidden="true">↗</span></a>)
+        : <span class="soon">{t("home.inDevelopment")}</span>}
+    </p>
+  </div>
+  <div class="visual"><ProjectVisual slug={getSlug(entry)} lang={lang} /></div>
+</li>
+
+<style>
+  .app {
+    position: relative;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    transition: border-color 300ms ease-in-out;
+  }
+
+  .app:hover {
+    border-color: var(--muted);
+  }
+
+  .copy {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem;
+    text-wrap: pretty;
+  }
+
+  .visual {
+    height: 180px;
+    overflow: hidden;
+  }
+
+  h3 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--accent, var(--strong));
+  }
+
+  h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  h3 a:focus-visible {
+    outline: none;
+  }
+
+  h3 a:focus-visible::after {
+    outline: 3px solid var(--accent, var(--strong));
+    outline-offset: -3px;
+    border-radius: inherit;
+  }
+
+  .app:hover h3 a {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    margin-top: auto;
+    padding-top: 0.25rem;
+  }
+
+  .links a {
+    position: relative;
+    z-index: 2;
+    padding: 0.25rem 0;
+    font-weight: 700;
+    color: var(--strong);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .links a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .soon {
+    padding: 0.25rem 0;
+    color: var(--muted);
+  }
+
+  @media (min-width: 640px) {
+    .wide {
+      grid-column: span 2;
+      flex-direction: row;
+    }
+
+    .wide .copy {
+      justify-content: center;
+    }
+
+    .wide .links {
+      margin-top: 0;
+    }
+
+    .wide .visual {
+      flex: 1;
+      height: 220px;
+    }
+  }
+</style>

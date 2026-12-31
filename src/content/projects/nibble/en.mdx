@@ -1,0 +1,32 @@
+---
+title: "Nibble"
+summary: "Windows app that shows which app or game filled your disk and when, and cleans what is safe to delete. In development."
+date: "Dec 30 2026"
+tags:
+- C#
+- .NET
+- Windows
+- SQLite
+- Claude Code
+lang: "en"
+card:
+  label: "Windows app that shows what filled the disk"
+  headline: "After TempLens, a program to know which game or app filled my disk."
+  body: "It shows folders and files on a map, keeps what arrived each day and cleans caches and temporary files, which go to the Recycle Bin."
+  facts:
+  - "In development"
+  - "For Windows 10 and 11"
+  - "C# and .NET"
+---
+
+![Nibble in demo mode, with the folders, the apps and the map of the disk](../../../assets/projects/nibble.png)
+
+After TempLens, which shows the temperature of the PC, I wanted to make a program to take care of the disk. There are already cleaners and programs that show the size of each folder, so Nibble tries to answer a simpler question: which app or game filled the disk, and when.
+
+The main screen is inspired by WizTree, a program I like to use. It shows the folders in a list, with the size of each one, and below it a map where each block is a file or a folder. On my PC, reading the whole C: drive, with around 390 thousand files, took a few seconds, and the result is used by all the screens.
+
+Cleaning needs more care, because nobody wants to lose their Chrome passwords or sign-ins to free some space. That's why Nibble only touches caches and temporary files, shows each folder before deleting and sends everything to the Recycle Bin by default, so you can bring it back.
+
+![Clean up in Nibble in demo mode, with the list of folders that go to the Recycle Bin](../../../assets/projects/nibble-clean-up.png)
+
+The code is written by AI agents, from the spec of each feature, and reuses a lot from TempLens, like the automatic updates. The first public version is not out yet.

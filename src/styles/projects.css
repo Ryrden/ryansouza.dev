@@ -55,6 +55,15 @@ html .tone.tone-templens {
   border-color: #2b2d35;
 }
 
+html .tone.tone-nibble {
+  --strong: #fff0d9;
+  --accent: #af7bfe;
+  --muted: #a39fae;
+  background: #0b0c0f;
+  color: #c4c0cc;
+  border-color: #2a1650;
+}
+
 html .tone.tone-lichess {
   --strong: #ffffff;
   --accent: #4ade80;

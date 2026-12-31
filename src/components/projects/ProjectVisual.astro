@@ -7,6 +7,7 @@ import chessRoadmap from "@/assets/projects/chess-roadmap.png"
 import consciousAdoption from "@/assets/projects/conscious-adoption.png"
 import formula1 from "@/assets/projects/formula-1.jpg"
 import lichess4chess from "@/assets/projects/lichess4chess.png"
+import nibble from "@/assets/projects/nibble.png"
 import templens from "@/assets/projects/templens.png"
 import AnimalDiagram from "./AnimalDiagram.astro"
 import GuessTheColor from "./GuessTheColor.astro"
@@ -28,6 +29,9 @@ const pt = lang === "pt-br"
 )}
 {slug === "templens" && (
   <Image class="screen left" src={templens} width={1168} quality={85} alt={pt ? "Painel do TempLens em modo de demonstração, com o processador a 71 graus e a placa de vídeo a 88" : "TempLens dashboard in demo mode, with the processor at 71 degrees and the graphics card at 88"} />
+)}
+{slug === "nibble" && (
+  <Image class="screen left" src={nibble} width={1168} quality={85} alt={pt ? "Tela do Nibble em modo de demonstração, com as pastas, os apps e o mapa do disco" : "Nibble in demo mode, with the folders, the apps and the map of the disk"} />
 )}
 {slug === "lichess4chess" && (
   <div class="popup">

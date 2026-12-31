@@ -29,6 +29,7 @@ const project = (slug: string): CollectionEntry<"projects"> => {
 const amortiza = project("amortiza")
 const chessRoadmap = project("chess-roadmap")
 const templens = project("templens")
+const nibble = project("nibble")
 const lichess4chess = project("lichess4chess")
 
 const rinha = project("rinha-de-backend")
@@ -67,6 +68,8 @@ const others = projects.filter((entry) => !placed.includes(getSlug(entry)))
           <ProjectCard entry={chessRoadmap} bleed><ProjectVisual slug="chess-roadmap" lang={lang} /></ProjectCard>
           <ProjectCard entry={templens} bleed><ProjectVisual slug="templens" lang={lang} /></ProjectCard>
         </div>
+
+        <ProjectCard entry={nibble} layout="split" bleed><ProjectVisual slug="nibble" lang={lang} /></ProjectCard>
 
         <ProjectCard entry={lichess4chess} layout="split" bleed><ProjectVisual slug="lichess4chess" lang={lang} /></ProjectCard>
       </section>

@@ -5,9 +5,13 @@ const tones: Record<string, string> = {
   "amortiza": "amortiza",
   "chess-roadmap": "chess",
   "templens": "templens",
+  "nibble": "nibble",
   "lichess4chess": "lichess",
   "guess-the-color": "color",
 }
+
+// The apps on the home page, in order. The first one gets the wide card.
+export const apps = ["amortiza", "chess-roadmap", "templens", "nibble", "lichess4chess"]
 
 export function getSlug(entry: CollectionEntry<"projects">) {
   return entry.id.split("/")[0]
